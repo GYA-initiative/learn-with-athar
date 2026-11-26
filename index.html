@@ -62,9 +62,13 @@ function list(){
  const q=S.q.trim().toLowerCase();
  const r=C.filter(x=>(!S.f||x[0]===S.f)&&(!S.c||x[5]===S.c)&&(!q||(x[1]+" "+x[2]+" "+x[0]).toLowerCase().includes(q)));
  $("cnt").textContent=r.length+" كورس";
+ if(!r.length){$("out").innerHTML='<div style="grid-column:1/-1;text-align:center;padding:24px"><p>مفيش نتائج بالفلاتر دي.</p><button id="rst" class="chip">مسح الفلاتر والبحث</button></div>';return}
  $("out").innerHTML=r.map(x=>'<a class="card" href="'+x[3]+'" target="_blank" rel="noopener"><div class="top"><span class="logo" data-l="'+x[2][0]+'"><img src="https://www.google.com/s2/favicons?domain='+x[6]+'&sz=128" alt="" loading="lazy"></span><span class="pl">'+x[2]+'</span></div><h3>'+x[1]+'</h3><div class="meta"><span class="tag cert" style="background:'+CERT[x[5]][1]+'">'+(x[7]?'✓ ':'')+(x[7]?'✓ ':'')+CERT[x[5]][0]+'</span><span class="tag">'+LANG[x[4]]+'</span><span class="tag">'+x[0]+'</span></div><span class="go">ادخل الكورس ←</span></a>').join("");
  document.querySelectorAll(".logo img").forEach(i=>{const bad=()=>{i.parentNode.textContent=i.parentNode.dataset.l};i.onerror=bad;i.onload=()=>{if(i.naturalWidth<=16)bad()}});}
-document.addEventListener("click",e=>{const b=e.target.closest(".chip");if(!b)return;if("f" in b.dataset)S.f=b.dataset.f;if("c" in b.dataset)S.c=b.dataset.c;chips();list()});
+document.addEventListener("click",e=>{const b=e.target.closest(".chip");if(!b)return;if("f" in b.dataset){S.f=b.dataset.f;S.q="";$("q").value=""}if("c" in b.dataset)S.c=b.dataset.c;chips();list()});
 $("q").oninput=e=>{S.q=e.target.value;list()};
+$("q").onsearch=e=>{S.q=e.target.value;list()};
+$("q").value="";
+document.addEventListener("click",e=>{if(e.target.id==="rst"){S.f="";S.c="";S.q="";$("q").value="";chips();list()}});
 chips();list();
 </script><script>document.getElementById("mn").onclick=function(){document.getElementById("dd").classList.toggle("on")};document.querySelectorAll("#dd a").forEach(function(a){a.addEventListener("click",function(){document.getElementById("dd").classList.remove("on")})})</script></body></html>
