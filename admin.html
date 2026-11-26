@@ -31,7 +31,7 @@ table{width:100%;border-collapse:collapse}th{background:var(--cream);text-align:
 td{padding:12px 14px;border-top:1px solid var(--line);font-size:14px}tr:hover td{background:#FFFDF2}
 .pill{display:inline-block;padding:2px 12px;border-radius:99px;font-size:12px;font-weight:700;color:#fff}
 .p-new{background:var(--wait)}.p-acc{background:var(--ok)}.p-rej{background:var(--no)}
-.empty{text-align:center;color:var(--mute);padding:34px}
+.tabs{display:flex;gap:8px;margin:0 0 16px}.tabs button{flex:1;background:#fff;border:1px solid var(--line);border-radius:12px;padding:11px;font-weight:700;color:var(--navy);cursor:pointer}.tabs button.on{background:var(--navy);color:#fff}.tabs i{font-style:normal;background:var(--no);color:#fff;border-radius:99px;padding:0 8px;font-size:12px;margin-right:6px}.p-sug{background:#2F6FDE}.p-cmp{background:var(--no)}tr.unr td{font-weight:700;background:#FFFDF2}.mtxt{max-width:320px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.empty{text-align:center;color:var(--mute);padding:34px}
 .modal{position:fixed;inset:0;background:#00104C88;display:none;place-items:center;padding:16px;z-index:9}.modal.on{display:grid}
 .mb{background:#fff;border-radius:16px;max-width:520px;width:100%;padding:22px;max-height:90vh;overflow:auto}
 .mb h2{margin:0 0 12px;font-size:19px}.row{display:flex;justify-content:space-between;gap:10px;padding:9px 0;border-bottom:1px solid var(--line)}.row span{color:var(--mute)}
@@ -45,14 +45,15 @@ td{padding:12px 14px;border-top:1px solid var(--line);font-size:14px}tr:hover td
 <label>كلمة المرور</label><input id="pw" type="password" autocomplete="current-password" required dir="ltr">
 <button class="btn" id="lb">دخول</button><div class="err" id="le"></div></form></div>
 <div id="app" style="display:none">
-<header><img id="hg" alt=""><div><b>لوحة إدارة أثر</b><br><span>متابعة طلبات الانضمام</span></div><div class="sp"></div><button class="btn" id="out">خروج</button></header>
+<header><img id="hg" alt=""><div><b>لوحة إدارة أثر</b><br><span>متابعة الطلبات والرسائل</span></div><div class="sp"></div><button class="btn" id="out">خروج</button></header>
 <div class="wrap"><div class="note" id="demo" style="display:none">وضع المعاينة: بيانات تجريبية، مش متصلة بقاعدة بيانات.</div>
-<div class="stats"><div class="st"><div><small>إجمالي الطلبات</small><b id="s0">0</b></div><i><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#00104C" stroke-width="2"><circle cx="9" cy="8" r="3.5"/><path d="M2 20c0-4 3-6 7-6s7 2 7 6"/><circle cx="17" cy="9" r="2.5"/></svg></i></div>
+<div class="tabs"><button id="t1" class="on">طلبات الانضمام</button><button id="t2">الرسائل <i id="ub" style="display:none">0</i></button></div><div id="v1"><div class="stats"><div class="st"><div><small>إجمالي الطلبات</small><b id="s0">0</b></div><i><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#00104C" stroke-width="2"><circle cx="9" cy="8" r="3.5"/><path d="M2 20c0-4 3-6 7-6s7 2 7 6"/><circle cx="17" cy="9" r="2.5"/></svg></i></div>
 <div class="st w"><div><small>قيد المراجعة</small><b id="s1">0</b></div><i><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#B7810A" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></i></div>
 <div class="st a"><div><small>مقبول</small><b id="s2">0</b></div><i><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#1F8A5B" stroke-width="2.4"><circle cx="12" cy="12" r="9"/><path d="M8 12.5l3 3 5-6"/></svg></i></div>
 <div class="st r"><div><small>مرفوض</small><b id="s3">0</b></div><i><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#C0392B" stroke-width="2.4"><circle cx="12" cy="12" r="9"/><path d="M9 9l6 6M15 9l-6 6"/></svg></i></div></div>
 <div class="tools"><input id="q" placeholder="ابحث بالاسم أو البريد..."><select id="f" aria-label="الحالة"><option value="">كل الحالات</option><option value="new">قيد المراجعة</option><option value="accepted">مقبول</option><option value="rejected">مرفوض</option></select><button class="btn ghost" id="rf">تحديث</button></div>
-<div class="card"><table><thead><tr><th>الاسم</th><th class="hm">البريد الإلكتروني</th><th>السن</th><th class="hm">تاريخ التقديم</th><th>الحالة</th><th>إجراء</th></tr></thead><tbody id="tb"></tbody></table></div></div></div>
+<div class="card"><table><thead><tr><th>الاسم</th><th class="hm">البريد الإلكتروني</th><th>السن</th><th class="hm">تاريخ التقديم</th><th>الحالة</th><th>إجراء</th></tr></thead><tbody id="tb"></tbody></table></div></div><div id="v2" style="display:none"><div class="tools"><select id="mf" aria-label="النوع"><option value="">كل الأنواع</option><option value="suggestion">اقتراح</option><option value="complaint">شكوى</option></select><select id="ms" aria-label="الحالة"><option value="">الكل</option><option value="u">غير مقروءة</option><option value="r">مقروءة</option></select><button class="btn ghost" id="mr">تحديث</button></div>
+<div class="card"><table><thead><tr><th>النوع</th><th>المرسل</th><th>الرسالة</th><th class="hm">التاريخ</th><th>الحالة</th><th>إجراء</th></tr></thead><tbody id="mt"></tbody></table></div></div></div></div>
 <div class="modal" id="md"><div class="mb" id="mb"></div></div>
 <script>
 const CFG={URL:"https://jedjixrybyxhanaqokre.supabase.co",KEY:"eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImplZGppeHJ5Ynl4aGFuYXFva3JlIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTU3MDI4NTYsImV4cCI6MjExMTI3ODg1Nn0.cDuijI1dkCsTh5ycPHUPCugEI1_4xQxCko-uhGBEVJs"};
@@ -86,7 +87,20 @@ function openD(id){const x=rows.find(r=>r.id==id);if(!x)return;
 $("md").onclick=e=>{if(e.target.id=="md")$("md").classList.remove("on")};
 $("q").oninput=render;$("f").onchange=render;$("rf").onclick=async()=>{$("rf").textContent="...";await load();render();$("rf").textContent="تحديث"};
 $("out").onclick=()=>{clr();location.reload()};
-async function start(){$("login").style.display="none";$("app").style.display="block";$("demo").style.display=DEMO?"block":"none";await load();render()}
+
+let msgs=[];const KD={suggestion:["اقتراح","p-sug"],complaint:["شكوى","p-cmp"]};
+async function loadM(){if(DEMO){msgs=[];renderM();return}await ensure();const r=await fetch(CFG.URL+"/rest/v1/feedback?select=*&order=created_at.desc",{headers:H()});if(r.ok){msgs=await r.json();renderM()}}
+function renderM(){const k=$("mf").value,s=$("ms").value;const un=msgs.filter(x=>!x.is_read).length;$("ub").textContent=un;$("ub").style.display=un?"inline":"none";
+ const v=msgs.filter(x=>(!k||x.kind===k)&&(!s||(s==="u")===!x.is_read));
+ $("mt").innerHTML=v.length?v.map(x=>`<tr class="${x.is_read?"":"unr"}"><td><span class="pill ${KD[x.kind][1]}">${KD[x.kind][0]}</span></td><td>${esc(x.name||"بدون اسم")}${x.email?`<br><small dir="ltr">${esc(x.email)}</small>`:""}</td><td class="mtxt">${esc(x.message)}</td><td class="hm">${new Date(x.created_at).toLocaleDateString("ar-EG")}</td><td>${x.is_read?"مقروءة":"جديدة"}</td><td><button class="btn ghost" onclick="openM('${x.id}')">عرض</button> <button class="btn ghost" onclick="delM('${x.id}')">حذف</button></td></tr>`).join(""):`<tr><td colspan="6" class="empty">مفيش رسائل</td></tr>`}
+async function setR(id,v){await ensure();const r=await fetch(CFG.URL+"/rest/v1/feedback?id=eq."+id,{method:"PATCH",headers:H(),body:JSON.stringify({is_read:v})});if(r.ok){msgs.find(x=>x.id==id).is_read=v;renderM();return true}alert("تعذر الحفظ");return false}
+function openM(id){const x=msgs.find(r=>r.id==id);if(!x)return;if(!x.is_read)setR(id,true);
+ $("mb").innerHTML=`<h2>${KD[x.kind][0]}</h2><div class="row"><span>المرسل</span><b>${esc(x.name||"بدون اسم")}</b></div><div class="row"><span>البريد</span><b dir="ltr">${esc(x.email||"-")}</b></div><div class="row"><span>التاريخ</span><b>${new Date(x.created_at).toLocaleString("ar-EG")}</b></div><div class="msg">${esc(x.message)}</div>
+ <div class="acts"><button class="btn ghost" onclick="setR('${x.id}',false);$('md').classList.remove('on')">تعليم كغير مقروءة</button><button class="btn no" onclick="delM('${x.id}')">حذف</button><button class="btn ghost" onclick="$('md').classList.remove('on')">إغلاق</button></div>`;$("md").classList.add("on")}
+async function delM(id){if(!confirm("حذف الرسالة نهائيًا؟"))return;await ensure();const r=await fetch(CFG.URL+"/rest/v1/feedback?id=eq."+id,{method:"DELETE",headers:H()});if(r.ok){msgs=msgs.filter(x=>x.id!=id);renderM();$("md").classList.remove("on")}else alert("تعذر الحذف")}
+function tab(n){$("v1").style.display=n==1?"block":"none";$("v2").style.display=n==2?"block":"none";$("t1").classList.toggle("on",n==1);$("t2").classList.toggle("on",n==2)}
+$("t1").onclick=()=>tab(1);$("t2").onclick=()=>tab(2);$("mf").onchange=renderM;$("ms").onchange=renderM;$("mr").onclick=loadM;
+async function start(){$("login").style.display="none";$("app").style.display="block";$("demo").style.display=DEMO?"block":"none";await load();render();loadM()}
 $("lf").onsubmit=async e=>{e.preventDefault();$("le").textContent="";$("lb").disabled=true;
  try{if(DEMO){tok="demo";return start()}
   const r=await fetch(CFG.URL+"/auth/v1/token?grant_type=password",{method:"POST",headers:{apikey:CFG.KEY,"Content-Type":"application/json"},body:JSON.stringify({email:$("em").value,password:$("pw").value})});
