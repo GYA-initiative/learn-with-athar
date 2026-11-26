@@ -1,5 +1,5 @@
 {
-  "rewrites": [{"source": "/og.png", "destination": "/api/og"}],
+  "rewrites": [{"source": "/og.png", "destination": "/api/api/og"}],
   "headers": [
     {"source": "/(.*)", "headers": [{"key": "Cache-Control", "value": "public, max-age=0, must-revalidate"}]}
   ]
