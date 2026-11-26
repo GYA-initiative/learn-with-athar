@@ -1,0 +1,23 @@
+<!DOCTYPE html><html lang="ar" dir="rtl"><head><meta name="robots" content="noindex"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>حالة طلبك | أثر</title>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>:root{--navy:#00104C;--cream:#FFF7D6;--bg:#FFFBEA;--line:#EADFB8}*{box-sizing:border-box}body{margin:0;background:var(--bg);color:#0B1A4A;font:400 16px/1.6 Cairo,Tahoma,sans-serif}
+.top{background:var(--navy);padding:12px 14px;display:flex;align-items:center}.top a.br{color:var(--cream);text-decoration:none;font-weight:800;font-size:22px;flex:1}.top a.bk{background:var(--cream);color:var(--navy);padding:9px 18px;border-radius:14px;text-decoration:none;font-weight:800;border:2px solid #C9B66A}
+.w{max-width:520px;margin:0 auto;padding:22px 16px 50px}h1{margin:4px 0 4px;font-size:32px;line-height:1.25}p.s{color:#5B6485;margin:0 0 20px}
+.c{background:#fff;border:1px solid var(--line);border-radius:18px;padding:22px;box-shadow:0 12px 36px #00104C14}label{display:block;font-weight:700;font-size:14px;margin:14px 0 6px}
+input{width:100%;padding:14px 16px;border:1px solid var(--line);border-radius:12px;font:inherit;background:#fff}
+button{margin-top:20px;width:100%;background:var(--navy);color:#fff;border:0;border-radius:14px;padding:15px;font:inherit;font-weight:800;font-size:17px;cursor:pointer}button:disabled{opacity:.6}
+.err{color:#C0392B;font-size:14px;min-height:20px;margin-top:10px}.res{display:none;text-align:center}.res .i{font-size:54px}.res b{font-size:24px;display:block;margin:6px 0}.res.acc b{color:#1E8E4E}.res.rej b{color:#C0392B}.res.new b{color:#B7791F}.lo{background:none;color:#5B6485;text-decoration:underline;margin-top:14px;font-weight:600;font-size:15px}</style></head><body>
+<div class="top"><a class="br" href="/">ATHAR | أثر</a><a class="bk" href="/">الرئيسية</a></div>
+<div class="w"><h1>حالة طلبك</h1><p class="s">سجّل دخول بنفس الإيميل وكلمة المرور اللي قدمت بيهم.</p>
+<form class="c" id="f"><label>البريد الإلكتروني</label><input id="e" type="email" required dir="ltr" autocomplete="email"><label>كلمة المرور</label><input id="p" type="password" required dir="ltr" autocomplete="current-password"><button id="b">عرض الحالة</button><div class="err" id="er"></div></form>
+<div class="c res" id="r"><div class="i" id="ri"></div><b id="rt"></b><div id="rd"></div><button class="lo" id="lo">تسجيل خروج</button></div></div>
+<script>const CFG={URL:"https://jedjixrybyxhanaqokre.supabase.co",KEY:"eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImplZGppeHJ5Ynl4aGFuYXFva3JlIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTU3MDI4NTYsImV4cCI6MjExMTI3ODg1Nn0.cDuijI1dkCsTh5ycPHUPCugEI1_4xQxCko-uhGBEVJs"};const $=i=>document.getElementById(i);
+const ST={new:["⏳","طلبك قيد المراجعة","وصل طلبك وهنراجعه ونرد عليك قريب.","new"],accepted:["🎉","تم قبولك!","مبروك، تم قبولك في فريق أثر. هنتواصل معاك على رقم الهاتف اللي سجلته.","acc"],rejected:["💬","للأسف لم يتم قبول طلبك","شكرًا على اهتمامك بأثر.","rej"]};
+$("lo").onclick=()=>{$("r").style.display="none";$("f").style.display="block";$("p").value=""};
+$("f").onsubmit=async ev=>{ev.preventDefault();$("er").textContent="";$("b").disabled=true;
+try{const r=await fetch(CFG.URL+"/auth/v1/token?grant_type=password",{method:"POST",headers:{apikey:CFG.KEY,"Content-Type":"application/json"},body:JSON.stringify({email:$("e").value.trim(),password:$("p").value})});const j=await r.json();
+if(!r.ok||!j.access_token){$("er").textContent="الإيميل أو كلمة المرور غلط";return}
+const q=await fetch(CFG.URL+"/rest/v1/applications?select=name,status&order=created_at.desc&limit=1",{headers:{apikey:CFG.KEY,Authorization:"Bearer "+j.access_token}});const a=await q.json();
+if(!q.ok||!a.length){$("er").textContent="مفيش طلب مسجل بالإيميل ده";return}
+const s=ST[a[0].status]||ST.new;$("r").className="c res "+s[3];$("ri").textContent=s[0];$("rt").textContent=(a[0].name?a[0].name+"، ":"")+s[1];$("rd").textContent=s[2];$("f").style.display="none";$("r").style.display="block"}
+catch(e){$("er").textContent="حصل خطأ، جرّب تاني"}finally{$("b").disabled=false}};</script></body></html>
