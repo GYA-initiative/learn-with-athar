@@ -29,7 +29,7 @@ header .sp{flex:1}header .btn{background:#ffffff1f;padding:8px 14px}
 .card{background:#fff;border:1px solid var(--line);border-radius:14px;overflow:hidden}
 table{width:100%;border-collapse:collapse}th{background:var(--cream);text-align:right;padding:12px 14px;font-size:13px;color:var(--navy)}
 td{padding:12px 14px;border-top:1px solid var(--line);font-size:14px}tr:hover td{background:#FFFDF2}
-.msgc{max-width:320px;color:#5B6485}.pill{display:inline-block;padding:2px 12px;border-radius:99px;font-size:12px;font-weight:700;color:#fff}
+.pill{display:inline-block;padding:2px 12px;border-radius:99px;font-size:12px;font-weight:700;color:#fff}
 .p-new{background:var(--wait)}.p-acc{background:var(--ok)}.p-rej{background:var(--no)}
 .empty{text-align:center;color:var(--mute);padding:34px}
 .modal{position:fixed;inset:0;background:#00104C88;display:none;place-items:center;padding:16px;z-index:9}.modal.on{display:grid}
@@ -80,7 +80,7 @@ function render(){
  const v=rows.filter(x=>(!f||x.status===f)&&(!q||(x.name+" "+x.email).toLowerCase().includes(q)));
  $("tb").innerHTML=v.length?v.map(x=>`<tr><td><b>${esc(x.name)}</b></td><td class="hm" dir="ltr" style="text-align:right">${esc(x.email)}</td><td>${esc(x.age)}</td><td class="hm">${new Date(x.created_at).toLocaleDateString("ar-EG")}</td><td><span class="pill ${ST[x.status][1]}">${ST[x.status][0]}</span></td><td><button class="btn ghost" onclick="openD('${x.id}')">عرض التفاصيل</button></td></tr>`).join(""):`<tr><td colspan="6" class="empty">مفيش طلبات مطابقة</td></tr>`}
 function openD(id){const x=rows.find(r=>r.id==id);if(!x)return;
- $("mb").innerHTML=`<h2>تفاصيل الطلب</h2><div class="row"><span>الاسم</span><b>${esc(x.name)}</b></div><div class="row"><span>البريد</span><b dir="ltr">${esc(x.email)}</b></div><div class="row"><span>السن</span><b>${esc(x.age)}</b></div><div class="row"><span>التاريخ</span><b>${new Date(x.created_at).toLocaleString("ar-EG")}</b></div><div class="row"><span>الحالة</span><span class="pill ${ST[x.status][1]}" style="color:#fff">${ST[x.status][0]}</span></div><div class="msg">${esc(x.message)||"بدون رسالة"}</div>
+ $("mb").innerHTML=`<h2>تفاصيل الطلب</h2><div class="row"><span>الاسم</span><b>${esc(x.name)}</b></div><div class="row"><span>البريد</span><b dir="ltr">${esc(x.email)}</b></div><div class="row"><span>السن</span><b>${esc(x.age)}</b></div><div class="row"><span>التاريخ</span><b>${new Date(x.created_at).toLocaleString("ar-EG")}</b></div><div class="row"><span>الحالة</span><span class="pill ${ST[x.status][1]}" style="color:#fff">${ST[x.status][0]}</span></div>
  <div class="acts"><button class="btn ok" onclick="setSt('${x.id}','accepted')">قبول</button><button class="btn no" onclick="setSt('${x.id}','rejected')">رفض</button><button class="btn ghost" onclick="setSt('${x.id}','new')">رجوع لقيد المراجعة</button><button class="btn ghost" onclick="$('md').classList.remove('on')">إغلاق</button></div>`;
  $("md").classList.add("on")}
 $("md").onclick=e=>{if(e.target.id=="md")$("md").classList.remove("on")};
