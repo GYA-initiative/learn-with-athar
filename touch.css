@@ -1,0 +1,3 @@
+/* منع الزووم بالدبل تاتش مع الحفاظ على زووم الأصابع */
+html,body{touch-action:manipulation}
+a,button,select,input,textarea,label,summary,[role="button"],.ocard,.mapcard,.sc,.mk,.chip,.tag{touch-action:manipulation}
