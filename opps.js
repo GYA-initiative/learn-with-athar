@@ -73,7 +73,7 @@ function oStatus(o){
    if(days<0)return {cls:"closed",txt:"مغلقة"};
    if(days<=21)return {cls:"soon",txt:"اقترب الموعد النهائي"};
    return {cls:"open",txt:"متاحة"};}}
- if(o.deadline_text&&String(o.deadline_text).trim())return {cls:"soon",txt:"المواعيد حسب الجهة المانحة"};
+ if(o.deadline_text&&String(o.deadline_text).trim()){const t=String(o.deadline_text).trim();return {cls:"soon",txt:t.length>64?t.slice(0,62)+"…":t};}
  return {cls:"soon",txt:"غير محدد"};
 }
 function oVerify(o){
