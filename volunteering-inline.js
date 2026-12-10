@@ -1,0 +1,1 @@
+const OKIND="volunteer",OKEYA="place",OKEYB="field",OKEYC="mode",OUNIT="فرصة",OGO="شارك الآن",OEMPTY_T="لسه مفيش فرص تطوع منشورة",OEMPTY_P="هنضيف فرص تطوع حقيقية بروابطها الرسمية أول ما تتاح.",OEMPTY_ICON='<path d="M12 21s-7-4.6-9.5-9A5.5 5.5 0 0 1 12 6.6 5.5 5.5 0 0 1 21.5 12C19 16.4 12 21 12 21z"/>';

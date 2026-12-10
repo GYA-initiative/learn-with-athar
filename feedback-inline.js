@@ -1,0 +1,7 @@
+const CFG={URL:"https://jedjixrybyxhanaqokre.supabase.co",KEY:"eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImplZGppeHJ5Ynl4aGFuYXFva3JlIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTU3MDI4NTYsImV4cCI6MjExMTI3ODg1Nn0.cDuijI1dkCsTh5ycPHUPCugEI1_4xQxCko-uhGBEVJs"};const $=i=>document.getElementById(i);
+$("f").onsubmit=async ev=>{ev.preventDefault();if($("h").value)return;const last=+localStorage.getItem("fbt")||0;if(Date.now()-last<60000){$("er").textContent="استنى دقيقة قبل ما تبعت رسالة تانية.";return}
+const msg=$("m").value.trim();if(msg.length<3){$("er").textContent="اكتب رسالة أطول شوية.";return}
+$("b").disabled=true;$("er").textContent="";
+try{const r=await fetch(CFG.URL+"/rest/v1/feedback",{method:"POST",headers:{apikey:CFG.KEY,Authorization:"Bearer "+CFG.KEY,"Content-Type":"application/json",Prefer:"return=minimal"},body:JSON.stringify({kind:$("t").value,name:$("n").value.trim()||null,email:$("e").value.trim()||null,message:msg})});
+if(!r.ok){$("er").textContent="حصلت مشكلة، جرب تاني بعد شوية.";$("b").disabled=false;return}
+localStorage.setItem("fbt",Date.now());$("f").style.display="none";$("ok").style.display="block"}catch(e){$("er").textContent="حصلت مشكلة، جرب تاني.";$("b").disabled=false}};

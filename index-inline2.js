@@ -1,0 +1,1 @@
+document.getElementById("mn").onclick=function(){document.getElementById("dd").classList.toggle("on")};document.querySelectorAll("#dd a").forEach(function(a){a.addEventListener("click",function(){document.getElementById("dd").classList.remove("on")})})
