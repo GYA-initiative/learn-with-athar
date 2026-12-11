@@ -2,7 +2,7 @@
 (function(){var U="https://jedjixrybyxhanaqokre.supabase.co/rest/v1/clicks",K="eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImplZGppeHJ5Ynl4aGFuYXFva3JlIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTU3MDI4NTYsImV4cCI6MjExMTI3ODg1Nn0.cDuijI1dkCsTh5ycPHUPCugEI1_4xQxCko-uhGBEVJs";window.athLog=function(kind,via,item){try{var v=localStorage.getItem("athar_vid");if(!v){v=(window.crypto&&crypto.randomUUID?crypto.randomUUID():String(Math.random()).slice(2)+Date.now()).slice(0,36);localStorage.setItem("athar_vid",v)}fetch(U,{method:"POST",headers:{apikey:K,Authorization:"Bearer "+K,"Content-Type":"application/json",Prefer:"return=minimal"},body:JSON.stringify({vid:v,kind:kind,via:via,item:String(item||"").slice(0,160)||null}),keepalive:true}).catch(function(){})}catch(e){}}})();
 const OCFG={URL:"https://jedjixrybyxhanaqokre.supabase.co",KEY:"eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImplZGppeHJ5Ynl4aGFuYXFva3JlIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTU3MDI4NTYsImV4cCI6MjExMTI3ODg1Nn0.cDuijI1dkCsTh5ycPHUPCugEI1_4xQxCko-uhGBEVJs"};
 const $=i=>document.getElementById(i);
-const bidiTxt=v=>String(v==null?"":v).replace(/[\x20-\x7E\u00A0-\u024F]+/g,m=>/[A-Za-z]/.test(m)?"\u2066"+m+"\u2069":m);
+const bidiTxt=v=>String(v==null?"":v).replace(/[\x20-\x7E\u00A0-\u024F]+/g,m=>{const c=m.trim();return /[A-Za-z]/.test(c)?m.replace(c,"\u2066"+c+"\u2069"):m;});
 const bidi=v=>esc(bidiTxt(v));
 const esc=s=>String(s==null?"":s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const domOf=u=>{try{return new URL(u).hostname.replace(/^www\./,"")}catch(e){return""}};
