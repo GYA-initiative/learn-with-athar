@@ -88,8 +88,8 @@ function list(){
  if(window.MOREIO){renderBatch()}else{while(shown<cur.length)renderBatch()}}
 function openD(i){
  const x=cur[i];if(!x)return;
- $("mt").textContent=x[1];
- $("mb").innerHTML='<div class="mrow"><b>المنصة</b><span>'+x[2]+'</span></div><div class="mrow"><b>المجال</b><span>'+x[0]+'</span></div><div class="mrow"><b>اللغة</b><span>'+LANG[x[4]]+'</span></div><div class="mrow"><b>الشهادة</b><span class="tag cert" style="background:'+CERT[x[5]][1]+'">'+CERT[x[5]][0]+'</span></div><div class="mrow"><b>الرابط الرسمي</b><span style="direction:ltr;font-size:13px">'+x[6]+'</span></div><p class="mnote">المستوى والمدة وباقي التفاصيل متاحة على الصفحة الرسمية للكورس.</p><a class="btn" style="margin-top:14px" href="'+x[3]+'" target="_blank" rel="noopener">التسجيل في الكورس ←</a>';
+ $("mt").textContent=bidi(x[1]);
+ $("mb").innerHTML='<div class="mrow"><b>المنصة</b><span>'+bidi(x[2])+'</span></div><div class="mrow"><b>المجال</b><span>'+x[0]+'</span></div><div class="mrow"><b>اللغة</b><span>'+LANG[x[4]]+'</span></div><div class="mrow"><b>الشهادة</b><span class="tag cert" style="background:'+CERT[x[5]][1]+'">'+CERT[x[5]][0]+'</span></div><div class="mrow"><b>الرابط الرسمي</b><span style="direction:ltr;font-size:13px">'+x[6]+'</span></div><p class="mnote">المستوى والمدة وباقي التفاصيل متاحة على الصفحة الرسمية للكورس.</p><a class="btn" style="margin-top:14px" href="'+x[3]+'" target="_blank" rel="noopener">التسجيل في الكورس ←</a>';
  $("mv").classList.add("on");document.body.style.overflow="hidden";
  getDet().then(D=>{const d=D&&D[x[3]];if(!d||$("mt").textContent!==x[1])return;const E=t=>String(t).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
   const dur=t=>{const m=/^(\d+) min$/.exec(t||"");if(!m)return t||"";const n=+m[1],h=Math.floor(n/60),r=n%60;return (h?h+" ساعة":"")+(h&&r?" و ":"")+(r?r+" دقيقة":"")};
