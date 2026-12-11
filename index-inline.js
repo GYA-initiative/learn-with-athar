@@ -19,7 +19,7 @@ function chips(){
  const bt=(a,on,txt,k,g)=>'<button class="chip '+(g||"")+(on?"on":"")+'" '+a+(k===0&&!on?' disabled style="opacity:.4;cursor:not-allowed"':'')+'>'+txt+' <small>'+nf(k)+'</small></button>';
  $("fields").innerHTML=[["","الكل"]].concat(fields.map(f=>[f,f])).map(([v,t])=>bt('data-f="'+v+'"',S.f===v,t,mf[v]||0)).join("");
  $("langs").innerHTML=[["ar","عربي"],["en","إنجليزي"]].map(([k,t])=>bt('data-l="'+k+'"',S.l===k,t,ml[k]||0)).join("");
- $("certs").innerHTML=["g","y"].map(k=>[k,CERT[k][0]]).map(([k,t])=>bt('data-c="'+k+'"',S.c===k,t,mc[k]||0)).join("");
+ $("certs").innerHTML=["g","b","y","n","u"].map(k=>[k,CERT[k][0]]).map(([k,t])=>bt('data-c="'+k+'"',S.c===k,t,mc[k]||0)).join("");
  if(window._chipsAnim){["fields","certs","langs"].forEach(id=>$(id).classList.remove("play"))}
  else{window._chipsAnim=1;["fields","certs","langs"].forEach(id=>$(id).classList.add("play"));[...$("fgrid").querySelectorAll(".chip")].forEach((c,i)=>c.style.setProperty("--i",i))}}
 function srcLine(u){try{var a=new URL(u);var h=a.hostname.replace(/^www\./,''),pt=a.pathname.replace(/\/$/,'');var p=h+pt;if(p.length>46){var seg=pt.split('/').filter(Boolean);p=h+'/…/'+(seg[seg.length-1]||'')}if(p.length>58)p=p.slice(0,57)+'…';p=p.replace(/&/g,'&amp;').replace(/</g,'&lt;');return '<div class="src" dir="ltr">'+p+'</div>'}catch(e){return ''}}
