@@ -11,7 +11,7 @@ let cur=[],shown=0;const BATCH=48;
 function chips(){
  const cc=(k)=>{const m={};for(const x of C){if((k!=="f"&&S.f&&x[0]!==S.f)||(k!=="c"&&S.c&&x[5]!==S.c)||(k!=="l"&&S.l&&x[4]!==S.l))continue;const v=k==="f"?x[0]:k==="c"?x[5]:x[4];m[v]=(m[v]||0)+1;m[""]=(m[""]||0)+1}return m};
  const mf=cc("f"),mc=cc("c"),ml=cc("l");
- const bt=(a,on,txt,k,g)=>'<button class="chip '+(g||"")+(on?"on":"")+'" '+a+(k===0&&!on?' disabled style="opacity:.4;cursor:not-allowed"':'')+'>'+txt+' <small>'+k+'</small></button>';
+ const bt=(a,on,txt,k,g)=>'<button class="chip '+(g||"")+(on?"on":"")+'" '+a+(k===0&&!on?' disabled style="opacity:.4;cursor:not-allowed"':'')+'>'+txt+' <small>'+nf(k)+'</small></button>';
  $("fields").innerHTML=[["","الكل"]].concat(fields.map(f=>[f,f])).map(([v,t])=>bt('data-f="'+v+'"',S.f===v,t,mf[v]||0)).join("");
  $("langs").innerHTML=[["ar","عربي"],["en","إنجليزي"]].map(([k,t])=>bt('data-l="'+k+'"',S.l===k,t,ml[k]||0)).join("");
  $("certs").innerHTML=["g","y"].map(k=>[k,CERT[k][0]]).map(([k,t])=>bt('data-c="'+k+'"',S.c===k,t,mc[k]||0)).join("");
