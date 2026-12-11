@@ -2,6 +2,7 @@
 const CERT={g:["شهادة مجانية","#1F8A5B"],b:["مجاني بشروط","#2F6FDE"],y:["الشهادة مدفوعة","#B7810A"],n:["بدون شهادة","#6B7186"],u:["تحقق من الشهادة","#8A6BB0"]};
 const LANG={ar:"عربي",en:"إنجليزي"};
 const $=i=>document.getElementById(i);
+const nf=n=>{try{return Number(n).toLocaleString('ar-EG')}catch(e){return String(n)}};
 window.RVIO=("IntersectionObserver" in window)?new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add("in");RVIO.unobserve(e.target)}}),{rootMargin:"0px 0px -30px 0px",threshold:.05}):null;
 window.MOREIO=("IntersectionObserver" in window)?new IntersectionObserver(es=>{if(es.some(e=>e.isIntersecting))renderBatch()},{rootMargin:"700px 0px"}):null;
 const S={f:"",c:"",q:"",l:""};
@@ -30,7 +31,7 @@ function renderBatch(){
 function list(){
  const q=S.q.trim().toLowerCase();
  cur=C.filter(x=>(!S.f||x[0]===S.f)&&(!S.c||x[5]===S.c)&&(!S.l||x[4]===S.l)&&(!q||(x[8]||(x[8]=(x[1]+" "+x[2]+" "+x[0]+" "+LANG[x[4]]).toLowerCase())).includes(q)));
- $("cnt").textContent=cur.length+" كورس";
+ $("cnt").textContent=nf(cur.length)+" كورس";
  shown=0;$("out").innerHTML="";
  if(!cur.length){$("out").innerHTML='<div style="grid-column:1/-1;text-align:center;padding:24px"><p>مفيش نتائج بالفلاتر دي.</p><button id="rst" class="chip">مسح الفلاتر والبحث</button></div>';return}
  if(window.MOREIO){renderBatch()}else{while(shown<cur.length)renderBatch()}}
