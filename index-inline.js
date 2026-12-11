@@ -47,7 +47,8 @@ const CX=new Set(["https://learn.saylor.org/",
 "https://www.coursera.org/learn/research-writing-foundations",
 "https://www.coursera.org/learn/clarity-and-style-in-writing",
 "https://www.coursera.org/learn/population-and-community-ecology",
-"https://www.coursera.org/learn/cellular-reproduction"]);
+"https://www.coursera.org/learn/cellular-reproduction",
+"https://picoctf.org/"]);
 const CO={"https://learn.microsoft.com/en-us/training/paths/viva-glint-360-feedback program/": ["Learn about the Microsoft Viva Glint 360 feedback program", "https://learn.microsoft.com/en-us/training/paths/viva-glint-360-feedback%20program/"], "https://www.edx.org/learn/architecture/tokyo-institute-of-technology-japanese-architecture-and-structural-design": ["Japanese Architecture and Structural Design", "https://www.edx.org/learn/architecture/institute-of-science-tokyo-japanese-architecture-and-structural-design-2"], "https://www.edx.org/learn/science/tokyo-institute-of-technology-science-engineering-ai-data-ethics-ke-xue-ji-shu-ailun-li": ["Science, Engineering, AI & Data Ethics", "https://www.edx.org/learn/engineering/institute-of-science-tokyo-science-engineering-ai-data-ethics-ke-xue-ji-shu-ailun-li"], "https://www.edx.org/learn/law/tokyo-institute-of-technology-basic-japanese-civil-law-2": ["Basic Japanese Civil Law 2", "https://www.edx.org/learn/law/institute-of-science-tokyo-basic-japanese-civil-law-2-2"], "https://www.edx.org/learn/law/tokyo-institute-of-technology-basic-japanese-civil-law": ["Basic Japanese Civil Law", "https://www.edx.org/learn/law/institute-of-science-tokyo-basic-japanese-civil-law-3"]};
 const HOSTALIAS={'ar.khanacademy.org':'www.khanacademy.org','www.coursera.org':'coursera.org'};
 const MARKDATA={};if(window.MARKS)Object.assign(MARKDATA,window.MARKS);
