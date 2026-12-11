@@ -209,3 +209,15 @@ function openO(i){
   if($("ov").classList.contains("on")&&$("ot2").textContent===o.title){const sc=document.querySelector("#ov .omc");const t=sc?sc.scrollTop:0;rO(i);if(sc)sc.scrollTop=t}
  }).catch(()=>{});
 }
+
+/* deep link: /scholarships?id=<row id> opens that item's panel */
+(function(){try{
+ var m=location.search.match(/[?&]id=([^&]+)/);if(!m)return;
+ var id=decodeURIComponent(m[1]),tries=0;
+ var t=setInterval(function(){tries++;
+  if(typeof ODATA!=="undefined"&&ODATA&&ODATA.length){
+   clearInterval(t);
+   for(var k=0;k<ODATA.length;k++){if(String(ODATA[k].id)===id){if(typeof openO==="function")openO(k);break}}
+  }else if(tries>60){clearInterval(t)}
+ },250);
+}catch(e){}})();
