@@ -130,3 +130,4 @@ document.addEventListener("error",function(e){var i=e.target;if(i&&i.tagName==="
   }else if(tries>60){clearInterval(t)}
  },250);
 }catch(e){}})();
+/* build-touch: retrigger deploy for the ?c= deep link */
