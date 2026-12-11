@@ -14,8 +14,11 @@ function shade(n,max){var t=n/max;return t>.66?"#3f2a47":t>.33?"#7a5590":t>.15?"
 function fmt(d){try{return new Date(d).toLocaleDateString("ar-EG",{day:"numeric",month:"long",year:"numeric"})}catch(e){return d}}
 function ctry(o){return String(o.country||"").trim()}
 function load(){
- var key=OKEY();
- fetch(U+"?kind=eq.scholarship&active=is.true&select=id,title,org,url,country,level,funding,deadline,deadline_text,opens_at&order=sort.asc,created_at.desc&limit=500",{headers:{apikey:key}}).then(function(r){if(!r.ok)throw 0;return r.json()}).then(function(a){D=a;build()}).catch(function(){$("pn").innerHTML='<h2>تعذر تحميل البيانات</h2><p>تأكد من الاتصال وحدّث الصفحة.</p>'});
+ var key=OKEY(),SEL="id,title,org,url,country,level,funding,deadline,deadline_text,opens_at",ORD="sort.asc,created_at.desc,id.asc",CH=1000,acc=[],from=0;
+ function step(){
+  return fetch(U+"?kind=eq.scholarship&active=is.true&select="+SEL+"&order="+ORD+"&limit="+CH+"&offset="+from,{headers:{apikey:key}}).then(function(r){if(!r.ok)throw 0;return r.json()}).then(function(p){if(!Array.isArray(p))throw 0;acc=acc.concat(p);if(p.length<CH||acc.length>=20000)return acc;from+=CH;return step()});
+ }
+ step().then(function(a){D=a;build()}).catch(function(){$("pn").innerHTML='<h2>تعذر تحميل البيانات</h2><p>تأكد من الاتصال وحدّث الصفحة.</p>'});
 }
 function OKEY(){return window.__ATHKEY}
 function build(){

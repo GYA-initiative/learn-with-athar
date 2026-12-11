@@ -26,9 +26,18 @@ function obuildV(){
 }
 async function oload(){
  try{
-  const r=await fetch(OCFG.URL+"/rest/v1/opportunities?kind=eq."+OKIND+"&active=is.true&select=id,kind,title,org,url,country,level,funding,field,place,deadline,deadline_text,lang,active,sort,created_at,opens_at,mode,verified_at,updated_at" + (OKIND==="volunteer"?"&order=created_at.desc":"&order=sort.asc,created_at.desc") + "&limit=500",{headers:{apikey:OCFG.KEY}});
-  if(!r.ok)throw 0;
-  ODATA=await r.json();if(!Array.isArray(ODATA))throw 0;
+  const SEL="id,kind,title,org,url,country,level,funding,field,place,deadline,deadline_text,lang,active,sort,created_at,opens_at,mode,verified_at,updated_at";
+  const ORD=OKIND==="volunteer"?"created_at.desc,id.asc":"sort.asc,created_at.desc,id.asc";
+  const CH=1000;let acc=[],from=0;
+  for(;;){
+   const r=await fetch(OCFG.URL+"/rest/v1/opportunities?kind=eq."+OKIND+"&active=is.true&select="+SEL+"&order="+ORD+"&limit="+CH+"&offset="+from,{headers:{apikey:OCFG.KEY}});
+   if(!r.ok)throw 0;
+   const pg=await r.json();if(!Array.isArray(pg))throw 0;
+   acc=acc.concat(pg);
+   if(pg.length<CH||acc.length>=20000)break;
+   from+=CH;
+  }
+  ODATA=acc;
   try{localStorage.setItem("ath_o_"+OKIND,JSON.stringify(ODATA))}catch(e){}
  }catch(e){
   ODATA=[];try{ODATA=JSON.parse(localStorage.getItem("ath_o_"+OKIND)||"[]")}catch(x){}
