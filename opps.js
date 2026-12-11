@@ -2,7 +2,8 @@
 (function(){var U="https://jedjixrybyxhanaqokre.supabase.co/rest/v1/clicks",K="eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImplZGppeHJ5Ynl4aGFuYXFva3JlIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTU3MDI4NTYsImV4cCI6MjExMTI3ODg1Nn0.cDuijI1dkCsTh5ycPHUPCugEI1_4xQxCko-uhGBEVJs";window.athLog=function(kind,via,item){try{var v=localStorage.getItem("athar_vid");if(!v){v=(window.crypto&&crypto.randomUUID?crypto.randomUUID():String(Math.random()).slice(2)+Date.now()).slice(0,36);localStorage.setItem("athar_vid",v)}fetch(U,{method:"POST",headers:{apikey:K,Authorization:"Bearer "+K,"Content-Type":"application/json",Prefer:"return=minimal"},body:JSON.stringify({vid:v,kind:kind,via:via,item:String(item||"").slice(0,160)||null}),keepalive:true}).catch(function(){})}catch(e){}}})();
 const OCFG={URL:"https://jedjixrybyxhanaqokre.supabase.co",KEY:"eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImplZGppeHJ5Ynl4aGFuYXFva3JlIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTU3MDI4NTYsImV4cCI6MjExMTI3ODg1Nn0.cDuijI1dkCsTh5ycPHUPCugEI1_4xQxCko-uhGBEVJs"};
 const $=i=>document.getElementById(i);
-const bidi=v=>esc(String(v==null?"":v).replace(/[\x20-\x7E\u00A0-\u024F]+/g,m=>/[A-Za-z]/.test(m)?"\u2066"+m+"\u2069":m));
+const bidiTxt=v=>String(v==null?"":v).replace(/[\x20-\x7E\u00A0-\u024F]+/g,m=>/[A-Za-z]/.test(m)?"\u2066"+m+"\u2069":m);
+const bidi=v=>esc(bidiTxt(v));
 const esc=s=>String(s==null?"":s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const domOf=u=>{try{return new URL(u).hostname.replace(/^www\./,"")}catch(e){return""}};
 const OLANG={ar:"عربي",en:"إنجليزي"};
@@ -177,8 +178,8 @@ function fmt(s){
 }
 function rO(i){
  const o=ODATA[i];if(!o)return;
- $("ot2").textContent=o.title;
- const row=(k,v)=>v?'<div class="orow"><b>'+k+'</b><span>'+esc(v)+'</span></div>':"";
+ $("ot2").textContent=bidiTxt(o.title);
+ const row=(k,v)=>v?'<div class="orow"><b>'+k+'</b><span>'+bidi(v)+'</span></div>':"";
  const lang=o.lang?(OLANG[o.lang]||o.lang):"";
  let h=row("الجهة",o.org)+row("الدولة",o.country)+row(OKEYA==="level"?"الدرجة":"المكان",o[OKEYA])+((typeof OKIND!=="undefined"&&OKIND==="volunteer")?row("نمط التطوع",o.mode):((typeof OKIND!=="undefined"&&OKIND==="competition")?row("النمط",o.mode):""))+(OKEYB==="country"||OKEYB==="field"?"":row(OKEYB==="funding"?"التمويل":"المجال",o[OKEYB]))+(OKEYA==="level"?row("المجال",o.field):row("المجال",o.field))+row("اللغة",lang)+(o.opens_at?row("يفتح",dfm(o.opens_at)):"")+(o.deadline?row("يغلق",dfm(o.deadline)):"")+((typeof OKIND!=="undefined"&&OKIND==="scholarship")?row("مدة المنحة",o.duration)+row("السن",o.age)+row("شرط اللغة",o.lang_req)+row("عدد المنح",o.awards):"");
  const _st=oStatus(o),_vf=oVerify(o),_up=oUpdated(o);h+=row("حالة الفرصة",_st.txt)+row("درجة التحقق",_vf.txt)+row("آخر تحديث",_up?dfm(_up):"");
