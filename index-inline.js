@@ -1,7 +1,7 @@
 
 const CERT={g:["شهادة مجانية","#1F8A5B"],b:["مجاني بشروط","#2F6FDE"],y:["الشهادة مدفوعة","#B7810A"],n:["بدون شهادة","#6B7186"],u:["تحقق من الشهادة","#8A6BB0"]};
 const LANG={ar:"عربي",en:"إنجليزي"};
-var BIDI=m=>/[A-Za-z]/.test(m)?"\u2066"+m+"\u2069":m;var bidi=s=>String(s==null?"":s).replace(/[\x20-\x7E\u00A0-\u024F]+/g,BIDI);
+var bidi=s=>String(s==null?"":s).replace(/[\x20-\x7E\u00A0-\u024F]+/g,function(m){var c=m.trim();return /[A-Za-z]/.test(c)?m.replace(c,"\u2066"+c+"\u2069"):m;});
 const $=i=>document.getElementById(i);
 const nf=n=>{try{return Number(n).toLocaleString('ar-EG')}catch(e){return String(n)}};
 window.RVIO=("IntersectionObserver" in window)?new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add("in");RVIO.unobserve(e.target)}}),{rootMargin:"0px 0px -30px 0px",threshold:.05}):null;
