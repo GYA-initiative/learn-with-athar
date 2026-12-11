@@ -8,8 +8,8 @@ var D=[],by={},glob=[],sel=null;
 var XL={"knb.kemdiktisaintek.go.id":"knb.kemdiktisaintek.go.id.png","mandelarhodes.org":"mandelarhodes.org.png","lunduniversity.lu.se":"lunduniversity.lu.se.png","globalugrad.org":"globalugrad.org.png","international.join-tsinghua.edu.cn":"tsinghua-join.png","schwarzmanscholars.org":"schwarzmanscholars.org.png","erasmus-plus.ec.europa.eu":"erasmus-plus.ec.europa.eu.png","studienstiftung.de":"studienstiftung.de.png","humphreyfellowship.org":"humphreyfellowship.org.png"};
 function lgf(d){if(XL[d])return XL[d];if(OLOGO[d])return OLOGO[d];var ks=Object.keys(OLOGO).sort(function(a,b){return b.length-a.length});for(var i=0;i<ks.length;i++){if(d.slice(-ks[i].length-1)==="."+ks[i])return OLOGO[ks[i]]}return""}
 function logo(o){var f=lgf(domOf(o.url));if(!f)return"";return '<img src="/i/logos/'+esc(f)+'" alt="">'}
-function fix(r){r.querySelectorAll("img").forEach(function(i){i.addEventListener("error",function(){i.remove()})})}
-function lo(o){return '<span class="lo" data-l="'+esc((o.org||"?")[0])+'">'+logo(o)+'</span>'}
+function fix(r){r.querySelectorAll("img").forEach(function(i){i.addEventListener("error",function(){var p=i.parentNode;i.remove();if(p&&!p.textContent.trim())p.textContent=p.dataset.l||"?"})})}
+function lo(o){var L=esc((o.org||"?")[0]);return '<span class="lo" data-l="'+L+'">'+(logo(o)||L)+'</span>'}
 function shade(n,max){var t=n/max;return t>.66?"#3f2a47":t>.33?"#7a5590":t>.15?"#a98bb8":"#d8c9e0"}
 function fmt(d){try{return new Date(d).toLocaleDateString("ar-EG",{day:"numeric",month:"long",year:"numeric"})}catch(e){return d}}
 function ctry(o){return String(o.country||"").trim()}
