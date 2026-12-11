@@ -118,3 +118,15 @@ if(window.MOREIO)MOREIO.observe($("sent"));
 chips();list();
 
 document.addEventListener("error",function(e){var i=e.target;if(i&&i.tagName==="IMG"&&i.closest&&i.closest(".logo")){var p=i.parentNode;p.textContent=p.dataset.l||""}},true);
+
+/* deep link: /?c=<course index> opens that course's panel */
+(function(){try{
+ var m=location.search.match(/[?&]c=(\d+)/);if(!m)return;
+ var want=+m[1],tries=0;
+ var t=setInterval(function(){tries++;
+  if(typeof cur!=="undefined"&&cur&&cur.length){
+   clearInterval(t);
+   if(cur[want]&&typeof openD==="function")openD(want);
+  }else if(tries>60){clearInterval(t)}
+ },250);
+}catch(e){}})();
