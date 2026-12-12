@@ -28,7 +28,7 @@ function obuildV(){
 }
 async function oload(){
  try{
-  const SEL="id,kind,title,org,url,country,level,funding,field,place,deadline,deadline_text,lang,active,sort,created_at,opens_at,mode,verified_at,updated_at";
+  const SEL="id,kind,title,org,url,country,level,funding,field,place,deadline,deadline_text,lang,active,sort,created_at,opens_at,mode,verified_at,updated_at,description,benefits,coverage,conditions,selection,steps,documents,official_notes,contact,duration,age,lang_req,awards,programs,commitment,branches,sources";
   const ORD=OKIND==="volunteer"?"created_at.desc,id.asc":"sort.asc,created_at.desc,id.asc";
   const CH=1000;let acc=[],from=0;
   for(;;){
@@ -168,7 +168,7 @@ document.head.appendChild(st3);
  document.body.appendChild(m);
 })();
 const nl=s=>esc(s).replace(/\n/g,"<br>");
-const OSEC_S=[["description","عن الفرصة"],["benefits","المميزات"],["coverage","تفاصيل التغطية والمبالغ"],["conditions","الشروط"],["selection","طريقة الاختيار"],["steps","خطوات الانضمام"],["documents","المستندات المطلوبة"],["official_notes","ملاحظات مهمة من الموقع الرسمي"],["contact","التواصل الرسمي"]];const OSEC_V=[["description","عن الفرصة"],["programs","أنواع التطوع والبرامج"],["age","السن"],["conditions","الشروط والمتطلبات"],["steps","خطوات الانضمام"],["commitment","الالتزام بالوقت"],["branches","الفروع والمواقع"],["contact","التواصل"],["benefits","المميزات"],["documents","المستندات المطلوبة"]];const OSEC_C=[["description","عن المسابقة"],["programs","الفئات والمسارات"],["age","السن وحجم الفريق"],["conditions","الشروط والأهلية"],["commitment","المدة والمواعيد"],["benefits","الجوائز والمميزات"],["steps","المراحل وخطوات التقديم"],["documents","المستندات المطلوبة"],["contact","التواصل"]];
+const OSEC_S=[["description","عن الفرصة"],["coverage","التغطية والمبالغ"],["conditions","الشروط"],["documents","المستندات المطلوبة"],["steps","طريقة التقديم والرسوم"],["selection","طريقة الاختيار"],["official_notes","ملاحظات مهمة من الموقع الرسمي"],["benefits","المميزات"],["contact","التواصل الرسمي"]];const OSEC_V=[["description","عن الفرصة"],["programs","أنواع التطوع والبرامج"],["age","السن"],["conditions","الشروط والمتطلبات"],["steps","خطوات الانضمام"],["commitment","الالتزام بالوقت"],["branches","الفروع والمواقع"],["contact","التواصل"],["benefits","المميزات"],["documents","المستندات المطلوبة"]];const OSEC_C=[["description","عن المسابقة"],["programs","الفئات والمسارات"],["age","السن وحجم الفريق"],["conditions","الشروط والأهلية"],["commitment","المدة والمواعيد"],["benefits","الجوائز والمميزات"],["steps","المراحل وخطوات التقديم"],["documents","المستندات المطلوبة"],["contact","التواصل"]];
 const OSEC=(typeof OKIND!=="undefined"&&OKIND==="volunteer")?OSEC_V:((OKIND==="competition")?OSEC_C:OSEC_S);
 function fmt(s){
  const L=s.split("\n").map(x=>x.trim()).filter(Boolean);let h="",ul=[];
@@ -179,15 +179,17 @@ function fmt(s){
 function rO(i){
  const o=ODATA[i];if(!o)return;
  $("ot2").textContent=bidiTxt(o.title);
+ const _dm=domOf(o.url),_lg=OLOGO[_dm];
+ const _mk='<div style="display:flex;align-items:center;gap:10px;margin:2px 0 14px"><span class="ologo" data-l="'+esc((o.org||"?")[0])+'" style="width:46px;height:46px;border-radius:12px;background:#fff;border:1px solid var(--line);display:grid;place-items:center;overflow:hidden;font-weight:800;color:var(--brand);flex:0 0 46px"><img src="'+(_lg?"i/logos/"+_lg:"https://www.google.com/s2/favicons?domain="+esc(_dm)+"&sz=128")+'" alt="" style="width:34px;height:34px;object-fit:contain"></span><span style="font-weight:700;color:var(--brand);font-size:14px;line-height:1.4">'+bidi(o.org||"")+'</span></div>';
  const row=(k,v)=>v?'<div class="orow"><b>'+k+'</b><span>'+bidi(v)+'</span></div>':"";
  const lang=o.lang?(OLANG[o.lang]||o.lang):"";
- let h=row("الجهة",o.org)+row("الدولة",o.country)+row(OKEYA==="level"?"الدرجة":"المكان",o[OKEYA])+((typeof OKIND!=="undefined"&&OKIND==="volunteer")?row("نمط التطوع",o.mode):((typeof OKIND!=="undefined"&&OKIND==="competition")?row("النمط",o.mode):""))+(OKEYB==="country"||OKEYB==="field"?"":row(OKEYB==="funding"?"التمويل":"المجال",o[OKEYB]))+(OKEYA==="level"?row("المجال",o.field):row("المجال",o.field))+row("اللغة",lang)+(o.opens_at?row("يفتح",dfm(o.opens_at)):"")+(o.deadline?row("يغلق",dfm(o.deadline)):"")+((typeof OKIND!=="undefined"&&OKIND==="scholarship")?row("مدة المنحة",o.duration)+row("السن",o.age)+row("شرط اللغة",o.lang_req)+row("عدد المنح",o.awards):"");
+ let h=_mk+row("الجهة",o.org)+row("الدولة",o.country)+row(OKEYA==="level"?"الدرجة":"المكان",o[OKEYA])+((typeof OKIND!=="undefined"&&OKIND==="volunteer")?row("نمط التطوع",o.mode):((typeof OKIND!=="undefined"&&OKIND==="competition")?row("النمط",o.mode):""))+(OKEYB==="country"||OKEYB==="field"?"":row(OKEYB==="funding"?"التمويل":"المجال",o[OKEYB]))+(OKEYA==="level"?row("المجال",o.field):row("المجال",o.field))+row("اللغة",lang)+(o.opens_at?row("يفتح",dfm(o.opens_at)):"")+(o.deadline?row("يغلق",dfm(o.deadline)):"")+((typeof OKIND!=="undefined"&&OKIND==="scholarship")?[["مدة الدراسة",o.duration],["السن",o.age],["شرط اللغة",o.lang_req],["عدد المنح",o.awards]].map(p=>row(p[0],p[1]||"غير مذكور")).join(""):"");
  const _st=oStatus(o),_vf=oVerify(o),_up=oUpdated(o);h+=row("حالة الفرصة",_st.txt)+row("درجة التحقق",_vf.txt)+row("آخر تحديث",_up?dfm(_up):"");
- OSEC.forEach(([k,t])=>{if(o[k]&&String(o[k]).trim())h+='<div class="osec"><h4>'+t+'</h4>'+fmt(String(o[k]))+'</div>'});
+ OSEC.forEach(([k,t])=>{var v=(o[k]==null?"":String(o[k])).trim();if(v){h+='<div class="osec"><h4>'+t+'</h4>'+fmt(v)+'</div>'}else if(k==="coverage"||k==="conditions"||k==="documents"){h+='<div class="osec"><h4>'+t+'</h4><p style="margin:0;color:#6B7186">غير مذكور في المصدر الرسمي</p></div>'}});
  if(o.sources&&String(o.sources).trim()){h+='<p class="onote">المصادر الرسمية'+(o.verified_at?' (آخر مراجعة '+dfm(o.verified_at)+')':'')+':<br>'+String(o.sources).split("\n").map(x=>x.trim()).filter(Boolean).map(u=>/^https?:\/\//.test(u)?'<a href="'+esc(u)+'" target="_blank" rel="noopener" style="color:var(--brand);word-break:break-all">'+esc(u.replace(/^https?:\/\//,"").slice(0,70))+'</a>':esc(u)).join("<br>")+'</p>'}
  h+='<p class="onote">تأكد من كل معلومة من الموقع الرسمي قبل التقديم، لأن الشروط والمواعيد والمبالغ ممكن تتغير.</p>';
  h+='<a class="obtn" style="margin-top:16px" href="'+esc(o.url)+'" target="_blank" rel="noopener">التقديم عبر الرابط الرسمي \u2190</a>';
- $("ob").innerHTML=h;$("ov").classList.add("on");document.body.style.overflow="hidden";
+ $("ob").innerHTML=h;$("ob").querySelectorAll(".ologo img").forEach(function(im){var bad=function(){var p=im.parentNode;im.remove();if(p&&!p.textContent.trim())p.textContent=p.dataset.l||"?"};im.onerror=bad;im.onload=function(){if(im.naturalWidth<=16)bad()}});$("ov").classList.add("on");document.body.style.overflow="hidden";
 }
 function closeO(){$("ov").classList.remove("on");document.body.style.overflow=""}
 document.addEventListener("click",e=>{
