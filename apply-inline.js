@@ -11,3 +11,31 @@ if(!r.ok){const m=JSON.stringify(j).toLowerCase();$("ve").textContent=(m.include
 $("cf").style.display="none";$("ok").style.display="block"}catch(e){$("ve").textContent="حصلت مشكلة، جرب تاني.";$("vb").disabled=false}};
 $("rs").onclick=async ev=>{ev.preventDefault();$("ve").textContent="";$("ve").style.color="#6B6070";$("ve").textContent="بنجهز كود جديد...";
 try{const r=await fetch(CFG.URL+"/auth/v1/resend",{method:"POST",headers:{apikey:CFG.KEY,"Content-Type":"application/json"},body:JSON.stringify({type:"signup",email:SIGNUP_EMAIL})});$("ve").style.color="#2B2030";$("ve").textContent=r.ok?"بعتنالك كود جديد على بريدك.":"مقدرناش نبعت كود دلوقتي، جرب بعد شوية."}catch(e){$("ve").style.color="#C0392B";$("ve").textContent="مقدرناش نبعت كود دلوقتي، جرب بعد شوية."}};
+/* Public volunteer intake: no auth account, no members row. Writes one feedback row. */
+(function(){
+ try{
+  var f=document.getElementById("f"); if(!f) return;
+  var p=document.getElementById("p"); if(p){p.required=false;p.value="";}
+  f.onsubmit=async function(ev){
+    ev.preventDefault();
+    var er=document.getElementById("er"), b=document.getElementById("b"), h=document.getElementById("h");
+    if(h&&h.value) return;
+    er.textContent="";
+    var ph=(document.getElementById("ph").value||"").replace(/[\s-]/g,"");
+    if(!/^\+?[0-9]{8,15}$/.test(ph)){er.textContent="اكتب رقم هاتف صحيح (أرقام فقط).";return}
+    var em=(document.getElementById("e").value||"").trim();
+    if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(em)){er.textContent="اكتب بريد إلكتروني صحيح.";return}
+    b.disabled=true;
+    try{
+      var body={kind:"volunteer_application",
+        name:(document.getElementById("n").value||"").trim(),
+        email:em,
+        message:"طلب تطوع - السن: "+(document.getElementById("a").value||"")+" - الموبايل: "+ph};
+      var r=await fetch(CFG.URL+"/rest/v1/feedback",{method:"POST",headers:{apikey:CFG.KEY,Authorization:"Bearer "+CFG.KEY,"Content-Type":"application/json",Prefer:"return=minimal"},body:JSON.stringify(body)});
+      if(!r.ok){er.textContent="حصلت مشكلة، جرب تاني.";b.disabled=false;return}
+      f.style.display="none";
+      var ok=document.getElementById("ok"); if(ok) ok.style.display="block";
+    }catch(e){er.textContent="حصلت مشكلة، جرب تاني.";b.disabled=false}
+  };
+ }catch(e){}
+})();
