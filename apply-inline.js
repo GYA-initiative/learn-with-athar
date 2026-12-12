@@ -27,10 +27,10 @@ try{const r=await fetch(CFG.URL+"/auth/v1/resend",{method:"POST",headers:{apikey
     if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(em)){er.textContent="اكتب بريد إلكتروني صحيح.";return}
     b.disabled=true;
     try{
-      var body={kind:"volunteer_application",
+      var body={kind:"suggestion",
         name:(document.getElementById("n").value||"").trim(),
         email:em,
-        message:"طلب تطوع - السن: "+(document.getElementById("a").value||"")+" - الموبايل: "+ph};
+        message:"[طلب تطوع] السن: "+(document.getElementById("a").value||"")+" - الموبايل: "+ph};
       var r=await fetch(CFG.URL+"/rest/v1/feedback",{method:"POST",headers:{apikey:CFG.KEY,Authorization:"Bearer "+CFG.KEY,"Content-Type":"application/json",Prefer:"return=minimal"},body:JSON.stringify(body)});
       if(!r.ok){er.textContent="حصلت مشكلة، جرب تاني.";b.disabled=false;return}
       f.style.display="none";
