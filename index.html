@@ -215,12 +215,21 @@ html.pv #mv.pv-hide .mcard{transform:translateY(14px) scale(.97);opacity:0}
   }
   var cnt=document.querySelector('.cnt');
   if(cnt){
-    var seen=false;
+    var ready=false, inview=false, done=false;
+    function maybe(){
+      if(done||!ready||!inview) return;
+      done=true; countUp(cnt);
+    }
     new MutationObserver(function(){
-      if(seen) return;
+      if(ready) return;
       var t=(cnt.textContent||'').trim();
-      if(/[0-9\u0660-\u0669]/.test(t)){ seen=true; countUp(cnt); }
+      if(/[0-9\u0660-\u0669]/.test(t)){ ready=true; maybe(); }
     }).observe(cnt,{childList:true,characterData:true,subtree:true});
+    if('IntersectionObserver' in window){
+      new IntersectionObserver(function(es){
+        es.forEach(function(e){ if(e.isIntersecting){ inview=true; maybe(); } });
+      },{threshold:.6}).observe(cnt);
+    } else { inview=true; maybe(); }
   }
   // cards + chips: reveal on scroll, staggered
   function wireGrid(){
