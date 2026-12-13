@@ -157,6 +157,22 @@ header.pv-hero .pv-badge .hl{width:46px;margin:0;display:block;position:relative
 .card .act{display:flex;flex-wrap:wrap;gap:8px}
 .card .act .btn{flex:0 0 auto;padding:9px 15px;font-size:12.5px;line-height:1.2}
 .card .act .btn.ghost{padding:9px 15px}
+
+/* palette: meta pills inside plum/cream/gold, the free-status badge reads first */
+.card .meta .tag{background:#f4ecdd!important;color:#5b4763!important;border:1px solid #e6dac4!important;font-weight:800}
+.card .meta .tag.cert{background:#3f2a47!important;color:#FFF7D6!important;border-color:#3f2a47!important}
+.card .meta .tag.cert[style]{box-shadow:none}
+/* filters: collapsed behind a toggle, active ones stay visible as pills */
+.pv-fbar{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin:12px 0 6px}
+.pv-ftog{display:inline-flex;align-items:center;gap:8px;padding:10px 16px;border-radius:999px;border:1.5px solid #dccfb8;background:#fff;color:#3f2a47;font:inherit;font-size:13.5px;font-weight:900;cursor:pointer}
+.pv-ftog[aria-expanded="true"]{background:#3f2a47;color:#FFF7D6;border-color:#3f2a47}
+.pv-fcount{background:#C9B66A;color:#3f2a47;border-radius:999px;padding:1px 8px;font-size:12px;font-weight:900}
+.pv-fcount:empty{display:none}
+.pv-ftog[aria-expanded="true"] .pv-fcount{background:#FFF7D6}
+.pv-fsum{display:flex;gap:6px;flex-wrap:wrap;align-items:center}
+.pv-fpill{font-size:12px;font-weight:800;padding:6px 11px;border-radius:999px;background:#f4ecdd;color:#5b4763;border:1px solid #e6dac4}
+.pv-fsum-t{font-size:12.5px;color:#8a7b90;font-weight:700}
+#fgrid.pv-fclosed{display:none}
 </style><link rel="stylesheet" href="touch.css?v=1"><style>
 /* ATHAR preview tune-up — scoped to this branch only.
    Direction taken from the references: bold headline type, generous white space,
@@ -350,4 +366,23 @@ function sync(){mn.setAttribute("aria-expanded",dd.classList.contains("on")?"tru
 document.addEventListener("click",function(e){var t=e.target;
  if(mn.contains(t)){if(!mn.onclick){dd.classList.toggle("on");sync();}return;}
  if(!dd.contains(t)&&dd.classList.contains("on")){dd.classList.remove("on");sync();}},true);})();</script>
+<script>/* filters: collapsed behind a toggle, active filters still visible */
+(function(){var grid=document.getElementById("fgrid");if(!grid)return;
+var sec=grid.parentElement;
+var bar=document.createElement("div");bar.className="pv-fbar";
+bar.innerHTML='<button type="button" class="pv-ftog" aria-expanded="false"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M3 6h18M6 12h12M10 18h4"/></svg><span>الفلاتر</span><span class="pv-fcount"></span></button><div class="pv-fsum"></div>';
+sec.insertBefore(bar,grid);grid.classList.add("pv-fclosed");
+var tog=bar.querySelector(".pv-ftog"),sum=bar.querySelector(".pv-fsum"),cnt=bar.querySelector(".pv-fcount");
+function label(c){var x=c.cloneNode(true),s=x.querySelector("small");if(s)s.remove();return (x.textContent||"").trim();}
+function actives(){return Array.prototype.filter.call(grid.querySelectorAll(".chip.on"),function(c){return (c.getAttribute("data-f")||"")!=="";});}
+function render(){var a=actives();cnt.textContent=a.length?String(a.length):"";
+ sum.innerHTML="";
+ if(!a.length){var t=document.createElement("span");t.className="pv-fsum-t";t.textContent="كل الكورسات";sum.appendChild(t);return;}
+ a.slice(0,3).forEach(function(c){var p=document.createElement("span");p.className="pv-fpill";p.textContent=label(c);sum.appendChild(p);});
+ if(a.length>3){var m=document.createElement("span");m.className="pv-fsum-t";m.textContent="+"+(a.length-3);sum.appendChild(m);}}
+function setOpen(o){grid.classList.toggle("pv-fclosed",!o);tog.setAttribute("aria-expanded",o?"true":"false");}
+tog.addEventListener("click",function(){setOpen(grid.classList.contains("pv-fclosed"));});
+grid.addEventListener("click",function(){setTimeout(render,80);},true);
+try{new MutationObserver(render).observe(grid,{subtree:true,attributes:true,attributeFilter:["class"]});}catch(e){}
+render();})();</script>
 </body></html>
