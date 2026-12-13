@@ -127,6 +127,13 @@ h2{font-size:22px;letter-spacing:-.2px}
   @keyframes pvCap{0%,100%{transform:translateY(0) rotate(0)}50%{transform:translateY(-4px) rotate(-1.2deg)}}
   html.pv .pv-up{opacity:0;transform:translateY(22px);transition:opacity .7s cubic-bezier(.2,.7,.2,1),transform .7s cubic-bezier(.2,.7,.2,1)}
   html.pv .pv-up.pv-in{opacity:1;transform:none}
+
+  html.pv .pv-tiles .pv-tile{animation:pvRise .8s cubic-bezier(.2,.7,.2,1) both}
+  html.pv .pv-tiles .pv-tile:nth-child(1){animation-delay:.05s}
+  html.pv .pv-tiles .pv-tile:nth-child(2){animation-delay:.16s}
+  html.pv .pv-tiles .pv-tile:nth-child(3){animation-delay:.27s}
+  html.pv .pv-tiles .pv-tile:nth-child(4){animation-delay:.38s}
+  @keyframes pvRise{from{opacity:0;transform:translateY(24px)}to{opacity:1;transform:none}}
   html.pv .pv-card{opacity:0;transform:translateY(26px) scale(.985);transition:opacity .6s cubic-bezier(.2,.7,.2,1),transform .6s cubic-bezier(.2,.7,.2,1),box-shadow .3s ease}
   html.pv .pv-card.pv-in{opacity:1;transform:none}
   html.pv .pv-glow{animation:pvGlow 2.4s ease-out .35s 1 both}
@@ -149,10 +156,10 @@ html.pv #mv.pv-hide .mcard{transform:translateY(14px) scale(.97);opacity:0}
 <header><span class="hl"><img class="b" src="/logo-base.png?v=2" alt="أثر" width="300" height="317" fetchpriority="high"><img class="c" src="/logo-cap.png?v=2" alt="" aria-hidden="true" width="154" height="116" fetchpriority="high"></span><p>منصة عربية تجمع لك الكورسات وفرص التطوع والمنح الدراسية في مكان واحد</p><small>Courses, Scholarships &amp; Volunteering</small><div class="sr hs"><input id="q" type="search" placeholder="ابحث عن كورس أو منصة أو مجال..." aria-label="بحث"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#3f2a47" stroke-width="2.4" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg></div></header>
 <div class="wrap">
 <section class="pv-tiles">
-<a class="pv-tile pv-up" href="/scholarships"><span class="pv-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M22 10L12 5 2 10l10 5 10-5z"/><path d="M6 12v5c0 1.7 2.7 3 6 3s6-1.3 6-3v-5"/></svg></span><b>المنح الدراسية</b><em>منح ممولة بالكامل وجزئية</em></a>
-<a class="pv-tile pv-up" href="/competitions"><span class="pv-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M8 21h8M12 17v4M7 4h10v5a5 5 0 01-10 0V4z"/><path d="M7 5H4v2a3 3 0 003 3M17 5h3v2a3 3 0 01-3 3"/></svg></span><b>مسابقات وهاكاثونات</b><em>تحديات وجوائز وفرص</em></a>
-<a class="pv-tile pv-up" href="/volunteering"><span class="pv-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20s-7-4.4-7-9a4 4 0 017-2.6A4 4 0 0119 11c0 4.6-7 9-7 9z"/></svg></span><b>فرص التطوع</b><em>خبرة ومشاركة مجتمعية</em></a>
-<a class="pv-tile pv-up" href="/partners.html"><span class="pv-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3 21V8l7-4 7 4v13"/><path d="M17 21V11h4v10M3 21h18M8 12h4M8 16h4"/></svg></span><b>الشراكات</b><em>جهات ومؤسسات مع أثر</em></a>
+<a class="pv-tile" href="/scholarships"><span class="pv-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M22 10L12 5 2 10l10 5 10-5z"/><path d="M6 12v5c0 1.7 2.7 3 6 3s6-1.3 6-3v-5"/></svg></span><b>المنح الدراسية</b><em>منح ممولة بالكامل وجزئية</em></a>
+<a class="pv-tile" href="/competitions"><span class="pv-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M8 21h8M12 17v4M7 4h10v5a5 5 0 01-10 0V4z"/><path d="M7 5H4v2a3 3 0 003 3M17 5h3v2a3 3 0 01-3 3"/></svg></span><b>مسابقات وهاكاثونات</b><em>تحديات وجوائز وفرص</em></a>
+<a class="pv-tile" href="/volunteering"><span class="pv-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20s-7-4.4-7-9a4 4 0 017-2.6A4 4 0 0119 11c0 4.6-7 9-7 9z"/></svg></span><b>فرص التطوع</b><em>خبرة ومشاركة مجتمعية</em></a>
+<a class="pv-tile" href="/partners.html"><span class="pv-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3 21V8l7-4 7 4v13"/><path d="M17 21V11h4v10M3 21h18M8 12h4M8 16h4"/></svg></span><b>الشراكات</b><em>جهات ومؤسسات مع أثر</em></a>
 </section>
 
 
@@ -254,6 +261,10 @@ html.pv #mv.pv-hide .mcard{transform:translateY(14px) scale(.97);opacity:0}
   if(out){ new MutationObserver(function(){ setTimeout(wireGrid,30); }).observe(out,{childList:true}); }
   wireGrid();
   setTimeout(wireGrid,400); setTimeout(wireGrid,1200);
+
+  setTimeout(function(){
+    document.querySelectorAll('.pv-up:not(.pv-in),.pv-card:not(.pv-in)').forEach(function(e){ e.classList.add('pv-in'); });
+  },2600);
   // nav sticks with a shadow
   var bar=document.querySelector('.bar');
   if(bar){ bar.classList.add('pv-bar');
