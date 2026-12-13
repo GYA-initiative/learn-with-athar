@@ -247,6 +247,19 @@ footer:not(.pv-foot){display:none}
 .pv-soc{display:flex;justify-content:center;gap:12px;margin:20px 0 0}
 .pv-soc a{width:46px;height:46px;border-radius:50%;background:rgba(255,247,214,.10);border:1px solid rgba(255,247,214,.18);display:grid;place-items:center;text-decoration:none}
 .pv-soc a:active{transform:scale(.95)}
+
+/* category circles: 2x2, big, person filling the circle, bold label under it */
+.pv-tiles{display:grid;grid-template-columns:repeat(2,1fr);gap:30px 20px;padding:26px 14px 14px;max-width:480px;margin:0 auto;align-items:start}
+.pv-tile{background:transparent;border:0;box-shadow:none;padding:0;display:flex;flex-direction:column;align-items:center;text-align:center}
+.pv-tile:hover{box-shadow:none;transform:translateY(-3px)}
+.pv-tile .pv-tileimg{width:100%;max-width:150px;aspect-ratio:1/1;height:auto;border-radius:50%;object-fit:cover;object-position:50% 32%;margin:0 auto;border:0;box-shadow:0 0 0 6px #fff,0 0 0 12px #f3e8d5,0 16px 30px rgba(63,42,71,.18)}
+.pv-tile b{font-size:15.5px;font-weight:900;color:#3f2a47;margin-top:18px;line-height:1.3}
+.pv-tile em{display:none}
+.pv-tile[href="/scholarships"]{order:1}
+.pv-tile[href="/volunteering"]{order:2}
+.pv-tile[href="/competitions"]{order:3}
+.pv-tile[href="/partners.html"]{order:4}
+@media(min-width:720px){.pv-tiles{max-width:560px;gap:36px 28px}.pv-tile .pv-tileimg{max-width:176px}.pv-tile b{font-size:17px}}
 </style><link rel="stylesheet" href="touch.css?v=1"><style>
 /* ATHAR preview tune-up — scoped to this branch only.
    Direction taken from the references: bold headline type, generous white space,
@@ -311,10 +324,10 @@ html.pv #mv.pv-hide .mcard{transform:translateY(14px) scale(.97);opacity:0}
 <header class="pv-hero"><div class="pv-hero-grid"><div class="pv-hero-copy"><div class="pv-badge"><span class="hl"><img class="b" src="/logo-base.png?v=2" alt="أثر" width="300" height="317" fetchpriority="high"><img class="c" src="/logo-cap.png?v=2" alt="" aria-hidden="true" width="154" height="116" fetchpriority="high"></span></div><span class="pv-eyebrow">منصة عربية للفرص التعليمية</span><p class="pv-h1">فرصتك الجاية تبدأ من هنا</p><p class="pv-sub">كورسات مجانية ومنح دراسية ومسابقات، بمواعيد وروابط رسمية.</p><small>Courses, Scholarships &amp; Volunteering</small></div><figure class="pv-heroimg"><img src="https://images.unsplash.com/photo-1513258496099-48168024aec0?w=600&q=70&fit=crop" alt="شاب بيذاكر على لابتوبه"><span class="pv-fchip c1"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#3f2a47" stroke-width="2"><path d="M2 9l10-5 10 5-10 5z"/><path d="M6 11v5c0 1.7 2.7 3 6 3s6-1.3 6-3v-5"/></svg></span><span class="pv-fchip c2"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#3f2a47" stroke-width="2"><path d="M8 21h8M12 17v4M7 4h10v4a5 5 0 01-10 0z"/><path d="M17 5h3v2a3 3 0 01-3 3M7 5H4v2a3 3 0 003 3"/></svg></span></figure></div><div class="sr hs"><input id="q" type="search" placeholder="ابحث عن كورس أو منصة أو مجال..." aria-label="بحث"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#3f2a47" stroke-width="2.4" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg></div><a class="pv-cta" href="#pv-cats">تصفح الأقسام</a></header>
 <div class="wrap">
 <section class="pv-tiles" id="pv-cats">
-<a class="pv-tile" href="/scholarships"><img class="pv-tileimg" src="https://images.unsplash.com/photo-1564981797816-1043664bf78d?w=520&q=70&fit=crop" alt="قاعة قراءة بإضاءة طبيعية" loading="lazy"><b>المنح الدراسية</b><em>منح ممولة بالكامل وجزئية</em></a>
-<a class="pv-tile" href="/competitions"><img class="pv-tileimg" src="https://images.unsplash.com/photo-1456406644174-8ddd4cd52a06?w=520&q=70&fit=crop" alt="شاب شغال على لابتوب" loading="lazy"><b>مسابقات وهاكاثونات</b><em>تحديات وجوائز وفرص</em></a>
-<a class="pv-tile" href="/volunteering"><img class="pv-tileimg" src="https://images.unsplash.com/photo-1585661417298-8236a5f449aa?w=520&q=70&fit=crop" alt="إيد بتكتب على دفتر جنب كتب" loading="lazy"><b>فرص التطوع</b><em>خبرة ومشاركة مجتمعية</em></a>
-<a class="pv-tile" href="/partners.html"><img class="pv-tileimg" src="https://images.unsplash.com/photo-1498243691581-b145c3f54a5a?w=520&q=70&fit=crop" alt="رفوف مكتبة" loading="lazy"><b>الشراكات</b><em>جهات ومؤسسات مع أثر</em></a>
+<a class="pv-tile" href="/scholarships"><img class="pv-tileimg" src="https://images.unsplash.com/photo-1495995424756-6a5a3f9e7543?w=420&h=420&fit=crop&crop=faces&q=75" alt="خريج بقبعة وتوج الجامعة" loading="lazy"><b>منح دراسية</b><em></em></a>
+<a class="pv-tile" href="/competitions"><img class="pv-tileimg" src="https://images.unsplash.com/photo-1624245535315-1a6e9eb89f1d?w=420&h=420&fit=crop&crop=faces&q=75" alt="شخص بيمسك كأس فوز" loading="lazy"><b>مسابقات وهاكاثونات</b><em></em></a>
+<a class="pv-tile" href="/volunteering"><img class="pv-tileimg" src="https://images.unsplash.com/photo-1607227063002-677dc5fdf96f?w=420&h=420&fit=crop&crop=faces&q=75" alt="متطوع بيحمّل كراتين تبرعات" loading="lazy"><b>تطوعات</b><em></em></a>
+<a class="pv-tile" href="/partners.html"><img class="pv-tileimg" src="https://images.unsplash.com/photo-1549923746-c502d488b3ea?w=420&h=420&fit=crop&crop=faces&q=75" alt="اتفاق شراكة بين شخصين" loading="lazy"><b>شراكات</b><em></em></a>
 </section><section class="pv-search" id="pv-search"><div class="pv-shead"><div class="pv-sfield"><input id="pv-q2" type="search" placeholder="ابحث عن كورس، منصة أو مجال..." aria-label="بحث سريع" autocomplete="off"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#3f2a47" stroke-width="2.4" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg></div><p class="pv-snote" id="pv-snote"></p></div><h3 class="pv-sh">بحث سريع</h3><div class="pv-qchips" id="pv-quick"></div><h3 class="pv-sh">تصفح الأقسام</h3><div class="pv-catrows" id="pv-catrows"></div></section>
 
 
