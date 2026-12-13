@@ -260,6 +260,17 @@ footer:not(.pv-foot){display:none}
 .pv-tile[href="/competitions"]{order:3}
 .pv-tile[href="/partners.html"]{order:4}
 @media(min-width:720px){.pv-tiles{max-width:560px;gap:36px 28px}.pv-tile .pv-tileimg{max-width:176px}.pv-tile b{font-size:17px}}
+
+/* entrance: the circles slide in from their own side, label following, staggered */
+#pv-cats{overflow:hidden}
+@media (prefers-reduced-motion: no-preference){
+.pv-tile{opacity:0;transform:translateX(var(--pv-from,44px))}
+.pv-tile.pv-in{opacity:1;transform:translateX(0);transition:opacity .5s ease,transform .5s cubic-bezier(.22,.9,.3,1)}
+.pv-tile b{opacity:0;transform:translateY(10px)}
+.pv-tile.pv-in b{opacity:1;transform:translateY(0);transition:opacity .45s ease .1s,transform .45s ease .1s}
+}
+.pv-tile[href="/scholarships"],.pv-tile[href="/competitions"]{--pv-from:44px}
+.pv-tile[href="/volunteering"],.pv-tile[href="/partners.html"]{--pv-from:-44px}
 </style><link rel="stylesheet" href="touch.css?v=1"><style>
 /* ATHAR preview tune-up — scoped to this branch only.
    Direction taken from the references: bold headline type, generous white space,
@@ -521,5 +532,24 @@ function headSec(){return head&&head.classList&&head.classList.contains("pv-sec"
 window.pvRevealOut=function(){out.style.display="";var h=headSec();if(h)h.style.display="";};
 function sync(){if(q.value.trim()){window.pvRevealOut();}else{out.style.display="none";var h=headSec();if(h)h.style.display="none";}}
 q.addEventListener("input",sync);setTimeout(sync,60);setTimeout(sync,600);})();
+</script>
+<script>/* circles: slide in from their own side as they come into view, once per visit */
+(function(){
+var sec=document.getElementById("pv-cats");if(!sec)return;
+var tiles=Array.prototype.slice.call(sec.querySelectorAll(".pv-tile"));
+if(!tiles.length)return;
+function done(t){t.classList.add("pv-in");}
+if(!("IntersectionObserver" in window)||window.matchMedia("(prefers-reduced-motion: reduce)").matches){tiles.forEach(done);return;}
+function order(){
+ return tiles.slice().sort(function(a,b){var ra=a.getBoundingClientRect(),rb=b.getBoundingClientRect();
+  return (Math.round(ra.top)-Math.round(rb.top))||(rb.left-ra.left);});
+}
+var played=false;
+function play(){if(played)return;played=true;
+ order().forEach(function(t,i){setTimeout(function(){done(t);},i*115);});}
+var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){play();io.disconnect();}});},{threshold:.2});
+io.observe(sec);
+setTimeout(function(){if(!played){play();}},2600);
+})();
 </script>
 </body></html>
