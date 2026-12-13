@@ -100,6 +100,11 @@ header .sr{position:relative;max-width:520px;margin:16px auto 0}header .sr input
 .pv-heroimg img{width:100%;height:200px;object-fit:cover;border-radius:20px;display:block;box-shadow:0 14px 34px rgba(63,42,71,.16)}
 .pv-tileimg{width:100%;height:96px;object-fit:cover;border-radius:14px;display:block;margin-bottom:10px}
 @media (min-width:720px){.pv-tileimg{height:120px}}
+
+/* nav fix: the menu is a solid overlay panel, so a tap on an item can never fall through to the tile behind it */
+.bar .dd{position:absolute;top:calc(100% + 6px);left:10px;right:10px;width:auto;flex:none;z-index:40;background:#54395e;border-radius:14px;padding:6px;max-height:none;overflow:visible;opacity:0;visibility:hidden;pointer-events:none;transform:translateY(-6px);transition:opacity .16s ease,transform .16s ease,visibility .16s;box-shadow:0 18px 40px rgba(63,42,71,.35)}
+.bar .dd.on{max-height:70vh;overflow-y:auto;opacity:1;visibility:visible;pointer-events:auto;transform:none}
+@media(min-width:720px){.bar .dd{left:20px;right:auto;width:280px}}
 </style><link rel="stylesheet" href="touch.css?v=1"><style>
 /* ATHAR preview tune-up — scoped to this branch only.
    Direction taken from the references: bold headline type, generous white space,
@@ -289,4 +294,10 @@ html.pv #mv.pv-hide .mcard{transform:translateY(14px) scale(.97);opacity:0}
   }
 })();
 
-</script></body></html>
+</script><script>/* nav fix: keep the menu working even if the page script has not run yet, and close it on an outside tap */
+(function(){var mn=document.getElementById("mn"),dd=document.getElementById("dd");if(!mn||!dd)return;
+function sync(){mn.setAttribute("aria-expanded",dd.classList.contains("on")?"true":"false");}
+document.addEventListener("click",function(e){var t=e.target;
+ if(mn.contains(t)){if(!mn.onclick){dd.classList.toggle("on");sync();}return;}
+ if(!dd.contains(t)&&dd.classList.contains("on")){dd.classList.remove("on");sync();}},true);})();</script>
+</body></html>
