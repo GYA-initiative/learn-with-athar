@@ -471,4 +471,9 @@ q2.addEventListener("input",function(){q.value=q2.value;q.dispatchEvent(new Even
 var ts=document.getElementById("pv-tab-search");
 if(ts)ts.addEventListener("click",function(){var s=document.getElementById("pv-search");if(s){s.scrollIntoView({behavior:"smooth",block:"start"});setTimeout(function(){q2.focus();},400);}});
 })();</script>
+<script>/* preview only: home points at this preview page, not the old live home */
+(function(){var home="/preview";
+ document.querySelectorAll('.dd a[href="/"],.secnav a[href="/"],.bar .br[href="/"]').forEach(function(a){a.setAttribute("href",home);});
+ var t=document.querySelector('.pv-tab[href="/"]');if(t)t.setAttribute("href",home);
+})();</script>
 </body></html>
