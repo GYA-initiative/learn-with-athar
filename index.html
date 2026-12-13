@@ -72,20 +72,183 @@ header .sr{position:relative;max-width:520px;margin:16px auto 0}header .sr input
 .mrow b{color:var(--mute);font-weight:600;white-space:nowrap}
 .mdesc{margin:12px 0 4px;font-size:14px;line-height:1.7;color:var(--ink,#222)}
 .mnote{color:var(--mute);font-size:13px;margin:12px 0 0}
-</style><link rel="stylesheet" href="touch.css?v=1"></head><body>
+
+/* ---------- section structure (طريقة التقسيم) ---------- */
+.pv-tiles{display:grid;grid-template-columns:1fr 1fr;gap:12px;padding:22px 16px 6px;max-width:760px;margin:0 auto}
+.pv-tile{display:flex;flex-direction:column;align-items:flex-start;gap:6px;background:#fff;border:1px solid var(--pv-line);border-radius:20px;padding:16px 14px;text-decoration:none;box-shadow:0 8px 22px rgba(63,42,71,.06);transition:transform .28s cubic-bezier(.2,.7,.2,1),box-shadow .28s ease}
+.pv-tile .pv-ic{width:44px;height:44px;border-radius:14px;display:grid;place-items:center;background:var(--pv-soft);color:#3f2a47}
+.pv-tile .pv-ic svg{width:23px;height:23px}
+.pv-tile b{font-size:15.5px;color:#3f2a47;line-height:1.4}
+.pv-tile em{font-size:12.5px;color:#8a7a63;font-style:normal;line-height:1.5}
+@media (hover:hover){.pv-tile:hover{transform:translateY(-4px);box-shadow:0 16px 32px rgba(63,42,71,.13)}}
+.pv-sec{max-width:1100px;margin:0 auto;padding:26px 16px 4px}
+.pv-sec2{padding-top:18px}
+.pv-lab{display:inline-block;font-size:11px;font-weight:800;letter-spacing:.18em;color:#b08a4a;margin-bottom:6px}
+.pv-sec h2{margin:0 0 6px;color:#3f2a47;font-size:24px;line-height:1.3}
+.pv-sub{margin:0 0 14px;color:#7b6b85;font-size:14px;line-height:1.7;max-width:46ch}
+
+</style><link rel="stylesheet" href="touch.css?v=1"><style>
+/* ATHAR preview tune-up — scoped to this branch only.
+   Direction taken from the references: bold headline type, generous white space,
+   soft rounded search, outlined pill filters, white cards with a quiet shadow.
+   No people photography anywhere, by rule. */
+:root{--pv-brand:#3f2a47;--pv-cream:#faf6ec;--pv-line:#e8dfd0;--pv-soft:#f4ecdc}
+body{background:var(--pv-cream)}
+.bar{box-shadow:0 6px 24px rgba(63,42,71,.10)}
+header{padding:28px 18px 8px}
+header p{font-size:19px;line-height:1.7;font-weight:600;color:#3f2a47;max-width:34ch;margin:16px auto 8px}
+header small{letter-spacing:.16em;font-size:11px;color:#8a7a63;text-transform:uppercase}
+.sr input{height:54px;border-radius:27px;border:1.5px solid var(--pv-line);background:#fff;box-shadow:0 10px 30px rgba(63,42,71,.08);padding-inline:52px;font-size:16px}
+.chip{border-radius:999px;background:#fff;border:1.5px solid var(--pv-line);color:#5c4a66;font-weight:700;padding:9px 16px}
+.chip.on{background:var(--pv-brand);border-color:var(--pv-brand);color:#fff7d6}
+.card{background:#fff;border:1px solid var(--pv-line);border-radius:18px;box-shadow:0 8px 24px rgba(63,42,71,.06);padding:16px}
+.card h3{font-size:17px;line-height:1.55;letter-spacing:-.1px}
+.card .top .logo{width:44px;height:44px;border-radius:14px}
+.card .tag{border-radius:999px;font-weight:700}
+h2{font-size:22px;letter-spacing:-.2px}
+.btn,.obtn{border-radius:999px}
+.mnote{color:#7b6b85}
+
+/* ---------- motion layer (the part he judges first) ---------- */
+@media (prefers-reduced-motion:no-preference){
+  html.pv body{animation:pvFade .5s ease both}
+  @keyframes pvFade{from{opacity:0}to{opacity:1}}
+  html.pv .hl{animation:pvFloat 6s ease-in-out infinite}
+  @keyframes pvFloat{0%,100%{transform:translateY(0)}50%{transform:translateY(-9px)}}
+  html.pv .hl .c{animation:pvCap 5s ease-in-out infinite}
+  @keyframes pvCap{0%,100%{transform:translateY(0) rotate(0)}50%{transform:translateY(-4px) rotate(-1.2deg)}}
+  html.pv .pv-up{opacity:0;transform:translateY(22px);transition:opacity .7s cubic-bezier(.2,.7,.2,1),transform .7s cubic-bezier(.2,.7,.2,1)}
+  html.pv .pv-up.pv-in{opacity:1;transform:none}
+  html.pv .pv-card{opacity:0;transform:translateY(26px) scale(.985);transition:opacity .6s cubic-bezier(.2,.7,.2,1),transform .6s cubic-bezier(.2,.7,.2,1),box-shadow .3s ease}
+  html.pv .pv-card.pv-in{opacity:1;transform:none}
+  html.pv .pv-glow{animation:pvGlow 2.4s ease-out .35s 1 both}
+  @keyframes pvGlow{0%{box-shadow:0 0 0 0 rgba(63,42,71,.22)}70%{box-shadow:0 0 0 16px rgba(63,42,71,0)}100%{box-shadow:0 10px 30px rgba(63,42,71,.08)}}
+  html.pv .pv-bar{transition:box-shadow .3s ease,backdrop-filter .3s ease}
+  html.pv .pv-bar.pv-stuck{box-shadow:0 10px 30px rgba(63,42,71,.18);backdrop-filter:blur(10px)}
+}
+html.pv .card{transition:transform .28s cubic-bezier(.2,.7,.2,1),box-shadow .28s ease,border-color .28s ease}
+@media (hover:hover){html.pv .card:hover{transform:translateY(-5px);box-shadow:0 16px 34px rgba(63,42,71,.13);border-color:#d9cbb2}}
+html.pv .chip{transition:transform .16s ease,background .2s ease,color .2s ease,border-color .2s ease}
+html.pv .chip:active{transform:scale(.95)}
+html.pv #mv{transition:opacity .25s ease}
+html.pv #mv .mcard{transition:transform .3s cubic-bezier(.2,.7,.2,1),opacity .25s ease}
+html.pv #mv.pv-hide{opacity:0;pointer-events:none}
+html.pv #mv.pv-hide .mcard{transform:translateY(14px) scale(.97);opacity:0}
+
+</style></head><body>
 <nav class="bar"><a class="br" href="/">أثر</a><button class="mn" id="mn" aria-label="القائمة"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#FFF7D6" stroke-width="2.4" stroke-linecap="round"><path d="M3 6h18M3 12h18M3 18h18"/></svg></button><div class="dd" id="dd"><a href="/">الرئيسية</a><a href="/competitions">مسابقات وهاكاثونات</a><a href="/apply.html">كن جزءًا من أثر</a><a href="/partners.html">الشراكات والتعاون</a><a href="/feedback.html">تواصل معنا</a><a href="/about.html">عن المنصة</a></div><div class="secnav"><a class="on" href="/">الكورسات</a><a href="/scholarships">المنح</a><a href="/volunteering">التطوع</a></div></nav>
 <header><span class="hl"><img class="b" src="/logo-base.png?v=2" alt="أثر" width="300" height="317" fetchpriority="high"><img class="c" src="/logo-cap.png?v=2" alt="" aria-hidden="true" width="154" height="116" fetchpriority="high"></span><p>منصة عربية تجمع لك الكورسات وفرص التطوع والمنح الدراسية في مكان واحد</p><small>Courses, Scholarships &amp; Volunteering</small><div class="sr hs"><input id="q" type="search" placeholder="ابحث عن كورس أو منصة أو مجال..." aria-label="بحث"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#3f2a47" stroke-width="2.4" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg></div></header>
 <div class="wrap">
+<section class="pv-tiles">
+<a class="pv-tile pv-up" href="/scholarships"><span class="pv-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M22 10L12 5 2 10l10 5 10-5z"/><path d="M6 12v5c0 1.7 2.7 3 6 3s6-1.3 6-3v-5"/></svg></span><b>المنح الدراسية</b><em>منح ممولة بالكامل وجزئية</em></a>
+<a class="pv-tile pv-up" href="/competitions"><span class="pv-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M8 21h8M12 17v4M7 4h10v5a5 5 0 01-10 0V4z"/><path d="M7 5H4v2a3 3 0 003 3M17 5h3v2a3 3 0 01-3 3"/></svg></span><b>مسابقات وهاكاثونات</b><em>تحديات وجوائز وفرص</em></a>
+<a class="pv-tile pv-up" href="/volunteering"><span class="pv-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20s-7-4.4-7-9a4 4 0 017-2.6A4 4 0 0119 11c0 4.6-7 9-7 9z"/></svg></span><b>فرص التطوع</b><em>خبرة ومشاركة مجتمعية</em></a>
+<a class="pv-tile pv-up" href="/partners.html"><span class="pv-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3 21V8l7-4 7 4v13"/><path d="M17 21V11h4v10M3 21h18M8 12h4M8 16h4"/></svg></span><b>الشراكات</b><em>جهات ومؤسسات مع أثر</em></a>
+</section>
 
+
+<div class="pv-sec">
+<span class="pv-lab">تصفّح</span>
+<h2>الكورسات</h2>
+<p class="pv-sub">اختار المستوى أو الشهادة أو اللغة، وبعدها افتح أي كورس تشوف تفاصيله ومصدره.</p>
 <div class="chipsx" id="fgrid">
 <div class="chips" id="fields"></div>
 <div class="chips" id="certs"></div>
 <div class="chips" id="langs"></div>
 </div>
 <p class="cnt" id="cnt"></p>
+</div>
+<div class="pv-sec pv-sec2"><span class="pv-lab">النتائج</span><h2>كل الكورسات المتاحة</h2></div>
 <div class="grid" id="out"></div>
 <div id="sent"></div>
 </div>
 <div id="mv" role="dialog" aria-modal="true" aria-label="تفاصيل الكورس"><div class="mcard"><div class="mhead"><h3 id="mt"></h3><button id="mx" type="button" aria-label="إغلاق">✕</button></div><div id="mb"></div></div></div>
 <footer>ATHAR بيجمع المنح والكورسات وفرص التطوع من مصادرها الرسمية وبيوديك لها مباشرة. المواعيد والشروط بتتغير، راجع الصفحة الرسمية قبل التقديم.</footer>
-<script defer src="courses.js?v=4"></script><script defer src="icons.js?v=4"></script><script defer src="marks.js?v=1"></script><script defer src="index-inline.js?v=6"></script><script defer src="index-inline2.js?v=1"></script><script defer src="index-inline3.js?v=1"></script></body></html>
+<script defer src="courses.js?v=4"></script><script defer src="icons.js?v=4"></script><script defer src="marks.js?v=1"></script><script defer src="index-inline.js?v=6"></script><script defer src="index-inline2.js?v=1"></script><script defer src="index-inline3.js?v=1"></script><script>
+/* ATHAR preview — motion layer. Preview branch only. */
+(function(){
+  if (window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  var html=document.documentElement; html.classList.add('pv');
+  var io=null;
+  if ('IntersectionObserver' in window){
+    io=new IntersectionObserver(function(es){
+      es.forEach(function(e){
+        if(!e.isIntersecting) return;
+        var el=e.target;
+        el.classList.add('pv-in');
+        io.unobserve(el);
+      });
+    },{rootMargin:'0px 0px -8% 0px',threshold:.12});
+  }
+  function reveal(el,cls,delay){
+    if(!el) return;
+    el.classList.add(cls);
+    if(delay) el.style.transitionDelay=delay+'ms';
+    if(io) io.observe(el); else el.classList.add('pv-in');
+  }
+  // hero: staggered entrance
+  var h=document.querySelector('header');
+  if(h){
+    var parts=[h.querySelector('.hl'),h.querySelector('p'),h.querySelector('small'),h.querySelector('.sr')];
+    parts.forEach(function(el,i){ if(el) setTimeout(function(){ reveal(el,'pv-up',0); }, 60+i*110); });
+    var sr=h.querySelector('.sr'); if(sr) sr.classList.add('pv-glow');
+  }
+  // counters: count up to whatever the page computed, then restore exact text
+  function countUp(el){
+    var txt=el.textContent||'';
+    var m=txt.match(/[0-9\u0660-\u0669][0-9\u0660-\u0669,.\u066C]*/);
+    if(!m) return;
+    var raw=m[0], ar=/[\u0660-\u0669]/.test(raw);
+    var n=parseInt(raw.replace(/[^\d]/g,''),10);
+    if(!n||n<5) return;
+    var t0=null, dur=900;
+    function fmt(v){ var s=String(v); if(ar) s=s.replace(/[0-9]/g,function(d){return String.fromCharCode(0x660+ +d);}); return s; }
+    function step(ts){ if(t0===null)t0=ts; var p=Math.min(1,(ts-t0)/dur); var e=1-Math.pow(1-p,3);
+      el.textContent=txt.replace(raw, fmt(Math.round(n*e)));
+      if(p<1) requestAnimationFrame(step); else el.textContent=txt; }
+    requestAnimationFrame(step);
+  }
+  var cnt=document.querySelector('.cnt');
+  if(cnt){
+    var seen=false;
+    new MutationObserver(function(){
+      if(seen) return;
+      var t=(cnt.textContent||'').trim();
+      if(/[0-9\u0660-\u0669]/.test(t)){ seen=true; countUp(cnt); }
+    }).observe(cnt,{childList:true,characterData:true,subtree:true});
+  }
+  // cards + chips: reveal on scroll, staggered
+  function wireGrid(){
+    var cards=document.querySelectorAll('#out .card');
+    cards.forEach(function(c,i){
+      if(c.classList.contains('pv-card')||c.classList.contains('pv-in')) return;
+      reveal(c,'pv-card',(i%2)*90);
+    });
+    var chips=document.querySelectorAll('.chips .chip');
+    chips.forEach(function(c,i){
+      if(c.classList.contains('pv-up')) return;
+      reveal(c,'pv-up',Math.min(i,8)*45);
+    });
+    var secs=document.querySelectorAll('.wrap h2, .cnt');
+    secs.forEach(function(s){ if(!s.classList.contains('pv-up')) reveal(s,'pv-up',0); });
+  }
+  var out=document.getElementById('out');
+  if(out){ new MutationObserver(function(){ setTimeout(wireGrid,30); }).observe(out,{childList:true}); }
+  wireGrid();
+  setTimeout(wireGrid,400); setTimeout(wireGrid,1200);
+  // nav sticks with a shadow
+  var bar=document.querySelector('.bar');
+  if(bar){ bar.classList.add('pv-bar');
+    addEventListener('scroll',function(){ bar.classList.toggle('pv-stuck', scrollY>12); },{passive:true}); }
+  // modal: fade + rise instead of a hard pop
+  var mv=document.getElementById('mv');
+  if(mv){
+    var mo=new MutationObserver(function(){
+      var open=mv.classList.contains('on')||mv.classList.contains('show')||getComputedStyle(mv).display!=='none';
+      mv.classList.toggle('pv-hide',!open);
+    });
+    mo.observe(mv,{attributes:true,attributeFilter:['class','style']});
+  }
+})();
+
+</script></body></html>
