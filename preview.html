@@ -447,19 +447,26 @@ var q2=document.getElementById("pv-q2"),q=document.getElementById("q"),note=docu
 var fields=document.getElementById("fields");if(!fields||!q2||!q)return;
 function toInt(t){var m=(t||"").match(/[\u0660-\u0669\d][\u0660-\u0669\d\u066C,.]*/);if(!m)return 0;var s=m[0].replace(/[\u0660-\u0669]/g,function(d){return String.fromCharCode(d.charCodeAt(0)-0x660+48);}).replace(/[^\d]/g,"");return parseInt(s,10)||0;}
 function ar(n){return Number(n).toLocaleString("ar-EG");}
-var chips=Array.prototype.slice.call(fields.querySelectorAll(".chip")).filter(function(c){return (c.getAttribute("data-f")||"")!=="";});
-var cats=chips.map(function(c){var s=c.querySelector("small");return {name:c.getAttribute("data-f"),n:toInt(s?s.textContent:c.textContent),el:c};});
-var allChip=fields.querySelector('.chip[data-f=""]'),total=allChip?toInt(allChip.textContent):0;
-if(note&&total)note.textContent="بحث في "+ar(total)+" كورس — النتائج بتتحدّث وأنت بتكتب.";
-function apply(name){var c=chips.filter(function(x){return x.getAttribute("data-f")===name;})[0];if(!c)return;c.click();
- var out=document.getElementById("out");if(out)setTimeout(function(){out.scrollIntoView({behavior:"smooth",block:"start"});},140);}
-var quick=document.getElementById("pv-quick");
-cats.slice().sort(function(a,b){return b.n-a.n;}).slice(0,5).forEach(function(c){var b=document.createElement("button");b.type="button";b.className="pv-qchip";b.textContent=c.name;b.addEventListener("click",function(){apply(c.name);});quick.appendChild(b);});
-var rows=document.getElementById("pv-catrows");
-cats.forEach(function(c){var b=document.createElement("button");b.type="button";b.className="pv-catrow";
- b.innerHTML='<span></span><span class="pv-catn"></span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#3f2a47" stroke-width="2.2" stroke-linecap="round"><path d="M14 6l-6 6 6 6"/></svg>';
- b.children[0].textContent=c.name;b.children[1].textContent=ar(c.n);
- b.addEventListener("click",function(){apply(c.name);});rows.appendChild(b);});
+var built=false;
+function boot(){
+ var chips=Array.prototype.slice.call(fields.querySelectorAll(".chip")).filter(function(c){return (c.getAttribute("data-f")||"")!=="";});
+ if(!chips.length)return false;
+ if(built)return true;
+ var cats=chips.map(function(c){var s=c.querySelector("small");return {name:c.getAttribute("data-f"),n:toInt(s?s.textContent:c.textContent),el:c};});
+ var allChip=fields.querySelector('.chip[data-f=""]'),total=allChip?toInt(allChip.textContent):0;
+ if(note&&total)note.textContent="بحث في "+ar(total)+" كورس — النتائج بتتحدّث وأنت بتكتب.";
+ function apply(name){var c=chips.filter(function(x){return x.getAttribute("data-f")===name;})[0];if(!c)return;c.click();
+  var out=document.getElementById("out");if(out)setTimeout(function(){out.scrollIntoView({behavior:"smooth",block:"start"});},140);}
+ var quick=document.getElementById("pv-quick");
+ cats.slice().sort(function(a,b){return b.n-a.n;}).slice(0,5).forEach(function(c){var b=document.createElement("button");b.type="button";b.className="pv-qchip";b.textContent=c.name;b.addEventListener("click",function(){apply(c.name);});quick.appendChild(b);});
+ var rows=document.getElementById("pv-catrows");
+ cats.forEach(function(c){var b=document.createElement("button");b.type="button";b.className="pv-catrow";
+  b.innerHTML='<span></span><span class="pv-catn"></span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#3f2a47" stroke-width="2.2" stroke-linecap="round"><path d="M14 6l-6 6 6 6"/></svg>';
+  b.children[0].textContent=c.name;b.children[1].textContent=ar(c.n);
+  b.addEventListener("click",function(){apply(c.name);});rows.appendChild(b);});
+ built=true;return true;
+}
+if(!boot()){var n=0,iv=setInterval(function(){n++;if(boot()||n>60)clearInterval(iv);},150);}
 q2.addEventListener("input",function(){q.value=q2.value;q.dispatchEvent(new Event("input",{bubbles:true}));});
 var ts=document.getElementById("pv-tab-search");
 if(ts)ts.addEventListener("click",function(){var s=document.getElementById("pv-search");if(s){s.scrollIntoView({behavior:"smooth",block:"start"});setTimeout(function(){q2.focus();},400);}});
