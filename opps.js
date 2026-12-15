@@ -81,6 +81,8 @@ function oddLamp(o){
 
 function oStatus(o){
  if(o.active===false)return {cls:"closed",txt:"مغلقة"};
+ const op=o.opens_at?/^(\d{4})-(\d{2})-(\d{2})/.exec(String(o.opens_at)):null;
+ if(op){const od=new Date(+op[1],+op[2]-1,+op[3]),nw=new Date();if(od>new Date(nw.getFullYear(),nw.getMonth(),nw.getDate()))return {cls:"soon",txt:"يفتح "+dfm(o.opens_at)};}
  if(o.deadline){const m=/^(\d{4})-(\d{2})-(\d{2})/.exec(String(o.deadline));
   if(m){const d=new Date(+m[1],+m[2]-1,+m[3]),now=new Date(),days=Math.ceil((d-now)/864e5);
    if(days<0)return {cls:"closed",txt:"مغلقة"};
