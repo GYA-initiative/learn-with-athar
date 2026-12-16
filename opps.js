@@ -69,7 +69,7 @@ function obuild(){
 }
 const MON=["يناير","فبراير","مارس","أبريل","مايو","يونيو","يوليو","أغسطس","سبتمبر","أكتوبر","نوفمبر","ديسمبر"];
 const dfm=d=>{const m=/^(\d{4})-(\d{2})-(\d{2})/.exec(String(d));return m?(+m[3])+" "+MON[+m[2]-1]+" "+m[1]:String(d||"")};
-function dtxt(o){const p=[];if(o.opens_at)p.push("يفتح "+dfm(o.opens_at));if(o.deadline)p.push("يغلق "+dfm(o.deadline));else if(o.deadline_text)p.push(o.deadline_text);return p.join(" · ")}
+function dtxt(o){const p=[],os=OOPEN[o.id]||o.opens_at;if(os)p.push("يفتح "+dfm(os));if(o.deadline)p.push("يغلق "+dfm(o.deadline));else if(o.deadline_text)p.push(o.deadline_text);return p.join(" · ")}
 function oddLamp(o){
  if(!o.deadline)return null;
  const mm=/^(\d{4})-(\d{2})-(\d{2})/.exec(String(o.deadline));if(!mm)return null;const d=new Date(+mm[1],+mm[2]-1,+mm[3]),now=new Date();
@@ -79,11 +79,11 @@ function oddLamp(o){
  return null;
 }
 
-/* One card per programme: four programmes were imported twice, so the second copy is
+/* One card per programme: five programmes were imported twice, so the second copy is
    left out of the grid and the count. The rows stay untouched in the database and
    stay reachable by ?id=. Aletheia is not in here: its two rows are two different
    university schemes. */
-var OHIDE={9:1,46:1,205:1,307:1};
+var OHIDE={9:1,46:1,205:1,307:1,328:1};
 /* SI keeps the richer row; its scholarship portal opens 8 February 2027 (si.se). */
 var OOPEN={441:"2027-02-08"};
 function oStatus(o){
