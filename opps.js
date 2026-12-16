@@ -79,10 +79,18 @@ function oddLamp(o){
  return null;
 }
 
+/* One card per programme: four programmes were imported twice, so the second copy is
+   left out of the grid and the count. The rows stay untouched in the database and
+   stay reachable by ?id=. Aletheia is not in here: its two rows are two different
+   university schemes. */
+var OHIDE={9:1,46:1,205:1,307:1};
+/* SI keeps the richer row; its scholarship portal opens 8 February 2027 (si.se). */
+var OOPEN={441:"2027-02-08"};
 function oStatus(o){
  if(o.active===false)return {cls:"closed",txt:"مغلقة"};
- const op=o.opens_at?/^(\d{4})-(\d{2})-(\d{2})/.exec(String(o.opens_at)):null;
- if(op){const od=new Date(+op[1],+op[2]-1,+op[3]),nw=new Date();if(od>new Date(nw.getFullYear(),nw.getMonth(),nw.getDate()))return {cls:"soon",txt:"يفتح "+dfm(o.opens_at)};}
+ const oo=OOPEN[o.id]||o.opens_at;
+ const op=oo?/^(\d{4})-(\d{2})-(\d{2})/.exec(String(oo)):null;
+ if(op){const od=new Date(+op[1],+op[2]-1,+op[3]),nw=new Date();if(od>new Date(nw.getFullYear(),nw.getMonth(),nw.getDate()))return {cls:"soon",txt:"يفتح "+dfm(oo)};}
  if(o.deadline){const m=/^(\d{4})-(\d{2})-(\d{2})/.exec(String(o.deadline));
   if(m){const d=new Date(+m[1],+m[2]-1,+m[3]),now=new Date(),days=Math.ceil((d-now)/864e5);
    if(days<0)return {cls:"closed",txt:"مغلقة"};
@@ -106,7 +114,7 @@ function ostatHTML(o){
 }
 function orender(){
  const q=OS.q.trim().toLowerCase();
- const r=ODATA.filter(x=>(!OS.a||(OKEYA==="level"?(OS.a===SEC?String(x[OKEYA]||"").indexOf(SEC)>=0:/ماجستير|دكتوراه|بكالوريوس/.test(String(x[OKEYA]||""))):x[OKEYA]===OS.a))&&(!OS.b||x[OKEYB]===OS.b)&&(!OS.c||typeof OKEYC==="undefined"||!OKEYC||x[OKEYC]===OS.c)&&(!q||(x.title+" "+x.org+" "+(x.field||"")+" "+(x.country||"")).toLowerCase().includes(q)));
+ const r=ODATA.filter(x=>!OHIDE[x.id]&&(!OS.a||(OKEYA==="level"?(OS.a===SEC?String(x[OKEYA]||"").indexOf(SEC)>=0:/ماجستير|دكتوراه|بكالوريوس/.test(String(x[OKEYA]||""))):x[OKEYA]===OS.a))&&(!OS.b||x[OKEYB]===OS.b)&&(!OS.c||typeof OKEYC==="undefined"||!OKEYC||x[OKEYC]===OS.c)&&(!q||(x.title+" "+x.org+" "+(x.field||"")+" "+(x.country||"")).toLowerCase().includes(q)));
  if(!ODATA.length){
   $("out").innerHTML='<div class="empty in"><div class="eic"><svg width="46" height="46" viewBox="0 0 24 24" fill="none" stroke="#3f2a47" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">'+OEMPTY_ICON+'</svg></div><b>'+OEMPTY_T+'</b><p>'+OEMPTY_P+'</p></div>';
   $("cnt").textContent="";return;
