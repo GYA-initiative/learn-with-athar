@@ -16,24 +16,43 @@ try{const r=await fetch(CFG.URL+"/auth/v1/resend",{method:"POST",headers:{apikey
  try{
   var f=document.getElementById("f"); if(!f) return;
   var p=document.getElementById("p"); if(p){p.required=false;p.value="";}
+  function egPhone(v){
+    var d=String(v||"").replace(/[^0-9]/g,"");
+    if(d.length===14&&d.slice(0,4)==="0020")d=d.slice(2);
+    if(d.length===12&&d.slice(0,2)==="20")d=d.slice(2);
+    if(d.length===10&&d.charAt(0)==="1")d="0"+d;
+    return /^01[0125][0-9]{8}$/.test(d)?d:"";
+  }
   f.onsubmit=async function(ev){
     ev.preventDefault();
     var er=document.getElementById("er"), b=document.getElementById("b"), h=document.getElementById("h");
     if(h&&h.value) return;
     er.textContent="";
-    var ph=(document.getElementById("ph").value||"").replace(/[\s-]/g,"");
-    if(!/^\+?[0-9]{8,15}$/.test(ph)){er.textContent="اكتب رقم هاتف صحيح (أرقام فقط).";return}
-    var em=(document.getElementById("e").value||"").trim();
-    if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(em)){er.textContent="اكتب بريد إلكتروني صحيح.";return}
     var nm=(document.getElementById("n").value||"").trim();
     if(nm.length<2){er.textContent="اكتب اسمك.";return}
     var ag=parseInt(document.getElementById("a").value,10);
     if(!(ag>=5&&ag<=100)){er.textContent="اكتب سن صحيح.";return}
+    var rawPhone=(document.getElementById("ph").value||"");
+    if(!rawPhone.trim()){er.textContent="رقم الهاتف مطلوب، هتستخدمه في متابعة طلبك.";return}
+    var ph=egPhone(rawPhone);
+    if(!ph){er.textContent="اكتب رقم موبايل مصري صحيح، مثال: 01012345678.";return}
+    var em=(document.getElementById("e").value||"").trim();
+    if(!em){er.textContent="البريد الإلكتروني مطلوب، هتستخدمه في متابعة طلبك.";return}
+    if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(em)){er.textContent="اكتب بريد إلكتروني صحيح.";return}
     b.disabled=true;
     try{
-      var body={p_name:nm,p_email:em,p_age:ag,p_phone:ph};
-      var r=await fetch(CFG.URL+"/rest/v1/rpc/submit_volunteer_request",{method:"POST",headers:{apikey:CFG.KEY,Authorization:"Bearer "+CFG.KEY,"Content-Type":"application/json",Prefer:"return=minimal"},body:JSON.stringify(body)});
-      if(!r.ok){er.textContent="حصلت مشكلة، جرب تاني.";b.disabled=false;return}
+      var r=await fetch(CFG.URL+"/rest/v1/rpc/submit_volunteer_request",{method:"POST",headers:{apikey:CFG.KEY,Authorization:"Bearer "+CFG.KEY,"Content-Type":"application/json",Prefer:"return=minimal"},body:JSON.stringify({p_name:nm,p_email:em,p_age:ag,p_phone:ph})});
+      if(!r.ok){
+        var m="";
+        try{var j=await r.json(); m=(j&&j.message)||"";}catch(e2){}
+        if(m.indexOf("invalid phone")>=0) er.textContent="اكتب رقم موبايل مصري صحيح، مثال: 01012345678.";
+        else if(m.indexOf("phone required")>=0) er.textContent="رقم الهاتف مطلوب، هتستخدمه في متابعة طلبك.";
+        else if(m.indexOf("invalid email")>=0) er.textContent="اكتب بريد إلكتروني صحيح.";
+        else if(m.indexOf("email required")>=0) er.textContent="البريد الإلكتروني مطلوب، هتستخدمه في متابعة طلبك.";
+        else if(m.indexOf("too many submissions")>=0) er.textContent="قدمت طلبات كتير بنفس البريد، جرب تاني بعد شوية.";
+        else er.textContent="حصلت مشكلة، جرب تاني.";
+        b.disabled=false;return;
+      }
       f.style.display="none";
       var ok=document.getElementById("ok"); if(ok) ok.style.display="block";
     }catch(e){er.textContent="حصلت مشكلة، جرب تاني.";b.disabled=false}
