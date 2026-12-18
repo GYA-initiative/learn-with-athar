@@ -16,12 +16,18 @@ try{const r=await fetch(CFG.URL+"/auth/v1/resend",{method:"POST",headers:{apikey
  try{
   var f=document.getElementById("f"); if(!f) return;
   var p=document.getElementById("p"); if(p){p.required=false;p.value="";}
-  function egPhone(v){
-    var d=String(v||"").replace(/[^0-9]/g,"");
-    if(d.length===14&&d.slice(0,4)==="0020")d=d.slice(2);
-    if(d.length===12&&d.slice(0,2)==="20")d=d.slice(2);
-    if(d.length===10&&d.charAt(0)==="1")d="0"+d;
-    return /^01[0125][0-9]{8}$/.test(d)?d:"";
+  function intlPhone(v){
+    var raw=String(v||"").trim();
+    if(!raw) return "";
+    var intl=(raw.charAt(0)==="+");
+    var d=raw.replace(/[^0-9]/g,"");
+    if(!d) return "";
+    if(!intl&&d.slice(0,2)==="00"){d=d.slice(2);intl=true;}
+    if(d.length<7||d.length>15) return "";
+    if(/^([0-9])\1+$/.test(d)) return "";
+    if(intl) return "+"+d;
+    if(/^01[0-9]{9}$/.test(d)) return d;
+    return "+"+d;
   }
   f.onsubmit=async function(ev){
     ev.preventDefault();
@@ -34,8 +40,8 @@ try{const r=await fetch(CFG.URL+"/auth/v1/resend",{method:"POST",headers:{apikey
     if(!(ag>=5&&ag<=100)){er.textContent="اكتب سن صحيح.";return}
     var rawPhone=(document.getElementById("ph").value||"");
     if(!rawPhone.trim()){er.textContent="رقم الهاتف مطلوب، هتستخدمه في متابعة طلبك.";return}
-    var ph=egPhone(rawPhone);
-    if(!ph){er.textContent="اكتب رقم موبايل مصري صحيح، مثال: 01012345678.";return}
+    var ph=intlPhone(rawPhone);
+    if(!ph){er.textContent="اكتب رقم هاتف صحيح (٧ أرقام على الأقل)، وينفع بكود الدولة زي +966501234567.";return}
     var em=(document.getElementById("e").value||"").trim();
     if(!em){er.textContent="البريد الإلكتروني مطلوب، هتستخدمه في متابعة طلبك.";return}
     if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(em)){er.textContent="اكتب بريد إلكتروني صحيح.";return}
@@ -45,7 +51,7 @@ try{const r=await fetch(CFG.URL+"/auth/v1/resend",{method:"POST",headers:{apikey
       if(!r.ok){
         var m="";
         try{var j=await r.json(); m=(j&&j.message)||"";}catch(e2){}
-        if(m.indexOf("invalid phone")>=0) er.textContent="اكتب رقم موبايل مصري صحيح، مثال: 01012345678.";
+        if(m.indexOf("invalid phone")>=0) er.textContent="اكتب رقم هاتف صحيح (٧ أرقام على الأقل)، وينفع بكود الدولة زي +966501234567.";
         else if(m.indexOf("phone required")>=0) er.textContent="رقم الهاتف مطلوب، هتستخدمه في متابعة طلبك.";
         else if(m.indexOf("invalid email")>=0) er.textContent="اكتب بريد إلكتروني صحيح.";
         else if(m.indexOf("email required")>=0) er.textContent="البريد الإلكتروني مطلوب، هتستخدمه في متابعة طلبك.";
