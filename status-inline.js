@@ -20,7 +20,7 @@ catch(e){$("er").textContent="حصل خطأ، جرّب تاني"}finally{$("b").
   const er=$("ver"), b=$("vb"); er.textContent="";
   const em=$("ve").value.trim(), ph=$("vp").value.replace(/[\s-]/g,"");
   if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(em)){er.textContent="اكتب بريد إلكتروني صحيح.";return}
-  if(!/^\+?[0-9]{8,15}$/.test(ph)){er.textContent="اكتب رقم هاتف صحيح (أرقام فقط).";return}
+  if(!/^\+?[0-9]{7,15}$/.test(ph)){er.textContent="اكتب رقم هاتف صحيح (٧ أرقام على الأقل).";return}
   b.disabled=true;
   try{
    const r=await fetch(CFG.URL+"/rest/v1/rpc/check_volunteer_request",{method:"POST",headers:{apikey:CFG.KEY,Authorization:"Bearer "+CFG.KEY,"Content-Type":"application/json"},body:JSON.stringify({p_email:em,p_phone:ph})});
