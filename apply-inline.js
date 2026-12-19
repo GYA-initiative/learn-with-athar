@@ -56,6 +56,7 @@ try{const r=await fetch(CFG.URL+"/auth/v1/resend",{method:"POST",headers:{apikey
         else if(m.indexOf("invalid email")>=0) er.textContent="اكتب بريد إلكتروني صحيح.";
         else if(m.indexOf("email required")>=0) er.textContent="البريد الإلكتروني مطلوب، هتستخدمه في متابعة طلبك.";
         else if(m.indexOf("too many submissions")>=0) er.textContent="قدمت طلبات كتير بنفس البريد، جرب تاني بعد شوية.";
+        else if(m.indexOf("request already exists")>=0) er.textContent="في طلب تطوع مسجل بالإيميل ده برقم تليفون مختلف. استخدم نفس رقم التليفون اللي قدمت بيه، أو ابعتلنا من صفحة تواصل معنا لو رقمك اتغير.";
         else er.textContent="حصلت مشكلة، جرب تاني.";
         b.disabled=false;return;
       }
