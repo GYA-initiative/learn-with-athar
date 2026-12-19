@@ -2,7 +2,7 @@
 -- Applied to the live Supabase project (public schema) after the deep security audit.
 -- Each block is idempotent; running this file again changes nothing.
 
--- Closes: anyone who knew a volunteer's email could overwrite that application's name, age and phone through the public submit function.
+-- Closes: anyone who knew a volunteer's email could overwrite that application's name, age and phone through the public submit function. A resubmission with a different phone for an email that already has a pending request is refused instead of adding a second row.
 create or replace function public.submit_volunteer_request(p_name text, p_email text, p_age integer, p_phone text) returns void language plpgsql security definer set search_path to 'public' as $function$
 declare v_name text; v_email text; v_phone text; v_raw text; v_digits text; v_intl boolean; v_n integer;
 begin
@@ -25,6 +25,9 @@ begin
     where lower(email) = v_email and kind = 'volunteer' and status = 'new'
       and right(regexp_replace(coalesce(phone,''), '\D', '', 'g'), v_n) = right(v_digits, v_n);
   if found then return; end if;
+  if exists (select 1 from public.applications where lower(email) = v_email and kind = 'volunteer' and status = 'new') then
+    raise exception 'volunteer request already exists for this email' using errcode = 'P0001';
+  end if;
   insert into public.applications(name, email, age, phone, kind, status) values (v_name, v_email, p_age, v_phone, 'volunteer', 'new');
 end $function$;
 
