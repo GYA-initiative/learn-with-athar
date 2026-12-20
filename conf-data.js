@@ -766,7 +766,7 @@ window.OSTATIC={conference:[
 "kind": "conference",
 "level": "",
 "funding": "",
-"active": true,
+"active": false,
 "sort": 0,
 "created_at": "2026-12-20",
 "opens_at": null,
