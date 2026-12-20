@@ -37,7 +37,8 @@ window.OSTATIC={conference:[
 "programs": "",
 "commitment": "",
 "branches": "",
-"sources": "cairoict.com — Register Free / FAQ / الصفحة الرئيسية (المنظم والنسخة 2026) + صفحة Exhibit 2027 (تواريخ 2027)"
+"sources": "cairoict.com — Register Free / FAQ / الصفحة الرئيسية (المنظم والنسخة 2026) + صفحة Exhibit 2027 (تواريخ 2027)",
+"venue": "مركز مصر للمعارض الدولية (EIEC)، القاهرة الجديدة — محافظة القاهرة"
 },
 {
 "id": 9032,
@@ -75,7 +76,8 @@ window.OSTATIC={conference:[
 "programs": "",
 "commitment": "",
 "branches": "",
-"sources": "egypes.com — Youth Forum 2027 + Youth Forum Registration"
+"sources": "egypes.com — Youth Forum 2027 + Youth Forum Registration",
+"venue": "مركز مصر للمعارض الدولية (EIEC)، القاهرة الجديدة — محافظة القاهرة"
 },
 {
 "id": 9033,
@@ -113,7 +115,8 @@ window.OSTATIC={conference:[
 "programs": "",
 "commitment": "",
 "branches": "",
-"sources": "terrapinn.com — Solar & Storage Live Egypt 2027"
+"sources": "terrapinn.com — Solar & Storage Live Egypt 2027",
+"venue": "مركز مصر للمعارض الدولية (EIEC)، القاهرة الجديدة — محافظة القاهرة"
 },
 {
 "id": 9034,
@@ -151,7 +154,8 @@ window.OSTATIC={conference:[
 "programs": "",
 "commitment": "",
 "branches": "",
-"sources": "wyfegypt.com — FAQ (التسجيل والمستندات والاستضافة) + الصفحة الرئيسية"
+"sources": "wyfegypt.com — FAQ (التسجيل والمستندات والاستضافة) + الصفحة الرئيسية",
+"venue": "شرم الشيخ — محافظة جنوب سيناء"
 },
 {
 "id": 9035,
@@ -189,7 +193,8 @@ window.OSTATIC={conference:[
 "programs": "",
 "commitment": "",
 "branches": "",
-"sources": "qatar.websummit.com — Volunteer at Web Summit Qatar"
+"sources": "qatar.websummit.com — Volunteer at Web Summit Qatar",
+"venue": "الدوحة — قطر (المكان التفصيلي غير مذكور)"
 },
 {
 "id": 9036,
@@ -227,7 +232,8 @@ window.OSTATIC={conference:[
 "programs": "",
 "commitment": "",
 "branches": "",
-"sources": "onegiantleap.com — Get Your Pass For LEAP 2027"
+"sources": "onegiantleap.com — Get Your Pass For LEAP 2027",
+"venue": "مركز الرياض للمعارض والمؤتمرات (RECC)، ملهم — منطقة الرياض، السعودية"
 },
 {
 "id": 9037,
@@ -265,7 +271,8 @@ window.OSTATIC={conference:[
 "programs": "",
 "commitment": "",
 "branches": "",
-"sources": "irena.org — IRENA Youth Forum 2027"
+"sources": "irena.org — IRENA Youth Forum 2027",
+"venue": "أبوظبي — الإمارات (المكان التفصيلي غير مذكور؛ الجلسة الختامية في St. Regis Saadiyat Island)"
 },
 {
 "id": 9001,
@@ -303,7 +310,8 @@ window.OSTATIC={conference:[
 "programs": "",
 "commitment": "حضور أيام المؤتمر + واجبات تطوعية للمنحين.",
 "branches": "",
-"sources": "wikimania.wikimedia.org — 2027:Wikimania (التواريخ والمكان) + 2027:Scholarships (المنحة والشروط)"
+"sources": "wikimania.wikimedia.org — 2027:Wikimania (التواريخ والمكان) + 2027:Scholarships (المنحة والشروط)",
+"venue": "سانتياغو — تشيلي (المكان التفصيلي غير مذكور على الصفحة)"
 },
 {
 "id": 9002,
@@ -341,7 +349,8 @@ window.OSTATIC={conference:[
 "programs": "",
 "commitment": "",
 "branches": "",
-"sources": "icann.org — ICANN Fellowship Program + ICANN89 Fellowship Application Round Now Open (5 نوفمبر 2026)"
+"sources": "icann.org — ICANN Fellowship Program + ICANN89 Fellowship Application Round Now Open (5 نوفمبر 2026)",
+"venue": "فانكوفر — كندا (المكان التفصيلي غير مذكور على الصفحة)"
 },
 {
 "id": 9003,
@@ -379,7 +388,8 @@ window.OSTATIC={conference:[
 "programs": "",
 "commitment": "",
 "branches": "",
-"sources": "us.pycon.org/2027 — Travel Grants"
+"sources": "us.pycon.org/2027 — Travel Grants",
+"venue": "لونغ بيتش، كاليفورنيا — الولايات المتحدة (المكان التفصيلي غير مذكور)"
 },
 {
 "id": 9004,
@@ -417,7 +427,8 @@ window.OSTATIC={conference:[
 "programs": "",
 "commitment": "",
 "branches": "",
-"sources": "events.linuxfoundation.org — KubeCon + CloudNativeCon Europe: Scholarships + Travel Funding + الصفحة الرئيسية للتواريخ"
+"sources": "events.linuxfoundation.org — KubeCon + CloudNativeCon Europe: Scholarships + Travel Funding + الصفحة الرئيسية للتواريخ",
+"venue": "برشلونة — إسبانيا (المكان التفصيلي غير مذكور)"
 },
 {
 "id": 9005,
@@ -455,7 +466,8 @@ window.OSTATIC={conference:[
 "programs": "",
 "commitment": "",
 "branches": "",
-"sources": "s2027.siggraph.org — Student Volunteers + Home Page (التواريخ والمكان)"
+"sources": "s2027.siggraph.org — Student Volunteers + Home Page (التواريخ والمكان)",
+"venue": "أنهايم، كاليفورنيا — الولايات المتحدة (المكان التفصيلي غير مذكور)"
 },
 {
 "id": 9006,
@@ -493,7 +505,8 @@ window.OSTATIC={conference:[
 "programs": "",
 "commitment": "",
 "branches": "",
-"sources": "chi2027.acm.org — Call for SVs + Welcome to CHI 2027 (التواريخ والمكان)"
+"sources": "chi2027.acm.org — Call for SVs + Welcome to CHI 2027 (التواريخ والمكان)",
+"venue": "بيتسبرغ، بنسلفانيا — الولايات المتحدة (المكان التفصيلي غير مذكور)"
 },
 {
 "id": 9007,
@@ -531,7 +544,8 @@ window.OSTATIC={conference:[
 "programs": "",
 "commitment": "",
 "branches": "",
-"sources": "2027.eacl.org — Call for Student Volunteers + الصفحة الرئيسية (التواريخ والمكان)"
+"sources": "2027.eacl.org — Call for Student Volunteers + الصفحة الرئيسية (التواريخ والمكان)",
+"venue": "أثينا — اليونان (المكان التفصيلي غير مذكور)"
 },
 {
 "id": 9008,
@@ -569,7 +583,8 @@ window.OSTATIC={conference:[
 "programs": "",
 "commitment": "",
 "branches": "",
-"sources": "conf.researchr.org — ICSE 2027 Student Volunteers + Important Dates (مكان المؤتمر)"
+"sources": "conf.researchr.org — ICSE 2027 Student Volunteers + Important Dates (مكان المؤتمر)",
+"venue": "دبلن — أيرلندا (المكان التفصيلي غير مذكور)"
 },
 {
 "id": 9009,
@@ -607,7 +622,8 @@ window.OSTATIC={conference:[
 "programs": "",
 "commitment": "",
 "branches": "",
-"sources": "aaai.org — AAAI-27 Student Scholar Volunteer Program"
+"sources": "aaai.org — AAAI-27 Student Scholar Volunteer Program",
+"venue": "مونتريال — كندا (المكان التفصيلي غير مذكور)"
 },
 {
 "id": 9010,
@@ -645,7 +661,8 @@ window.OSTATIC={conference:[
 "programs": "",
 "commitment": "",
 "branches": "",
-"sources": "sc27.supercomputing.org — Student Volunteers + Home (المدينة) + Students@SC"
+"sources": "sc27.supercomputing.org — Student Volunteers + Home (المدينة) + Students@SC",
+"venue": "دنفر، كولورادو — الولايات المتحدة (المكان التفصيلي غير مذكور)"
 },
 {
 "id": 9011,
@@ -683,7 +700,8 @@ window.OSTATIC={conference:[
 "programs": "",
 "commitment": "",
 "branches": "",
-"sources": "pasc-conference.org — PASC27 Student Volunteer Program + The PASC27 Conference"
+"sources": "pasc-conference.org — PASC27 Student Volunteer Program + The PASC27 Conference",
+"venue": "Palazzo dei Congressi، لوغانو — سويسرا"
 },
 {
 "id": 9012,
@@ -721,7 +739,8 @@ window.OSTATIC={conference:[
 "programs": "",
 "commitment": "",
 "branches": "",
-"sources": "ieeevr.org/2027 — Call for Student Volunteers"
+"sources": "ieeevr.org/2027 — Call for Student Volunteers",
+"venue": "ملبورن — أستراليا (المكان التفصيلي غير مذكور)"
 },
 {
 "id": 9013,
@@ -759,7 +778,8 @@ window.OSTATIC={conference:[
 "programs": "",
 "commitment": "",
 "branches": "",
-"sources": "2027.ifla.org — Become a Volunteer"
+"sources": "2027.ifla.org — Become a Volunteer",
+"venue": "مركز EXCEL، لندن — المملكة المتحدة"
 },
 {
 "id": 9014,
@@ -797,7 +817,8 @@ window.OSTATIC={conference:[
 "programs": "",
 "commitment": "",
 "branches": "",
-"sources": "wearedevelopers.com — Volunteer + World Congress 2027 (التواريخ والمكان)"
+"sources": "wearedevelopers.com — Volunteer + World Congress 2027 (التواريخ والمكان)",
+"venue": "برلين — ألمانيا (المكان التفصيلي غير مذكور)"
 },
 {
 "id": 9015,
@@ -835,7 +856,8 @@ window.OSTATIC={conference:[
 "programs": "",
 "commitment": "",
 "branches": "",
-"sources": "vancouver.websummit.com — Volunteers"
+"sources": "vancouver.websummit.com — Volunteers",
+"venue": "فانكوفر — كندا (المكان التفصيلي غير مذكور)"
 },
 {
 "id": 9016,
@@ -873,7 +895,8 @@ window.OSTATIC={conference:[
 "programs": "",
 "commitment": "",
 "branches": "",
-"sources": "websummit.com — Volunteers (November 8-11, 2027)"
+"sources": "websummit.com — Volunteers (November 8-11, 2027)",
+"venue": "لشبونة — البرتغال (المكان التفصيلي غير مذكور)"
 },
 {
 "id": 9017,
@@ -911,7 +934,8 @@ window.OSTATIC={conference:[
 "programs": "",
 "commitment": "",
 "branches": "",
-"sources": "sxsw.com — Volunteer at SXSW"
+"sources": "sxsw.com — Volunteer at SXSW",
+"venue": "أوستن، تكساس — الولايات المتحدة (المكان التفصيلي غير مذكور)"
 },
 {
 "id": 9018,
@@ -949,7 +973,8 @@ window.OSTATIC={conference:[
 "programs": "",
 "commitment": "",
 "branches": "",
-"sources": "ncph.org — NCPH 2027 Student Volunteers"
+"sources": "ncph.org — NCPH 2027 Student Volunteers",
+"venue": "سانت لويس، ميزوري — الولايات المتحدة (المكان التفصيلي غير مذكور)"
 },
 {
 "id": 9019,
@@ -987,7 +1012,8 @@ window.OSTATIC={conference:[
 "programs": "",
 "commitment": "",
 "branches": "",
-"sources": "mla.org — Be a Volunteer at the MLA Annual Convention"
+"sources": "mla.org — Be a Volunteer at the MLA Annual Convention",
+"venue": "لوس أنجلوس — الولايات المتحدة (المكان التفصيلي غير مذكور)"
 },
 {
 "id": 9020,
@@ -1025,7 +1051,8 @@ window.OSTATIC={conference:[
 "programs": "",
 "commitment": "",
 "branches": "",
-"sources": "convention.asha.org — Student Volunteers"
+"sources": "convention.asha.org — Student Volunteers",
+"venue": "إنديانابوليس، إنديانا — الولايات المتحدة (المكان التفصيلي غير مذكور)"
 },
 {
 "id": 9021,
@@ -1063,7 +1090,8 @@ window.OSTATIC={conference:[
 "programs": "",
 "commitment": "",
 "branches": "",
-"sources": "amia.org — Student Volunteer Opportunities"
+"sources": "amia.org — Student Volunteer Opportunities",
+"venue": "دالاس، تكساس — الولايات المتحدة (المكان التفصيلي غير مذكور)"
 },
 {
 "id": 9022,
@@ -1101,7 +1129,8 @@ window.OSTATIC={conference:[
 "programs": "",
 "commitment": "",
 "branches": "",
-"sources": "iasociety.org — HIV Science Geneva 2027 Scholarships"
+"sources": "iasociety.org — HIV Science Geneva 2027 Scholarships",
+"venue": "جنيف — سويسرا (المكان التفصيلي غير مذكور)"
 },
 {
 "id": 9023,
@@ -1139,7 +1168,8 @@ window.OSTATIC={conference:[
 "programs": "",
 "commitment": "",
 "branches": "",
-"sources": "gijc2027.org — Fellowships + الصفحة الرئيسية (التواريخ والمكان)"
+"sources": "gijc2027.org — Fellowships + الصفحة الرئيسية (التواريخ والمكان)",
+"venue": "روتردام — هولندا (المكان التفصيلي غير مذكور)"
 },
 {
 "id": 9024,
@@ -1177,7 +1207,8 @@ window.OSTATIC={conference:[
 "programs": "",
 "commitment": "",
 "branches": "",
-"sources": "coe.int — Call for participants: World Forum for Democracy Youth Delegation"
+"sources": "coe.int — Call for participants: World Forum for Democracy Youth Delegation",
+"venue": "ستراسبورغ — فرنسا (المكان التفصيلي غير مذكور)"
 },
 {
 "id": 9025,
@@ -1215,7 +1246,8 @@ window.OSTATIC={conference:[
 "programs": "",
 "commitment": "",
 "branches": "",
-"sources": "debconf26.debconf.org — Bursaries + Important Dates"
+"sources": "debconf26.debconf.org — Bursaries + Important Dates",
+"venue": "سانتا في — الأرجنتين (المكان التفصيلي غير مذكور)"
 },
 {
 "id": 9026,
@@ -1253,7 +1285,8 @@ window.OSTATIC={conference:[
 "programs": "",
 "commitment": "",
 "branches": "",
-"sources": "worldlunghealth.org — Scholarships and Sponsored Registrations + theunion.org — Conferences"
+"sources": "worldlunghealth.org — Scholarships and Sponsored Registrations + theunion.org — Conferences",
+"venue": "ريو دي جانيرو — البرازيل (المكان التفصيلي غير مذكور)"
 },
 {
 "id": 9027,
@@ -1291,7 +1324,8 @@ window.OSTATIC={conference:[
 "programs": "",
 "commitment": "",
 "branches": "",
-"sources": "worldwaterweek.org — Youth Engagement 2027 + الصفحة الرئيسية 2027"
+"sources": "worldwaterweek.org — Youth Engagement 2027 + الصفحة الرئيسية 2027",
+"venue": "ستوكهولم — السويد، وأونلاين (المكان التفصيلي غير مذكور)"
 },
 {
 "id": 9028,
@@ -1329,7 +1363,8 @@ window.OSTATIC={conference:[
 "programs": "",
 "commitment": "",
 "branches": "",
-"sources": "rightscon.org — RightsCon 2027: We'll see you in The Hague + rc26 travel support (آلية صندوق الدعم)"
+"sources": "rightscon.org — RightsCon 2027: We'll see you in The Hague + rc26 travel support (آلية صندوق الدعم)",
+"venue": "لاهاي — هولندا، وأونلاين (المكان التفصيلي غير مذكور)"
 },
 {
 "id": 9029,
@@ -1367,7 +1402,8 @@ window.OSTATIC={conference:[
 "programs": "",
 "commitment": "",
 "branches": "",
-"sources": "yenchingglobalsymposium.com — Apply [2027]"
+"sources": "yenchingglobalsymposium.com — Apply [2027]",
+"venue": "جامعة بكين، حي هايديان، بكين — الصين"
 },
 {
 "id": 9030,
@@ -1405,6 +1441,7 @@ window.OSTATIC={conference:[
 "programs": "",
 "commitment": "",
 "branches": "",
-"sources": "youth.world-food-forum.org — Youth Assembly + Youth Assembly Open Call"
+"sources": "youth.world-food-forum.org — Youth Assembly + Youth Assembly Open Call",
+"venue": "روما — إيطاليا (المكان التفصيلي غير مذكور)"
 }
 ]};
