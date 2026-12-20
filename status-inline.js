@@ -30,7 +30,7 @@ catch(e){$("er").textContent="حصل خطأ، جرّب تاني"}finally{$("b").
    const st=ST2[j.status]||ST2.new;
    $("vr").className="res "+st[2];
    $("vrt").textContent=st[0];
-   $("vrd").textContent=st[1]+(j.created_at?" — تاريخ التقديم: "+new Date(j.created_at).toLocaleDateString("ar-EG"):"");
+   $("vrd").textContent=st[1]+(j.created_at?" — تاريخ التقديم: "+new Date(j.created_at).toLocaleDateString("ar-EG-u-nu-latn"):"");
    f.style.display="none"; $("vr").style.display="block";
   }catch(e){er.textContent="حصلت مشكلة، جرب تاني."}
   finally{b.disabled=false}
