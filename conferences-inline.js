@@ -1,0 +1,1 @@
+const OKIND="conference",OKEYA="place",OKEYB="field",OKEYC="mode",OUNIT="مؤتمر",OGO="اعرف التفاصيل",OEMPTY_T="لسه مفيش مؤتمرات منشورة",OEMPTY_P="هنضيف مؤتمرات ومنتديات حقيقية بروابطها الرسمية أول ما تتاح.",OEMPTY_ICON='<circle cx="9" cy="8" r="3.2"/><path d="M2.5 20a6.5 6.5 0 0 1 13 0"/><circle cx="17.5" cy="9.5" r="2.6"/><path d="M14.5 20a5 5 0 0 1 7 0"/>';
