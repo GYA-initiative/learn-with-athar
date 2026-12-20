@@ -297,7 +297,7 @@ var q=document.getElementById("q"),q2=document.getElementById("q2"),out=document
     fields=document.getElementById("fields"),note=document.getElementById("pv2-note");
 function toInt(t){var m=(t||"").match(/[\u0660-\u0669\d][\u0660-\u0669\d\u066C,.]*/);if(!m)return 0;
  var s=m[0].replace(/[\u0660-\u0669]/g,function(d){return String.fromCharCode(d.charCodeAt(0)-0x660+48);}).replace(/[^\d]/g,"");return parseInt(s,10)||0;}
-function ar(n){return Number(n).toLocaleString("ar-EG");}
+function ar(n){return Number(n).toLocaleString("ar-EG-u-nu-latn");}
 if(q2&&q){q2.addEventListener("input",function(){q.value=q2.value;q.dispatchEvent(new Event("input",{bubbles:true}));});}
 var built=false;
 function boot(){
