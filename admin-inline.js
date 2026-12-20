@@ -45,7 +45,34 @@ async function delM(id){if(!confirm("حذف الرسالة نهائيًا؟"))re
 function tab(n){for(const i of[1,2,3]){const v=$("v"+i);if(v)v.style.display=n==i?"block":"none";const t=$("t"+i);if(t)t.classList.toggle("on",n==i)}if(n==3)loadO()}
 $("t1").onclick=()=>tab(1);$("t2").onclick=()=>tab(2);$("t3").onclick=()=>tab(3);$("mf").onchange=renderM;$("ms").onchange=renderM;$("mr").onclick=loadM;
 async function loadMV(){if(DEMO)return;try{await ensure();const r=await fetch(CFG.URL+"/rest/v1/page_views?select=vid&page=eq.scholarship-map&order=id.desc&limit=100000",{headers:H()});if(!r.ok)return;const a=await r.json();$("mvt").textContent=a.length;$("mvu").textContent=new Set(a.map(x=>x.vid)).size}catch(e){}}
-async function loadC(){if(DEMO)return;try{await ensure();const r=await fetch(CFG.URL+"/rest/v1/clicks?select=kind,via,vid,item&order=id.desc&limit=100000",{headers:H()});if(!r.ok)return;const a=await r.json();const N={course:"كورس",scholarship:"منحة",volunteer:"تطوع",competition:"مسابقة",other:"أخرى"};$("ct").textContent=a.length;$("cu").textContent=new Set(a.map(x=>x.vid)).size;const g={};a.forEach(x=>{const o=g[x.kind]||(g[x.kind]={n:0,u:new Set(),c:0,d:0});o.n++;o.u.add(x.vid);x.via==="details"?o.d++:o.c++});["course","scholarship","volunteer","competition"].forEach(k=>{if(!g[k])g[k]={n:0,u:new Set(),c:0,d:0}});const ks=Object.keys(g).sort((p,q)=>g[q].n-g[p].n);$("cb").innerHTML=ks.length?ks.map(k=>'<tr><td>'+(N[k]||k)+'</td><td>'+g[k].n+'</td><td>'+g[k].u.size+'</td><td class="hm">'+g[k].c+'</td><td class="hm">'+g[k].d+'</td></tr>').join(""):'<tr><td colspan="5" style="color:var(--mute)">لسه مفيش ضغطات.</td></tr>';const it={};a.forEach(x=>{if(!x.item)return;const o=it[x.item]||(it[x.item]={n:0,u:new Set(),k:x.kind});o.n++;o.u.add(x.vid)});const ti=Object.keys(it).sort((p,q)=>it[q].n-it[p].n).slice(0,8);const esc3=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));$("ci").innerHTML=ti.map(k=>'<tr><td>'+esc3(k)+'</td><td>'+(N[it[k].k]||"")+'</td><td>'+it[k].n+' ضغطة</td><td>'+it[k].u.size+' شخص</td></tr>').join("")}catch(e){}}
+async function loadC(){
+if(DEMO)return;
+try{
+await ensure();
+const r=await fetch(CFG.URL+"/rest/v1/clicks?select=kind,via,vid,item&order=id.desc&limit=100000",{headers:H()});
+if(!r.ok)return;
+const a=await r.json();
+const N={course:"كورس",scholarship:"منحة",volunteer:"تطوع",competition:"مسابقة",conference:"مؤتمر",other:"أخرى"};
+const esc3=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+$("ct").textContent=a.length;$("cu").textContent=new Set(a.map(x=>x.vid)).size;
+const g={};
+a.forEach(x=>{const o=g[x.kind]||(g[x.kind]={n:0,u:new Set(),c:0,d:0});o.n++;o.u.add(x.vid);x.via==="details"?o.d++:o.c++});
+["course","scholarship","volunteer","competition","conference"].forEach(k=>{if(!g[k])g[k]={n:0,u:new Set(),c:0,d:0}});
+const ks=Object.keys(g).sort((p,q)=>g[q].n-g[p].n);
+$("cb").innerHTML=ks.length?ks.map(k=>'<tr><td>'+(N[k]||esc3(k))+'</td><td>'+g[k].n+'</td><td>'+g[k].u.size+'</td><td class="hm">'+g[k].c+'</td><td class="hm">'+g[k].d+'</td></tr>').join(""):'<tr><td colspan="5" style="color:var(--mute)">لسه مفيش ضغطات.</td></tr>';
+const it={};
+a.forEach(x=>{if(!x.item)return;const o=it[x.item]||(it[x.item]={n:0,u:new Set(),k:x.kind});o.n++;o.u.add(x.vid)});
+const ti=Object.keys(it).sort((p,q)=>it[q].n-it[p].n).slice(0,10);
+$("ci").innerHTML=ti.length?ti.map(k=>'<tr><td>'+esc3(k)+'</td><td>'+(N[it[k].k]||esc3(it[k].k||""))+'</td><td>'+it[k].n+' ضغطة</td><td>'+it[k].u.size+' شخص</td></tr>').join(""):'<tr><td colspan="4" style="color:var(--mute)">لسه مفيش ضغطات.</td></tr>';
+const cf=a.filter(x=>x.kind==="conference");
+$("cct").textContent=cf.length;$("ccu").textContent=new Set(cf.map(x=>x.vid)).size;
+const cg={};
+cf.forEach(x=>{const k=x.item||"بدون اسم";const o=cg[k]||(cg[k]={n:0,u:new Set(),c:0,d:0});o.n++;o.u.add(x.vid);x.via==="details"?o.d++:o.c++});
+$("ccn").textContent=Object.keys(cg).length;
+const ck=Object.keys(cg).sort((p,q)=>cg[q].n-cg[p].n).slice(0,15);
+$("cft").innerHTML=ck.length?ck.map(k=>'<tr><td>'+esc3(k)+'</td><td>'+cg[k].n+'</td><td>'+cg[k].u.size+'</td><td class="hm">'+cg[k].c+'</td><td class="hm">'+cg[k].d+'</td></tr>').join(""):'<tr><td colspan="5" style="color:var(--mute)">لسه مفيش ضغطات على المؤتمرات.</td></tr>';
+}catch(e){}
+}
 async function loadV(){if(DEMO)return;try{await ensure();const r=await fetch(CFG.URL+"/rest/v1/visits?select=day,vid&order=id.desc&limit=100000",{headers:H()});if(!r.ok)return;const a=await r.json();const t=new Date().toLocaleDateString("sv-SE",{timeZone:"Africa/Cairo"});$("vt").textContent=a.length;$("vd").textContent=a.filter(x=>x.day===t).length;$("vu2").textContent=new Set(a.map(x=>x.vid)).size;const days=[...Array(14)].map((_,i)=>new Date(Date.now()-(13-i)*864e5).toLocaleDateString("sv-SE",{timeZone:"Africa/Cairo"}));$("v7").textContent=a.filter(x=>days.slice(-7).includes(x.day)).length;const cnt={};a.forEach(x=>cnt[x.day]=(cnt[x.day]||0)+1);const mx=Math.max(1,...days.map(d=>cnt[d]||0));$("vb").innerHTML=days.map(d=>{const c=cnt[d]||0;return '<div class="bcol" title="'+d+': '+c+' زيارة"><div class="bar" style="height:'+Math.max(2,Math.round(c/mx*100))+'%"></div><small>'+d.slice(5).replace("-","/")+'</small></div>'}).join("")}catch(e){}}
 async function start(){$("login").style.display="none";$("app").style.display="block";$("demo").style.display=DEMO?"block":"none";await load();render();loadM();loadV();loadC();loadMV()}
 $("lf").onsubmit=async e=>{e.preventDefault();$("le").textContent="";$("lb").disabled=true;
