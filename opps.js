@@ -134,11 +134,67 @@ function orender(){
  $("cnt").textContent=r.length+" "+OUNIT;
  OR=r;OSHOWN=24;opaint();
 }
+
+/* ===== كروت بنمط كروت المكتبة (معاينة) ===== */
+const OKIND_LBL={scholarship:"منحة",volunteer:"تطوع",competition:"مسابقة",conference:"مؤتمر"};
+function icoClock2(){return '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>'}
+function icoCheck2(){return '<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg>'}
+function daysWord2(d){if(d===1)return "يوم واحد";if(d===2)return "يومان";return d<=10?d+" أيام":d+" يومًا"}
+function descOf(o){
+  var t=String(o.description||"").replace(/\r/g,"");
+  var line=t.split("\n").map(function(x){return x.replace(/^\s*[-*•]\s*/,"").trim()}).filter(Boolean)[0]||"";
+  line=line.replace(/\*\*/g,"").replace(/\s+/g," ").trim();
+  if(line.length>150)line=line.slice(0,148)+"…";
+  return line;
+}
+function dlLine(o){
+  var os=OOPEN[o.id]||o.opens_at, dl=o.deadline;
+  var pre="";
+  if(os){var om=/^(\d{4})-(\d{2})-(\d{2})/.exec(String(os));
+    if(om){var od=new Date(+om[1],+om[2]-1,+om[3]),nw=new Date();
+      if(od>new Date(nw.getFullYear(),nw.getMonth(),nw.getDate()))pre="يفتح "+dfm(os)+" · ";}}
+  if(!dl){
+    if(o.deadline_text)return '<span class="dl2">'+icoClock2()+' '+esc(String(o.deadline_text).slice(0,110))+'</span>';
+    return "";
+  }
+  var m=/^(\d{4})-(\d{2})-(\d{2})/.exec(String(dl));if(!m)return "";
+  var d=new Date(+m[1],+m[2]-1,+m[3]),now=new Date();
+  var days=Math.ceil((d-now)/864e5);
+  if(days<0)return '<span class="dl2 over">انتهى التقديم</span>';
+  if(days<=30)return '<span class="dl2 soon">'+icoClock2()+' '+pre+'آخر موعد: '+dfm(dl)+' · يتبقى '+daysWord2(days)+'</span>';
+  return '<span class="dl2">'+icoClock2()+' '+pre+'آخر موعد: '+dfm(dl)+'</span>';
+}
+function domOf2(u){try{return new URL(u).hostname.replace(/^www\./,'')}catch(e){return ''}}
+function ocardHTML(o){
+  const i=ODATA.indexOf(o), lamp=oddLamp(o), dm=domOf2(o.url), mk=oMarkSrc(dm);
+  const st=oStatus(o), vf=oVerify(o), up=oUpdated(o);
+  var tags=[];
+  if(o[OKEYA])tags.push(String(o[OKEYA]));
+  if(OKEYB!=="country"&&OKEYB!=="field"&&o[OKEYB])tags.push(String(o[OKEYB]));
+  if(o.country)tags.push(String(o.country));
+  if(o.field)tags.push(String(o.field).split(/[،,·]/)[0]);
+  if(o.lang)tags.push(OLANG[o.lang]||String(o.lang));
+  tags=tags.filter(function(v,k,a){return v&&a.indexOf(v)===k}).slice(0,3)
+    .map(function(v){return v.length>26?v.slice(0,25)+"…":v});
+  var d=descOf(o);
+  var closed=(st.cls==="closed")?'<span class="stpill">مغلقة</span>':"";
+  var by=vf.txt+(up?" · آخر تحديث "+dfm(up):"");
+  return '<article class="ocard c2" data-i="'+i+'">'
+   +'<div class="c2top"><span class="bdg b-'+OKIND+'">'+esc(OKIND_LBL[OKIND]||OUNIT)+'</span>'+closed+'</div>'
+   +'<div class="c2org"><span class="logo" data-l="'+esc((o.org||"?")[0])+'"><img src="'+mk+'" alt="" loading="lazy"></span><span class="orgn">'+bidi(o.org)+'</span></div>'
+   +'<h3>'+bidi(o.title)+'</h3>'
+   +(d?'<p class="c2desc">'+esc(d)+'</p>':'')
+   +'<div class="c2tags">'+tags.map(function(t){return '<span class="tg">'+esc(t)+'</span>'}).join('')+'</div>'
+   +'<div class="c2by">'+icoCheck2()+'<span>'+esc(by)+'</span></div>'
+   +'<div class="c2foot">'+dlLine(o)+'<div class="c2acts"><a class="obtn" href="'+esc(o.url)+'" target="_blank" rel="noopener">'+OGO+'</a><button type="button" class="obtn ghost" data-d="'+i+'">تفاصيل</button></div></div>'
+  +'</article>';
+}
+
 function opaint(){
  const list=OR.slice(0,OSHOWN);
  $("out").innerHTML=list.map(o=>{
   const lamp=oddLamp(o),_dm=domOf(o.url),_mk=oMarkSrc(_dm);
-  return '<article class="ocard" data-i="'+ODATA.indexOf(o)+'"><div class="top"><span class="logo" data-l="'+esc((o.org||"?")[0])+'"><img src="'+_mk+'" alt="" loading="lazy"></span><span class="pl">'+bidi(o.org)+'</span>'+(o.country?'<span class="ct">'+bidi(o.country)+'</span>':'')+'</div><h3>'+bidi(o.title)+'</h3><div class="meta">'+(o[OKEYA]?'<span class="tag">'+bidi(o[OKEYA])+'</span>':'')+(OKEYB!=="country"&&OKEYB!=="field"&&o[OKEYB]?'<span class="tag">'+esc(o[OKEYB])+'</span>':'')+(o.field?'<span class="tag">'+esc(o.field)+'</span>':'')+(o.lang?'<span class="tag">'+(OLANG[o.lang]||esc(o.lang))+'</span>':'')+'</div>'+(o.venue?'<div style="font-size:12.5px;color:var(--mute);font-weight:600;line-height:1.55"><span style="opacity:.85">العنوان: </span>'+bidi(o.venue)+'</div>':'')+ostatHTML(o)+'<div class="foot">'+(dtxt(o)?'<span class="dl'+(lamp?" "+lamp[0]:"")+'">'+dtxt(o)+'</span>':'<span class="dl">مفتوح</span>')+(lamp?'<span class="lamp">'+lamp[1]+'</span>':'')+'</div><div class="oact"><a class="obtn" href="'+esc(o.url)+'" target="_blank" rel="noopener">التقديم المباشر</a><button type="button" class="obtn ghost" data-d="'+ODATA.indexOf(o)+'">التفاصيل</button></div></article>';
+  return ocardHTML(o);
  }).join("")+(OR.length>OSHOWN?'<div class="omore-wrap"><button type="button" class="obtn" id="omore">اعرض المزيد ('+(OR.length-OSHOWN)+' '+OUNIT+')</button></div>':"");
  var ocards=document.querySelectorAll("#out .ocard"),ORM=window.matchMedia&&matchMedia("(prefers-reduced-motion: reduce)").matches;
  ocards.forEach((c,i)=>{c.style.setProperty("--d",Math.min(i,12));if(RVIO&&!ORM){c.classList.add("rv");RVIO.observe(c)}else{c.classList.add("in")}});

@@ -1,0 +1,43 @@
+/* ATHAR — كروت المنصة بنمط كروت المكتبة */
+.card.c2,.ocard.c2{background:#fff;border:1px solid var(--line);border-radius:16px;padding:14px;display:flex;flex-direction:column;gap:8px}
+.c2 .c2top{display:flex;align-items:center;gap:6px}
+.c2 .bdg{font-size:11.5px;font-weight:800;border-radius:999px;padding:4px 11px;background:#efe6cf;color:#6b4f12;line-height:1.4}
+.c2 .bdg.b-course{background:#ece5f1;color:#4d3460}
+.c2 .bdg.b-scholarship{background:#efe6cf;color:#6b4f12}
+.c2 .bdg.b-volunteer,.c2 .bdg.b-volunteering{background:#e4efe2;color:#3d5c2c}
+.c2 .bdg.b-competition{background:#f4e3e6;color:#8d2f3f}
+.c2 .bdg.b-conference,.c2 .bdg.b-forum{background:#e6eef0;color:#2f5459}
+.c2 .stpill{margin-inline-start:auto;font-size:11px;font-weight:800;border-radius:999px;padding:3px 10px;background:#6B60701f;color:#6B6070}
+.c2 .c2org{display:flex;align-items:center;gap:8px;font-size:12.5px;color:var(--mute);min-width:0}
+.c2 .c2org .logo{width:30px;height:30px;border-radius:9px;border:1px solid var(--line);background:#fff;display:grid;place-items:center;overflow:hidden;flex:0 0 auto}
+.c2 .c2org .logo img{width:22px;height:22px;object-fit:contain}
+.c2 .c2org .orgn{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-weight:700;font-size:12.5px}
+.c2 .c2org .ct{font-size:11.5px;color:var(--brand);background:#f1e9d6;border-radius:999px;padding:2px 9px;white-space:nowrap;flex:0 0 auto}
+.c2 h3{margin:0;font-size:16px;line-height:1.5;color:#2B2030;font-weight:800}
+.c2 .c2desc{margin:0;font-size:13px;line-height:1.7;color:#5a4a62;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+.c2 .c2tags{display:flex;gap:5px;flex-wrap:wrap}
+.c2 .tg{font-size:11.5px;background:#f4efe2;color:#6B6070;border:1px solid #e8dfc9;border-radius:999px;padding:2px 9px;display:inline-flex;align-items:center;gap:5px;line-height:1.6}
+.c2 .tg .dot{width:6px;height:6px;border-radius:50%;flex:none;display:inline-block}
+.c2 .c2by{display:inline-flex;align-items:center;gap:6px;font-size:11.5px;font-weight:700;color:#8a6a1f}
+.c2 .c2by svg{flex:none}
+.c2 .c2foot{margin-top:auto;padding-top:8px;border-top:1px dashed var(--line);display:flex;flex-direction:column;align-items:flex-start;gap:8px}
+.c2 .dl2{font-size:12px;color:var(--mute);display:inline-flex;align-items:center;gap:5px;line-height:1.6;font-weight:600}
+.c2 .dl2.soon{color:#8d2f3f;font-weight:800}
+.c2 .dl2.over{color:#9a8f7a}
+.c2 .c2acts{display:flex;gap:6px;width:100%;justify-content:flex-start}
+.c2 .obtn,.c2 .btn{flex:0 0 auto;display:inline-flex;align-items:center;justify-content:center;background:var(--brand);color:#fff;text-decoration:none;font-weight:800;font-size:13px;padding:8px 15px;border-radius:10px;border:0;cursor:pointer;font-family:inherit;line-height:1.4}
+.c2 .obtn.ghost,.c2 .btn.ghost{background:transparent;color:var(--brand);border:1.5px solid var(--brand)}
+
+/* ===== حركة خفيفة وسلسة: الكارت بيظهر على طول من غير أي انتظار ===== */
+@keyframes c2rise{from{opacity:0;transform:translateY(20px)}to{opacity:1;transform:none}}
+.c2{animation:c2rise .7s cubic-bezier(.16,.7,.3,1) both;transition:transform .22s ease,box-shadow .22s ease}
+.c2.rv,.c2.rv.rvd,.c2.in,.c2.rvd{opacity:1;transform:none}
+.c2.rv,.c2.rv.in,.c2.rv.rvd{transition:none}
+@media(hover:hover){.c2:hover{transform:translateY(-3px);box-shadow:0 10px 22px #3f2a471a}}
+.cu{display:inline-block;font-variant-numeric:tabular-nums}
+/* هيكل تحميل خفيف بدل ما الصفحة تبان معلقة */
+.skcard{background:#fff;border:1px solid var(--line);border-radius:16px;min-height:230px;position:relative;overflow:hidden}
+.skcard:before{content:"";position:absolute;inset:0;background:linear-gradient(100deg,#ffffff00 20%,#f6efe0 50%,#ffffff00 80%);background-size:220% 100%;animation:skSh 1.5s ease-in-out infinite}
+@keyframes skSh{0%{background-position:120% 0}100%{background-position:-120% 0}}
+@media(prefers-reduced-motion:reduce){.skcard:before{animation:none}}
+@media(prefers-reduced-motion:reduce){.c2,.c2.rv,.c2.in,.c2.rvd{animation:none;opacity:1;transform:none}}

@@ -82,7 +82,14 @@ function chips(){
  else{window._chipsAnim=1;["fields","certs","langs"].forEach(id=>$(id).classList.add("play"));[...$("fgrid").querySelectorAll(".chip")].forEach((c,i)=>c.style.setProperty("--i",i))}}
 function srcLine(u){try{var a=new URL(u);var h=a.hostname.replace(/^www\./,''),pt=a.pathname.replace(/\/$/,'');var p=h+pt;if(p.length>46){var seg=pt.split('/').filter(Boolean);p=h+'/…/'+(seg[seg.length-1]||'')}if(p.length>58)p=p.slice(0,57)+'…';p=p.replace(/&/g,'&amp;').replace(/</g,'&lt;');return '<div class="src" dir="ltr">'+p+'</div>'}catch(e){return ''}}
 function cardHTML(x,i){
- return '<article class="card rv" style="--d:'+(i%10)+'" data-i="'+i+'"><div class="top"><span class="logo" data-l="'+(x[2][0]||'?')+'">'+LOGOIMG(x[6],x[2][0]||'?',28)+'</span><span class="pl">'+bidi(x[2])+'</span></div><h3>'+bidi(x[1])+'</h3>'+srcLine(x[3])+(DEAD.has(x[3])?'<div class="src" dir="rtl" style="color:#b3261e">الرابط الرسمي مش شغال حاليًا</div>':'')+'<div class="meta"><span class="tag cert" style="background:'+CERT[x[5]][1]+'">'+CERT[x[5]][0]+'</span><span class="tag">'+LANG[x[4]]+'</span><span class="tag">'+x[0]+'</span></div><div class="act"><a class="btn" href="'+x[3]+'" target="_blank" rel="noopener">التسجيل المباشر</a><button type="button" class="btn ghost" data-d="'+i+'">التفاصيل</button></div></article>';}
+ return '<article class="card c2 rv" style="--d:'+(i%10)+'" data-i="'+i+'">'
+  +'<div class="c2top"><span class="bdg b-course">كورس</span></div>'
+  +'<div class="c2org"><span class="logo" data-l="'+(x[2][0]||'?')+'">'+LOGOIMG(x[6],x[2][0]||'?',28)+'</span><span class="orgn">'+bidi(x[2])+'</span></div>'
+  +'<h3>'+bidi(x[1])+'</h3>'
+  +(DEAD.has(x[3])?'<div class="src" dir="rtl" style="color:#b3261e">الرابط الرسمي مش شغال حاليًا</div>':'')
+  +'<div class="c2tags"><span class="tg"><i class="dot" style="background:'+CERT[x[5]][1]+'"></i>'+CERT[x[5]][0]+'</span><span class="tg">'+LANG[x[4]]+'</span><span class="tg">'+x[0]+'</span></div>'
+  +'<div class="c2foot"><div class="c2acts"><a class="btn" href="'+x[3]+'" target="_blank" rel="noopener">التسجيل المباشر</a><button type="button" class="btn ghost" data-d="'+i+'">التفاصيل</button></div></div>'
+ +'</article>';}
 function reveal(){const cs=[...document.querySelectorAll("#out .card:not(.in)")];if(window.RVIO){cs.forEach(c=>RVIO.observe(c))}else{cs.forEach(c=>c.classList.add("in"))}}
 function renderBatch(){
  const end=Math.min(shown+BATCH,cur.length);
