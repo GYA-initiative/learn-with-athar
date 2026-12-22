@@ -199,7 +199,7 @@ function toItem(r){
     mode:x.mode,funding:x.funding,paid:x.paid,cert:x.cert,level:x.level,lang:x.lang,meta:m,
     submitter:{name:r.submitter_display||'مساهم مجهول',contact:''},
     anon:(r.submitter_display||'')==='مساهم مجهول',
-    featured:!!r.featured,status:'approved',reviewedAt:r.published_at,publishedAt:r.published_at,reason:'',code:'',
+    featured:!!r.featured,status:'approved',reviewedAt:r.published_at,publishedAt:r.published_at,reason:'',code:'',points:(r.points==null?null:r.points),
     details:r.details||{},sourceUrl:r.source_url||'',verifiedAt:r.verified_at||''};
 }
 function adminItem(r){
@@ -345,7 +345,7 @@ function cardHtml(x,i){
     '<h3>'+esc(x.title)+'</h3>'+
     (x.desc?'<p class="c2desc">'+esc(x.desc)+'</p>':'')+
     '<div class="c2tags">'+tagsHtml(x)+'</div>'+
-    '<div class="c2by">'+icoStar()+'<span>أضافها: '+(x.anon?'مساهم مجهول':esc(x.submitter.name))+'</span></div>'+
+    '<div class="c2by">'+icoStar()+'<span>أضافها: '+(x.anon?'مساهم مجهول':esc(x.submitter.name))+(x.points?' · +'+esc(String(x.points))+' نقطة':'')+'</span></div>'+
     '<div class="c2foot">'+dlText(x)+'<div class="c2acts"><button class="btn sm ghost" data-open="'+esc(x.id)+'">تفاصيل</button><a class="btn sm" href="'+esc(x.url)+'" target="_blank" rel="noopener">افتح</a></div></div>'+
   '</article>';
 }
