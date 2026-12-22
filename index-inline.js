@@ -63,7 +63,7 @@ window.LGOERR=function(img){var p=img.parentNode,s=+img.getAttribute('data-s')||
  if(s<2){img.setAttribute('data-s','2');img.src='https://'+a+'/favicon.ico';return}
  p.innerHTML='';p.textContent=p.getAttribute('data-l')||'?'};
 function LOGOIMG(h,letter,size){if(!h)return letter;var a=HOSTALIAS[h]||h,st=MARKDATA[h]?3:(NOICO[a]?2:1);
- return '<img data-h="'+h+'" data-s="'+st+'" src="'+logoSrc(h,st)+'" width="'+size+'" height="'+size+'" alt="" loading="lazy" decoding="async" style="object-fit:contain" onerror="LGOERR(this)">'}
+ return '<img data-h="'+h+'" data-s="'+st+'" src="'+logoSrc(h,st)+'" width="'+size+'" height="'+size+'" alt="" loading="lazy" decoding="async" style="object-fit:contain">'}
 
 const MARKDATA={};if(window.MARKS)Object.assign(MARKDATA,window.MARKS);
 const DEAD=new Set(["https://www.edx.org/learn/java/red-hat-fundamentals-of-java-ee-development", "https://www.edx.org/learn/linux/red-hat-fundamentals-of-red-hat-enterprise-linux", "https://www.coursera.org/learn/benefits-administration", "https://www.coursera.org/learn/business-ethics-and-social-responsibility", "https://www.coursera.org/learn/consumer-behavior-and-b2b-marketing", "https://www.coursera.org/learn/marketing-channels-supply-chains-retailing-and-wholesaling", "https://www.coursera.org/learn/product-development-and-services-marketing", "https://www.coursera.org/learn/introduction-to-essays", "https://www.coursera.org/learn/paragraphs", "https://www.coursera.org/learn/research-sources", "https://www.coursera.org/learn/critical-thinking-skills-eci", "https://www.coursera.org/learn/research-question-and-proposal", "https://www.coursera.org/learn/reading-and-writing-about-literature", "https://www.coursera.org/learn/research-writing-foundations", "https://www.coursera.org/learn/clarity-and-style-in-writing", "https://www.coursera.org/learn/population-and-community-ecology", "https://www.coursera.org/learn/cellular-reproduction"]);
@@ -90,7 +90,8 @@ function cardHTML(x,i){
   +'<div class="c2tags"><span class="tg"><i class="dot" style="background:'+CERT[x[5]][1]+'"></i>'+CERT[x[5]][0]+'</span><span class="tg">'+LANG[x[4]]+'</span><span class="tg">'+x[0]+'</span></div>'
   +'<div class="c2foot"><div class="c2acts"><a class="btn" href="'+x[3]+'" target="_blank" rel="noopener">التسجيل المباشر</a><button type="button" class="btn ghost" data-d="'+i+'">التفاصيل</button></div></div>'
  +'</article>';}
-function reveal(){const cs=[...document.querySelectorAll("#out .card:not(.in)")];if(window.RVIO){cs.forEach(c=>RVIO.observe(c))}else{cs.forEach(c=>c.classList.add("in"))}}
+function bindLogos(){document.querySelectorAll("#out img[data-h]").forEach(function(im){if(im.__lb)return;im.__lb=1;im.onerror=function(){try{window.LGOERR(im)}catch(e){}}})}
+function reveal(){const cs=[...document.querySelectorAll("#out .card:not(.in)")];if(window.RVIO){cs.forEach(c=>RVIO.observe(c))}else{cs.forEach(c=>c.classList.add("in"))}bindLogos()}
 function renderBatch(){
  const end=Math.min(shown+BATCH,cur.length);
  if(end<=shown)return;
