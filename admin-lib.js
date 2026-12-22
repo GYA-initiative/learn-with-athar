@@ -3,7 +3,8 @@
   var LIB={
     reviewQueue:function(){return fetch(CFG.URL+'/rest/v1/rpc/opp_review_queue',{method:'POST',headers:{apikey:CFG.KEY,Authorization:'Bearer '+tok,'Content-Type':'application/json'},body:'{}'}).then(function(r){return r.json()})},
     enrich:function(id,details,src){return fetch(CFG.URL+'/rest/v1/rpc/opp_enrich',{method:'POST',headers:{apikey:CFG.KEY,Authorization:'Bearer '+tok,'Content-Type':'application/json'},body:JSON.stringify({p_id:id,p_details:details,p_source:src})}).then(function(r){return r.json()})},
-    review:function(id,action,reason){return fetch(CFG.URL+'/rest/v1/rpc/opp_review',{method:'POST',headers:{apikey:CFG.KEY,Authorization:'Bearer '+tok,'Content-Type':'application/json'},body:JSON.stringify({p_id:id,p_action:action,p_reason:reason||null,p_points:10})}).then(function(r){return r.json()})}};
+    review:function(id,action,reason){return fetch(CFG.URL+'/rest/v1/rpc/opp_review',{method:'POST',headers:{apikey:CFG.KEY,Authorization:'Bearer '+tok,'Content-Type':'application/json'},body:JSON.stringify({p_id:id,p_action:action,p_reason:reason||null,p_points:10})}).then(function(r){return r.json()})},
+    publishedCount:function(){return fetch(CFG.URL+'/rest/v1/opp_public?select=id',{headers:{apikey:CFG.KEY,Authorization:'Bearer '+CFG.KEY}}).then(function(r){return r.ok?r.json():null}).then(function(d){return Array.isArray(d)?d.length:null}).catch(function(){return null})}};
   var D={scholarship:[['about','عن المنحة'],['coverage','التغطية والقيمة'],['duration','مدة المنحة'],['awards','عدد الجوائز'],['conditions','الشروط والأهلية'],['docs','الوثائق المطلوبة'],['steps','خطوات التقديم']],
     course:[['about','عن الكورس'],['duration','المدة'],['level','المستوى'],['cost','التكلفة'],['cert','الشهادة'],['syllabus','المحاور'],['enroll','طريقة التسجيل']],
     volunteering:[['about','عن التطوع'],['roles','الأدوار المتاحة'],['hoursWeek','الساعات الأسبوعية'],['conditions','الشروط'],['steps','خطوات الانضمام'],['freeApply','مجاني للتقديم'],['mena','متاح للمصريين والعرب']],
@@ -49,6 +50,8 @@
   function load(){
     var tb=document.getElementById('ltb');if(!tb)return;
     tb.innerHTML='<tr><td colspan="5" class="empty">جارٍ التحميل…</td></tr>';
+    var lq1=document.getElementById('lq1');
+    if(lq1)LIB.publishedCount().then(function(n){if(n!=null)lq1.textContent=n});
     LIB.reviewQueue().then(function(d){
       rows=Array.isArray(d)?d:[];
       paint();
