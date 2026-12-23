@@ -177,7 +177,7 @@ function ocardHTML(o){
   tags=tags.filter(function(v,k,a){return v&&a.indexOf(v)===k}).slice(0,3)
     .map(function(v){return v.length>26?v.slice(0,25)+"…":v});
   var d=descOf(o);
-  var closed=(st.cls==="closed")?'<span class="stpill">مغلقة</span>':"";
+  var closed=(st.cls==="closed")?'<span class="stpill">مغلقة</span>':(st.txt==="لسه ما اتعلنش"?'<span class="stpill">لسه ما اتعلنش</span>":"");
   var by=vf.txt+(up?" · آخر تحديث "+dfm(up):"");
   return '<article class="ocard c2" data-i="'+i+'">'
    +'<div class="c2top"><span class="bdg b-'+OKIND+'">'+esc(OKIND_LBL[OKIND]||OUNIT)+'</span>'+closed+'</div>'
