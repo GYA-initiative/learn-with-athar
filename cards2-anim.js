@@ -1,12 +1,14 @@
-/* أثر — حركة الأرقام (عدّ تصاعدي) للكروت الجديدة */
+/* أثر — حركة الكروت: دخول متدرّج عند الظهور + عدّ الأرقام + استجابة اللمس */
 (function(){
   try{
+    var root=document.documentElement;
+    if(root.className.indexOf('c2anim')<0){root.className+=' c2anim'}
     var RM=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
-    if(RM)return;
     function fmt(n){return String(n).replace(/\B(?=(\d{3})+(?!\d))/g,',')}
     function up(el,dur){
       var to=parseInt(String(el.getAttribute('data-to')||'').replace(/,/g,''),10);
       if(isNaN(to)||to<1){return}
+      if(RM){el.textContent=fmt(to);return}
       var t0=null;
       el.textContent='0';
       function step(t){
@@ -54,8 +56,55 @@
       var sk=out.querySelectorAll('.skcard');
       for(var k=0;k<sk.length;k++){sk[k].parentNode.removeChild(sk[k])}
     }
+
+    /* ===== دخول الكروت: كل كارت يظهر لمّا يدخل الشاشة، بتتابع بسيط بين الكروت ===== */
+    var CIO=null;
+    function delayOf(el){
+      var d=parseInt(el.style.getPropertyValue('--d')||'0',10);
+      if(isNaN(d)||d<0){d=0}
+      if(d>8){d=8}
+      return d;
+    }
+    function settle(el){
+      var d=delayOf(el);
+      setTimeout(function(){el.classList.add('settled')},d*44+720);
+    }
+    function markIn(el){
+      if(el.classList.contains('in')){return}
+      el.classList.add('in');
+      settle(el);
+    }
+    if(!RM&&'IntersectionObserver' in window){
+      CIO=new IntersectionObserver(function(es){
+        for(var i=0;i<es.length;i++){
+          var e=es[i];
+          if(e.isIntersecting){markIn(e.target);CIO.unobserve(e.target)}
+        }
+      },{rootMargin:'0px 0px -40px 0px',threshold:.05});
+    }
+    function scan(){
+      var cards=document.querySelectorAll('.c2:not([data-c2w])');
+      for(var i=0;i<cards.length;i++){
+        var el=cards[i];
+        el.setAttribute('data-c2w','1');
+        var d=parseInt(el.style.getPropertyValue('--d')||'0',10);
+        if(!isNaN(d)&&d>8){el.style.setProperty('--d','8')}
+        if(RM||!CIO){markIn(el);continue}
+        CIO.observe(el);
+      }
+    }
+    /* شبكة أمان: أي كارت واضح في الشاشة وما ظهرش خلال لحظة، يظهر */
+    function rescue(){
+      var cards=document.querySelectorAll('.c2:not(.in)');
+      var h=window.innerHeight||document.documentElement.clientHeight||0;
+      for(var i=0;i<cards.length;i++){
+        var r=cards[i].getBoundingClientRect();
+        if(r.height>0&&r.top<h&&r.bottom>0){markIn(cards[i])}
+      }
+    }
+
     var timer=null;
-    function run(){clearSkeleton();prepCnt();prepChips()}
+    function run(){clearSkeleton();prepCnt();prepChips();scan();setTimeout(rescue,400)}
     function schedule(){if(timer)clearTimeout(timer);timer=setTimeout(run,90)}
     var mo=new MutationObserver(function(){schedule()});
     mo.observe(document.documentElement,{childList:true,subtree:true,characterData:true});
@@ -71,7 +120,7 @@
       },{threshold:.6});
       io.observe(el);
     }
-    function boot(){skeleton();founderLine();setTimeout(run,120)}
+    function boot(){skeleton();founderLine();scan();setTimeout(run,120)}
     if(document.readyState==='loading'){document.addEventListener('DOMContentLoaded',boot)}else{boot()}
   }catch(e){}
 })();
