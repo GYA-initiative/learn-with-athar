@@ -120,7 +120,15 @@
       },{threshold:.6});
       io.observe(el);
     }
-    function boot(){skeleton();founderLine();scan();setTimeout(run,120)}
+    function boot(){skeleton();founderLine();scan();setTimeout(run,120);setTimeout(failsafe,4000)}
+    /* لو أي سبب خلّى نظام الظهور ما اشتغلش، الكروت متفضلش مخفية */
+    function failsafe(){
+      try{
+        if(document.querySelector('.c2.in'))return;
+        var all=document.querySelectorAll('.c2');
+        for(var i=0;i<all.length;i++){all[i].classList.add('in','settled')}
+      }catch(e){}
+    }
     if(document.readyState==='loading'){document.addEventListener('DOMContentLoaded',boot)}else{boot()}
   }catch(e){}
 })();
