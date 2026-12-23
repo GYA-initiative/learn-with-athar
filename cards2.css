@@ -28,18 +28,18 @@
 .c2 .obtn,.c2 .btn{flex:0 0 auto;display:inline-flex;align-items:center;justify-content:center;background:var(--brand);color:#fff;text-decoration:none;font-weight:800;font-size:13px;padding:8px 15px;border-radius:10px;border:0;cursor:pointer;font-family:inherit;line-height:1.4}
 .c2 .obtn.ghost,.c2 .btn.ghost{background:transparent;color:var(--brand);border:1.5px solid var(--brand)}
 
-/* ===== حركة الكروت: دخول متدرّج لمّا الكارت يدخل الشاشة + استجابة للهوفر واللمس ===== */
+/* ===== حركة الكروت: دخول متدرّج لمّا الكارت يدخل الشاشة + استجابة للهوفر واللمس =====
+   الكروت ظاهرة افتراضيًا. الجافاسكريبت بس هو اللي يخفي الكارت لحظة (c2wait) قبل ما يظهره (c2in). */
 .c2{transition:transform .3s cubic-bezier(.22,.8,.28,1),box-shadow .3s cubic-bezier(.22,.8,.28,1),border-color .3s ease}
-/* الحالة الابتدائية للحركة بتتطبق بس لمّا الجافاسكريبت يشتغل، عشان الكروت متختفيش لو حصل خطأ */
-.c2anim .c2{opacity:0;transform:translateY(18px) scale(.972)}
-.c2anim .c2.in{opacity:1;transform:none;transition:opacity .48s cubic-bezier(.16,.84,.3,1) calc(var(--d,0)*44ms),transform .62s cubic-bezier(.16,.84,.3,1) calc(var(--d,0)*44ms),box-shadow .3s ease,border-color .3s ease;will-change:opacity,transform}
-.c2anim .c2.settled{transition-delay:0s,0s,0s,0s;will-change:auto}
-@media(hover:hover){.c2anim .c2.in:hover{transform:translateY(-4px);box-shadow:0 14px 30px #3f2a4721;border-color:#e2d6bd}}
-.c2anim .c2.in:active{transform:translateY(-1px) scale(.994);box-shadow:0 6px 14px #3f2a4714}
+.c2.c2wait{opacity:0;transform:translateY(18px) scale(.972)}
+.c2.c2in{opacity:1;transform:none;transition:opacity .48s cubic-bezier(.16,.84,.3,1) calc(var(--d,0)*44ms),transform .62s cubic-bezier(.16,.84,.3,1) calc(var(--d,0)*44ms),box-shadow .3s ease,border-color .3s ease}
+.c2.c2in.c2done{transition-delay:0s,0s,0s,0s}
+@media(hover:hover){.c2.c2in:hover{transform:translateY(-4px);box-shadow:0 14px 30px #3f2a4721;border-color:#e2d6bd}}
+.c2.c2in:active{transform:translateY(-1px) scale(.994);box-shadow:0 6px 14px #3f2a4714}
 .cu{display:inline-block;font-variant-numeric:tabular-nums}
 /* هيكل تحميل خفيف بدل ما الصفحة تبان معلقة */
 .skcard{background:#fff;border:1px solid var(--line);border-radius:16px;min-height:230px;position:relative;overflow:hidden}
 .skcard:before{content:"";position:absolute;inset:0;background:linear-gradient(100deg,#ffffff00 20%,#f6efe0 50%,#ffffff00 80%);background-size:220% 100%;animation:skSh 1.5s ease-in-out infinite}
 @keyframes skSh{0%{background-position:120% 0}100%{background-position:-120% 0}}
 @media(prefers-reduced-motion:reduce){.skcard:before{animation:none}}
-@media(prefers-reduced-motion:reduce){.c2anim .c2,.c2anim .c2.in,.c2anim .c2.settled{animation:none;transition:none;opacity:1;transform:none;will-change:auto}.c2anim .c2.in:hover,.c2anim .c2.in:active{transform:none;box-shadow:none;border-color:var(--line)}}
+@media(prefers-reduced-motion:reduce){.c2,.c2.c2wait,.c2.c2in,.c2.c2in.c2done{animation:none;transition:none;opacity:1;transform:none}.c2.c2in:hover,.c2.c2in:active{transform:none;box-shadow:none;border-color:var(--line)}}

@@ -1,9 +1,10 @@
-/* أثر — حركة الكروت: دخول متدرّج عند الظهور + عدّ الأرقام + استجابة اللمس */
+/* أثر — حركة الكروت: دخول متدرّج عند الظهور + عدّ الأرقام + استجابة اللمس
+   الكروت ظاهرة افتراضيًا. الجافاسكريبت هو اللي يخفي كارت لحظة (c2wait) قبل ما يظهره (c2in)،
+   وفيه أكتر من شبكة أمان بترجّع كل الكروت ظاهرة لو أي حاجة فشلت. */
 (function(){
   try{
-    var root=document.documentElement;
-    if(root.className.indexOf('c2anim')<0){root.className+=' c2anim'}
     var RM=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
+    var waiting=[];
     function fmt(n){return String(n).replace(/\B(?=(\d{3})+(?!\d))/g,',')}
     function up(el,dur){
       var to=parseInt(String(el.getAttribute('data-to')||'').replace(/,/g,''),10);
@@ -57,57 +58,75 @@
       for(var k=0;k<sk.length;k++){sk[k].parentNode.removeChild(sk[k])}
     }
 
-    /* ===== دخول الكروت: كل كارت يظهر لمّا يدخل الشاشة، بتتابع بسيط بين الكروت ===== */
-    var CIO=null;
+    /* ===== دخول الكروت ===== */
     function delayOf(el){
       var d=parseInt(el.style.getPropertyValue('--d')||'0',10);
       if(isNaN(d)||d<0){d=0}
       if(d>8){d=8}
       return d;
     }
-    function settle(el){
+    function reveal(el,animate){
+      if(!el||!el.parentNode)return;
       var d=delayOf(el);
-      setTimeout(function(){el.classList.add('settled')},d*44+720);
+      if(animate){
+        el.classList.add('c2in');
+        setTimeout(function(){el.classList.add('c2done')},d*44+700);
+        setTimeout(function(){el.classList.remove('c2wait','c2in','c2done')},d*44+1500);
+      }else{
+        el.classList.remove('c2wait','c2in','c2done');
+      }
     }
-    function markIn(el){
-      if(el.classList.contains('in')){return}
-      el.classList.add('in');
-      settle(el);
+    function inView(el){
+      var r=el.getBoundingClientRect();
+      var h=window.innerHeight||document.documentElement.clientHeight||0;
+      return r.height>0&&r.top<h+60&&r.bottom>-60;
     }
-    if(!RM&&'IntersectionObserver' in window){
-      CIO=new IntersectionObserver(function(es){
-        for(var i=0;i<es.length;i++){
-          var e=es[i];
-          if(e.isIntersecting){markIn(e.target);CIO.unobserve(e.target)}
-        }
-      },{rootMargin:'0px 0px -40px 0px',threshold:.05});
+    /* بيمشي على الكروت المخفية: اللي في الشاشة بيظهر، والباقي يستنى السكرول */
+    function check(force){
+      if(!waiting.length)return;
+      var keep=[];
+      for(var i=0;i<waiting.length;i++){
+        var el=waiting[i];
+        if(!el||!el.parentNode||!document.contains(el)){continue}
+        if(force||inView(el)){reveal(el,!force)}
+        else{keep.push(el)}
+      }
+      waiting=keep;
+    }
+    var ticking=false;
+    function onScroll(){
+      if(ticking)return;
+      ticking=true;
+      requestAnimationFrame(function(){ticking=false;check()});
     }
     function scan(){
       var cards=document.querySelectorAll('.c2:not([data-c2w])');
+      if(!cards.length)return;
       for(var i=0;i<cards.length;i++){
         var el=cards[i];
         el.setAttribute('data-c2w','1');
         var d=parseInt(el.style.getPropertyValue('--d')||'0',10);
         if(!isNaN(d)&&d>8){el.style.setProperty('--d','8')}
-        if(RM||!CIO){markIn(el);continue}
-        CIO.observe(el);
+        if(RM)continue;                     /* تقليل الحركة: مفيش إخفاء خالص */
+        if(!inView(el)){el.classList.add('c2wait');waiting.push(el)}
       }
-    }
-    /* شبكة أمان: أي كارت واضح في الشاشة وما ظهرش خلال لحظة، يظهر */
-    function rescue(){
-      var cards=document.querySelectorAll('.c2:not(.in)');
-      var h=window.innerHeight||document.documentElement.clientHeight||0;
-      for(var i=0;i<cards.length;i++){
-        var r=cards[i].getBoundingClientRect();
-        if(r.height>0&&r.top<h&&r.bottom>0){markIn(cards[i])}
-      }
+      check();
+      setTimeout(function(){check()},1200);   /* شبكة أمان: اللي في الشاشة يظهر */
+      setTimeout(function(){check(true)},7000); /* شبكة أمان أخيرة: كل حاجة تظهر */
     }
 
     var timer=null;
-    function run(){clearSkeleton();prepCnt();prepChips();scan();setTimeout(rescue,400)}
+    function run(){clearSkeleton();prepCnt();prepChips();scan()}
     function schedule(){if(timer)clearTimeout(timer);timer=setTimeout(run,90)}
     var mo=new MutationObserver(function(){schedule()});
     mo.observe(document.documentElement,{childList:true,subtree:true,characterData:true});
+    window.addEventListener('scroll',onScroll,{passive:true});
+    window.addEventListener('resize',onScroll);
+    window.addEventListener('orientationchange',onScroll);
+    window.addEventListener('load',function(){check();setTimeout(function(){check()},300)});
+    window.addEventListener('pageshow',function(){check();setTimeout(function(){check(true)},400)});
+    document.addEventListener('visibilitychange',function(){if(!document.hidden){check()}});
+
     function founderLine(){
       var el=document.querySelector('.fndbar-rl');
       if(!el)return;
@@ -120,15 +139,7 @@
       },{threshold:.6});
       io.observe(el);
     }
-    function boot(){skeleton();founderLine();scan();setTimeout(run,120);setTimeout(failsafe,4000)}
-    /* لو أي سبب خلّى نظام الظهور ما اشتغلش، الكروت متفضلش مخفية */
-    function failsafe(){
-      try{
-        if(document.querySelector('.c2.in'))return;
-        var all=document.querySelectorAll('.c2');
-        for(var i=0;i<all.length;i++){all[i].classList.add('in','settled')}
-      }catch(e){}
-    }
+    function boot(){skeleton();founderLine();scan();setTimeout(run,120);setTimeout(function(){check(true)},7000)}
     if(document.readyState==='loading'){document.addEventListener('DOMContentLoaded',boot)}else{boot()}
   }catch(e){}
 })();
