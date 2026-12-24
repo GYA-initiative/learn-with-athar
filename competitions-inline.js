@@ -1,5 +1,14 @@
 const OKIND="competition",OKEYA="place",OKEYB="field",OKEYC="mode",OUNIT="مسابقة",OGO="اعرف التفاصيل",OEMPTY_T="لسه مفيش مسابقات منشورة",OEMPTY_P="هنضيف مسابقات وهاكاثونات حقيقية بروابطها الرسمية أول ما تتاح.",OEMPTY_ICON='<path d="M8 21h8M12 17v4M7 4h10v4a5 5 0 0 1-10 0V4z"/><path d="M17 6h3v2a3 3 0 0 1-3 3M7 6H4v2a3 3 0 0 0 3 3"/>';
 (function(){
+ ["cnt","fa","fb","fc","out"].forEach(function(id){
+  var el=document.getElementById(id);
+  if(!el)return;
+  if(id==="cnt")el.textContent="";
+  else el.innerHTML="";
+ });
+})();
+
+(function(){
  var pageKind=OKIND;
  try{
   var cacheKey="ath_o_"+pageKind;
