@@ -1,5 +1,14 @@
 const OKIND="scholarship",OKEYA="level",OKEYB="country",OUNIT="منحة",OGO="قدّم الآن",OEMPTY_T="لسه مفيش منح منشورة",OEMPTY_P="هنضيف منح حقيقية بمواعيدها وروابطها الرسمية أول ما تتاح.",OEMPTY_ICON='<path d="M22 10L12 5 2 10l10 5 10-5z"/><path d="M6 12v5c0 1.5 2.7 3 6 3s6-1.5 6-3v-5"/><path d="M22 10v6"/>';
 (function(){
+ ["cnt","fa","fb","fc","out"].forEach(function(id){
+  var el=document.getElementById(id);
+  if(!el)return;
+  if(id==="cnt")el.textContent="";
+  else el.innerHTML="";
+ });
+})();
+
+(function(){
  var pageKind=OKIND;
  try{
   var cacheKey="ath_o_"+pageKind;
