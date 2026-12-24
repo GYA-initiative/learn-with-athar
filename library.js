@@ -308,7 +308,9 @@ function icoLink(){return '<svg width="15" height="15" viewBox="0 0 24 24" fill=
 function icoSearch(){return '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#3f2a47" stroke-width="2.4" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg>'}
 function logoHtml(url,org){
   var h=L.hostOf(url),letter=String(org||h||'?').trim().charAt(0);
-  return '<span class="logo" data-l="'+esc(letter)+'"><img src="https://www.google.com/s2/favicons?domain='+encodeURIComponent(h)+'&sz=64" alt="" loading="lazy" data-fb="1"></span>';
+  var k=String(h||'').toLowerCase().replace(/^www\./,''),m=(window.LOGOMAP||{});
+  var src=m[h]||m[k]||m['www.'+k]||('https://www.google.com/s2/favicons?domain='+encodeURIComponent(h)+'&sz=64');
+  return '<span class="logo" data-l="'+esc(letter)+'"><img src="'+src+'" alt="" loading="lazy" data-fb="1"></span>';
 }
 function daysWord(d){if(d===1)return 'يوم واحد';if(d===2)return 'يومان';return d<=10?d+' أيام':d+' يومًا'}
 function hasDeadline(x){

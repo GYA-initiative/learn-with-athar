@@ -143,3 +143,5 @@
     if(document.readyState==='loading'){document.addEventListener('DOMContentLoaded',boot)}else{boot()}
   }catch(e){}
 })();
+/* Provider marks (i/logos/map.js): give cards whose provider has no stored mark its real logo. */
+(function(){var M=window.LOGOMAP||{};if(M&&Object.keys(M).length){window.OMARK=Object.assign(window.OMARK||{},M);if(window.MARKS)Object.assign(window.MARKS,M);}})();
