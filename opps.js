@@ -45,11 +45,9 @@ function obuildV(){
 async function oload(){
  if(window.OSTATIC&&window.OSTATIC[OKIND]){ODATA=window.OSTATIC[OKIND].slice();ODATA.forEach(oApplyFix);try{obuild();orender()}catch(e){}return}
  try{
-  const SEL="id,kind,title,org,url,country,level,funding,field,place,deadline,deadline_text,lang,active,sort,created_at,opens_at,mode,verified_at,updated_at,description,benefits,coverage,conditions,selection,steps,documents,official_notes,contact,duration,age,lang_req,awards,programs,commitment,branches,sources,status";
-  const ORD=OKIND==="volunteer"?"created_at.desc,id.asc":"sort.asc,created_at.desc,id.asc";
   const CH=1000;let acc=[],from=0;
   for(;;){
-   const r=await fetch(OCFG.URL+"/rest/v1/opportunities?kind=eq."+OKIND+"&active=is.true&select="+SEL+"&order="+ORD+"&limit="+CH+"&offset="+from,{headers:{apikey:OCFG.KEY}});
+   const r=await fetch("/api/opps?kind="+encodeURIComponent(OKIND)+"&limit="+CH+"&offset="+from);
    if(!r.ok)throw 0;
    const pg=await r.json();if(!Array.isArray(pg))throw 0;
    acc=acc.concat(pg);
