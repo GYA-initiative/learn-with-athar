@@ -200,7 +200,7 @@ document.head.appendChild(s)})();
   function enrollScreen(qr,secret){
     ui('<h2 style="margin:0 0 6px;font-size:20px">تأمين حساب الإدارة</h2>'+
        '<p style="margin:0 0 10px;font-size:14px;line-height:1.7;opacity:.85">افتح تطبيق مصادقة (Google Authenticator أو أي تطبيق TOTP)، امسح الكود ده، وبعدين اكتب الستة أرقام اللي هيظهرلك.</p>'+
-       '<div style="text-align:center;margin:6px 0 10px"><img alt="QR" src="'+(String(qr).indexOf("<svg")===0?("data:image/svg+xml;charset=utf-8,"+encodeURIComponent(qr)):qr)+'" style="width:190px;height:190px;background:#fff;border-radius:12px;padding:6px"></div>'+
+       '<div style="text-align:center;margin:6px 0 10px"><img alt="QR" src="'+(qr&&!/^(data:|https?:)/i.test(String(qr))?("data:image/svg+xml;charset=utf-8,"+encodeURIComponent(qr)):qr)+'" style="width:190px;height:190px;background:#fff;border-radius:12px;padding:6px"></div>'+
        '<p style="margin:0 0 12px;font-size:12px;text-align:center;opacity:.8">مش عارف تمسح؟ اكتب المفتاح ده في التطبيق يدويًا:<br><b dir="ltr" style="font-size:13px;letter-spacing:1px">'+(secret||"")+'</b></p>'+
        '<input id="mfacode" inputmode="numeric" maxlength="6" dir="ltr" placeholder="000000" style="width:100%;box-sizing:border-box;font-size:22px;letter-spacing:6px;text-align:center;padding:12px;border-radius:12px;border:1px solid #3f2a47;background:#fff;font-family:inherit">'+
        '<div id="mfaerr" style="color:#a33;font-size:13px;min-height:18px;margin:8px 0"></div>'+
