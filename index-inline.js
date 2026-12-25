@@ -100,8 +100,16 @@ function renderBatch(){
  $("out").insertAdjacentHTML("beforeend",h);
  shown=end;reveal();}
 function list(){
- const q=S.q.trim().toLowerCase();
- cur=CD.filter(x=>LOGOOK(x)&&(!S.f||x[0]===S.f)&&(!S.c||x[5]===S.c)&&(!S.l||x[4]===S.l)&&(!q||(x[8]||(x[8]=(x[1]+" "+x[2]+" "+x[0]+" "+LANG[x[4]]).toLowerCase())).includes(q)));
+/* بحث عربي متسامح: تطبيع الحروف + كل كلمة لوحدها في أي مكان بالكارت */
+function anorm(v){return String(v==null?"":v).toLowerCase()
+ .replace(/[\u0610-\u061A\u064B-\u0652\u0670\u06D6-\u06ED\u0640]/g,"")
+ .replace(/[\u0623\u0625\u0622\u0671]/g,"\u0627").replace(/\u0649/g,"\u064A").replace(/\u0629/g,"\u0647").replace(/\u0624/g,"\u0648").replace(/\u0626/g,"\u064A")
+ .replace(/[\u0660-\u0669]/g,function(c){return String.fromCharCode(c.charCodeAt(0)-1632)})
+ .replace(/[^\u0621-\u064Aa-zA-Z0-9]+/g," ").trim()}
+function aterms(q){var n=anorm(q);return n?n.split(" "):null}
+function amatch(h,t){for(var i=0;i<t.length;i++){var w=t[i];if(h.indexOf(w)>-1)continue;var a=null;if(w.length>3&&w.slice(0,2)==="ال")a=w.slice(2);else if(w.length>2)a="ال"+w;if(!a||h.indexOf(a)<0)return false}return true}
+ const terms=aterms(S.q);
+ cur=CD.filter(x=>LOGOOK(x)&&(!S.f||x[0]===S.f)&&(!S.c||x[5]===S.c)&&(!S.l||x[4]===S.l)&&(!terms||amatch((x[8]||(x[8]=anorm(x[1]+" "+x[2]+" "+x[0]+" "+LANG[x[4]]))),terms)));
  $("cnt").textContent=nf(cur.length)+" كورس";
  shown=0;$("out").innerHTML="";
  if(!cur.length){$("out").innerHTML='<div style="grid-column:1/-1;text-align:center;padding:24px"><p>مفيش نتائج بالفلاتر دي.</p><button id="rst" class="chip">مسح الفلاتر والبحث</button></div>';return}

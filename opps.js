@@ -12,9 +12,20 @@ const SEC="ثانوي";const GRP="ماجستير ودكتوراه وبكالور
 const OLV=["ثانوي","بكالوريوس","ماجستير","دكتوراه"];
 const olvlHas=(x,v)=>String((x&&x[OKEYA])||"").indexOf(v)>=0;
 /* كل الفلاتر التانية (البحث/الدولة/المجال) بدون الدرجة — عشان رقم كل مستوى يبقى عدد الكروت اللي بيرجعها فعلاً */
+/* ===== بحث عربي متسامح: تطبيع الحروف + كل كلمة لوحدها في أي مكان بالكارت ===== */
+function onorm(v){return String(v==null?"":v).toLowerCase()
+ .replace(/[\u0610-\u061A\u064B-\u0652\u0670\u06D6-\u06ED\u0640]/g,"")
+ .replace(/[\u0623\u0625\u0622\u0671]/g,"\u0627").replace(/\u0649/g,"\u064A").replace(/\u0629/g,"\u0647").replace(/\u0624/g,"\u0648").replace(/\u0626/g,"\u064A")
+ .replace(/[\u0660-\u0669]/g,function(c){return String.fromCharCode(c.charCodeAt(0)-1632)})
+ .replace(/[^\u0621-\u064Aa-zA-Z0-9]+/g," ").trim()}
+var ONC=new WeakMap();
+function ohay(x){var h=ONC.get(x);if(h===undefined){h=onorm([x.title,x.org,x.field,x.country].join(" "));ONC.set(x,h)}return h}
+function oterms(){var n=onorm(OS.q);return n?n.split(" "):null}
+function omatch(h,t){for(var i=0;i<t.length;i++){var w=t[i];if(h.indexOf(w)>-1)continue;var a=null;if(w.length>3&&w.slice(0,2)==="ال")a=w.slice(2);else if(w.length>2)a="ال"+w;if(!a||h.indexOf(a)<0)return false}return true}
+function osearch(){var t=oterms();return t?function(x){return omatch(ohay(x),t)}:null}
 function olvlBase(){
- const q=OS.q.trim().toLowerCase();
- return x=>!OHIDE[x.id]&&(!OS.b||x[OKEYB]===OS.b)&&(!OS.c||typeof OKEYC==="undefined"||!OKEYC||x[OKEYC]===OS.c)&&(!q||(x.title+" "+x.org+" "+(x.field||"")+" "+(x.country||"")).toLowerCase().includes(q));
+ const m=osearch();
+ return x=>!OHIDE[x.id]&&(!OS.b||x[OKEYB]===OS.b)&&(!OS.c||typeof OKEYC==="undefined"||!OKEYC||x[OKEYC]===OS.c)&&(!m||m(x));
 }
 function olvlCounts(){
  const base=olvlBase();
@@ -64,6 +75,7 @@ async function oload(){
  try{obuild();orender()}catch(e){$("out").innerHTML='<div class="empty in"><b>حصلت مشكلة في العرض</b><p>حدّث الصفحة وجرّب تاني.</p></div>'}
 }
 function obuild(){
+ ODATA.forEach(ohay);
  OFA=[...new Set(ODATA.map(x=>x[OKEYA]).filter(Boolean))];
  if(OKEYA==="level"){OFA=OLV.slice()}
  OFB=[...new Set(ODATA.map(x=>x[OKEYB]).filter(Boolean))];
@@ -138,8 +150,9 @@ function ostatHTML(o){
  return '<div class="ostat"><span class="ost ost-'+st.cls+'">'+st.txt+'</span><span class="ovf'+(vf.ok?' ok':'')+'">'+vf.txt+'</span>'+(up?'<span class="oupd">آخر تحديث '+dfm(up)+'</span>':'')+'</div>';
 }
 function orender(){
- const q=OS.q.trim().toLowerCase();
- const r=ODATA.filter(x=>!OHIDE[x.id]&&(!OS.a||(OKEYA==="level"?olvlHas(x,OS.a):x[OKEYA]===OS.a))&&(!OS.b||x[OKEYB]===OS.b)&&(!OS.c||typeof OKEYC==="undefined"||!OKEYC||x[OKEYC]===OS.c)&&(!q||(x.title+" "+x.org+" "+(x.field||"")+" "+(x.country||"")).toLowerCase().includes(q)));
+ const q=OS.q.trim();
+ const m=osearch();
+ const r=ODATA.filter(x=>!OHIDE[x.id]&&(!OS.a||(OKEYA==="level"?olvlHas(x,OS.a):x[OKEYA]===OS.a))&&(!OS.b||x[OKEYB]===OS.b)&&(!OS.c||typeof OKEYC==="undefined"||!OKEYC||x[OKEYC]===OS.c)&&(!m||m(x)));
  if(!ODATA.length){
   $("out").innerHTML='<div class="empty in"><div class="eic"><svg width="46" height="46" viewBox="0 0 24 24" fill="none" stroke="#3f2a47" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">'+OEMPTY_ICON+'</svg></div><b>'+OEMPTY_T+'</b><p>'+OEMPTY_P+'</p></div>';
   $("cnt").textContent="";return;
@@ -238,7 +251,9 @@ document.addEventListener("click",e=>{
  if("m" in b.dataset)OS.c=b.dataset.m;
  obuild();orender();
 });
-$("q").addEventListener("input",e=>{OS.q=e.target.value;orender();if(typeof OKIND!=="undefined"&&OKEYA==="level")olvlCounts()});
+var OQT=0;
+function osearchRun(){OQT=0;orender();if(typeof OKIND!=="undefined"&&OKEYA==="level")olvlCounts()}
+$("q").addEventListener("input",e=>{OS.q=e.target.value;clearTimeout(OQT);OQT=setTimeout(osearchRun,90)});
 
 (function(){
  const st=document.createElement("style");

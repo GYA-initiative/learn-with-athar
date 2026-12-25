@@ -458,15 +458,27 @@ function filtersHtml(){
    '<select id="f-country" aria-label="الدولة">'+opts(countries,state.country)+'</select>'+
   '</div>';
 }
+/* بحث عربي متسامح: تطبيع الحروف + كل كلمة لوحدها في أي مكان بالكارت */
+var qT=0;
+function anorm(v){return String(v==null?'':v).toLowerCase()
+ .replace(/[\u0610-\u061A\u064B-\u0652\u0670\u06D6-\u06ED\u0640]/g,'')
+ .replace(/[\u0623\u0625\u0622\u0671]/g,'\u0627').replace(/\u0649/g,'\u064A').replace(/\u0629/g,'\u0647').replace(/\u0624/g,'\u0648').replace(/\u0626/g,'\u064A')
+ .replace(/[\u0660-\u0669]/g,function(c){return String.fromCharCode(c.charCodeAt(0)-1632)})
+ .replace(/[^\u0621-\u064Aa-zA-Z0-9]+/g,' ').trim()}
+var AHAY=new WeakMap();
+function ahay(x){var h=AHAY.get(x);if(h===undefined){h=anorm([x.title,x.org,x.country,x.field,x.desc||''].join(' '));AHAY.set(x,h)}return h}
+function aterms(q){var n=anorm(q);return n?n.split(' '):null}
+function amatch(h,t){for(var i=0;i<t.length;i++){var w=t[i];if(h.indexOf(w)>-1)continue;var a=null;if(w.length>3&&w.slice(0,2)==='ال')a=w.slice(2);else if(w.length>2)a='ال'+w;if(!a||h.indexOf(a)<0)return false}return true}
+
 function filtered(){
-  var q=state.q.trim().toLowerCase();
+  var terms=aterms(state.q);
   var base=L.published();
   return base.filter(function(x){
     if(state.type!=='all'&&x.type!==state.type)return false;
     if(state.field!=='all'&&String(x.field||'').split(/[،,]/)[0].trim()!==state.field)return false;
     if(state.country!=='all'&&x.country!==state.country)return false;
-    if(!q)return true;
-    return (x.title+' '+x.org+' '+x.country+' '+x.field+' '+(x.desc||'')).toLowerCase().indexOf(q)>-1;
+    if(!terms)return true;
+    return amatch(ahay(x),terms);
   });
 }
 function sectionHtml(title,sub,rows,extra){
@@ -495,7 +507,7 @@ function renderLibrary(){
    '<div class="rulebar">'+icoCheck()+'<span>تُراجع كل فرصة على مصدرها الرسمي قبل النشر · ١٠ نقاط لكل فرصة تُنشر</span></div>'+
    '</div>';
   var q=document.getElementById('q');
-  q.addEventListener('input',function(){state.q=q.value;refresh(false)});
+  q.addEventListener('input',function(){state.q=q.value;clearTimeout(qT);qT=setTimeout(function(){refresh(false)},90)});
   document.getElementById('qgo').addEventListener('click',function(){state.q=q.value;refresh(true)});
   ['type','field','country'].forEach(function(k){
     var el=document.getElementById('f-'+k);
