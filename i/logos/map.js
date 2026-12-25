@@ -147,6 +147,11 @@ window.LOGOMAP={
 "tirana.qsi.org":"i/logos/tirana.qsi.org.png",
 "uwc.org":"i/logos/uwc.org.png",
 "eg.uwc.org":"i/logos/eg.uwc.org.png",
-"uwcisak.jp":"i/logos/uwcisak.jp.png"
+"uwcisak.jp":"i/logos/uwcisak.jp.png",
+"taboracademy.org":"i/logos/taboracademy.org.png",
+"vermontacademy.org":"i/logos/vermontacademy.org.png",
+"portsmouthabbey.org":"i/logos/portsmouthabbey.org.png",
+"standrews-de.org":"i/logos/standrews-de.org.png",
+"sps.edu":"i/logos/sps.edu.png"
 };
 if(window.MARKS)Object.assign(window.MARKS,window.LOGOMAP);
