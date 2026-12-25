@@ -153,6 +153,10 @@ window.LOGOMAP={
 "portsmouthabbey.org":"i/logos/portsmouthabbey.org.png",
 "standrews-de.org":"i/logos/standrews-de.org.png",
 "sps.edu":"i/logos/sps.edu.png",
-"diyanetburslari.tdv.org":"i/logos/diyanetburslari.tdv.org.png"
+"diyanetburslari.tdv.org":"i/logos/diyanetburslari.tdv.org.png",
+"mercersburg.edu":"i/logos/mercersburg.edu.png",
+"sevenoaksschool.org":"i/logos/sevenoaksschool.org.png",
+"stgeorges.bc.ca":"i/logos/stgeorges.bc.ca.png",
+"wma.us":"i/logos/wma.us.png"
 };
 if(window.MARKS)Object.assign(window.MARKS,window.LOGOMAP);
