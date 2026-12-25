@@ -204,7 +204,9 @@ document.head.appendChild(s)})();
        '<p style="margin:0 0 12px;font-size:12px;text-align:center;opacity:.8">مش عارف تمسح؟ اكتب المفتاح ده في التطبيق يدويًا:<br><b dir="ltr" style="font-size:13px;letter-spacing:1px">'+(secret||"")+'</b></p>'+
        '<input id="mfacode" inputmode="numeric" maxlength="6" dir="ltr" placeholder="000000" style="width:100%;box-sizing:border-box;font-size:22px;letter-spacing:6px;text-align:center;padding:12px;border-radius:12px;border:1px solid #3f2a47;background:#fff;font-family:inherit">'+
        '<div id="mfaerr" style="color:#a33;font-size:13px;min-height:18px;margin:8px 0"></div>'+
-       '<button id="mfab" style="width:100%;padding:12px;border:0;border-radius:12px;background:#3f2a47;color:#f0eada;font-size:16px;font-weight:800;font-family:inherit;cursor:pointer">تأكيد وتشغيل الحماية</button>');
+       '<button id="mfab" style="width:100%;padding:12px;border:0;border-radius:12px;background:#3f2a47;color:#f0eada;font-size:16px;font-weight:800;font-family:inherit;cursor:pointer">تأكيد وتشغيل الحماية</button>'+
+       '<p style="margin:12px 0 0;text-align:center;font-size:12px;opacity:.75"><a href="#" id="mfaskip" style="color:#3f2a47">تخطي دلوقتي</a> — الدخول شغال، والخطوة دي هتتطلب تلقائيًا بعد ما تتأكد.</p>');
+    var sk=document.getElementById("mfaskip"); if(sk) sk.onclick=function(ev){ ev.preventDefault(); close(); start(); };
     document.getElementById("mfab").onclick=askCode;
     document.getElementById("mfacode").addEventListener("keydown",function(e){ if(e.key==="Enter") askCode(); });
     document.getElementById("mfacode").focus();
