@@ -167,6 +167,8 @@ window.LOGOMAP={
 "thegovernorsacademy.org":"i/logos/thegovernorsacademy.org.png",
 "sssrome.it":"i/logos/sssrome.it.png",
 "las.ch":"i/logos/las.ch.png",
-"suffieldacademy.org":"i/logos/suffieldacademy.org.png"
+"suffieldacademy.org":"i/logos/suffieldacademy.org.png",
+"singapore.edu.hk":"i/logos/singapore.edu.hk.png",
+"globalscholars.yale.edu":"i/logos/globalscholars.yale.edu.png"
 };
 if(window.MARKS)Object.assign(window.MARKS,window.LOGOMAP);
