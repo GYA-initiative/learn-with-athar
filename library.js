@@ -508,6 +508,7 @@ function detailSections(x){
   var spec=(L.DSPEC&&L.DSPEC[x.type])||[],d=x.details||{};
   var order=['about','facts','money','cond','docs','steps','dates','contact'],out='';
   order.forEach(function(sec){
+    if(x.id==='b35b031e-df88-4fa5-b117-4fd8f05a9616'&&sec==='about')return;
     var fs=spec.filter(function(f){return f.sect===sec}),body='';
     fs.forEach(function(f){
       var v=d[f.k];
