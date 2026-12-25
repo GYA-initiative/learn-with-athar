@@ -161,6 +161,9 @@ window.LOGOMAP={
 "cbury.org":"i/logos/cbury.org.png",
 "kent-school.edu":"i/logos/kent-school.edu.png",
 "kentshill.org":"i/logos/kentshill.org.png",
-"schule-schloss-salem.de":"i/logos/schule-schloss-salem.de.png"
+"schule-schloss-salem.de":"i/logos/schule-schloss-salem.de.png",
+"thacher.org":"i/logos/thacher.org.png",
+"egypt.afs.org":"i/logos/egypt.afs.org.png",
+"thegovernorsacademy.org":"i/logos/thegovernorsacademy.org.png"
 };
 if(window.MARKS)Object.assign(window.MARKS,window.LOGOMAP);
