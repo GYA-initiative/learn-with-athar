@@ -12,24 +12,65 @@ const H=()=>({apikey:CFG.KEY,Authorization:"Bearer "+tok,"Content-Type":"applica
 async function load(){
  if(DEMO){rows=DEMOROWS;return}
  await ensure();
- const r=await fetch(CFG.URL+"/rest/v1/applications?select=*&order=created_at.desc",{headers:H()});
- if(r.status==401){clr();location.reload();return}
- rows=await r.json()}
-async function delApp(id){const x=rows.find(r=>r.id==id);if(!x)return;if(DEMO){alert("الحذف غير متاح في وضع العرض");return}if(!confirm(`حذف طلب ${x.name} (${x.email}) نهائيًا؟ سيتم حذف حساب الدخول أيضًا.`))return;try{await ensure();const r=await fetch(CFG.URL+"/rest/v1/rpc/admin_delete_application",{method:"POST",headers:H(),body:JSON.stringify({p_application_id:id})});if(!r.ok)throw new Error(await r.text());const ok=await r.json();if(ok!==true)throw new Error("Application not found");rows=rows.filter(a=>a.id!==id);render();$("md").classList.remove("on");alert("تم حذف الطلب والحساب") }catch(e){alert("تعذر الحذف. تأكد من صلاحيات حساب الإدارة.")}}
+ const rs=await Promise.all([
+  fetch(CFG.URL+"/rest/v1/applications?select=*&order=created_at.desc",{headers:H()}),
+  fetch(CFG.URL+"/rest/v1/team_applications?select=*&order=created_at.desc",{headers:H()})
+ ]);
+ if(rs[0].status==401){clr();location.reload();return}
+ let a1=[],a2=[];
+ try{a1=await rs[0].json()}catch(e){}
+ if(rs[1].ok){try{a2=await rs[1].json()}catch(e){}}
+ if(!Array.isArray(a1))a1=[];if(!Array.isArray(a2))a2=[];
+ rows=a1.map(function(x){return Object.assign({},x,{_src:"app"})})
+   .concat(a2.map(function(x){return Object.assign({},x,{_src:"team",name:x.full_name,kind:"teamapply"})}));
+ rows.sort(function(p,q){return new Date(q.created_at)-new Date(p.created_at)})}
+async function delApp(id){const x=rows.find(r=>r.id==id);if(!x)return;if(DEMO){alert("الحذف غير متاح في وضع العرض");return}
+ const isTeam=x._src==="team";
+ const label=isTeam?`تقديم فريق ${x.full_name}`:`طلب ${x.name} (${x.email})`;
+ if(!confirm(`حذف ${label} نهائيًا؟${isTeam?"":" سيتم حذف حساب الدخول أيضًا."}`))return;
+ try{await ensure();let ok=true;
+  if(isTeam){const r=await fetch(CFG.URL+"/rest/v1/team_applications?id=eq."+id,{method:"DELETE",headers:H()});if(!r.ok)throw new Error(await r.text())}
+  else{const r=await fetch(CFG.URL+"/rest/v1/rpc/admin_delete_application",{method:"POST",headers:H(),body:JSON.stringify({p_application_id:id})});if(!r.ok)throw new Error(await r.text());ok=await r.json();if(ok!==true)throw new Error("Application not found")}
+  rows=rows.filter(a=>a.id!==id);render();$("md").classList.remove("on");alert(isTeam?"تم حذف التقديم":"تم حذف الطلب والحساب")}catch(e){alert("تعذر الحذف. تأكد من صلاحيات حساب الإدارة.")}}
 async function setSt(id,s){
- if(DEMO){rows.find(x=>x.id==id).status=s}else{await ensure();const r=await fetch(CFG.URL+"/rest/v1/applications?id=eq."+id,{method:"PATCH",headers:H(),body:JSON.stringify({status:s})});if(r.ok)rows.find(x=>x.id==id).status=s;else alert("تعذر الحفظ")}
+ const x=rows.find(r=>r.id==id);const tbl=(x&&x._src==="team")?"team_applications":"applications";
+ if(DEMO){rows.find(x=>x.id==id).status=s}else{await ensure();const r=await fetch(CFG.URL+"/rest/v1/"+tbl+"?id=eq."+id,{method:"PATCH",headers:H(),body:JSON.stringify({status:s})});if(r.ok)rows.find(x=>x.id==id).status=s;else alert("تعذر الحفظ")}
  render();openD(id)}
 function render(){
- const q=$("q").value.trim().toLowerCase(),f=$("f").value;
+ const q=$("q").value.trim().toLowerCase(),f=$("f").value,t=$("ft")?$("ft").value:"";
  $("s0").textContent=rows.length;["new","accepted","rejected"].forEach((k,i)=>$("s"+(i+1)).textContent=rows.filter(x=>x.status===k).length);
- const v=rows.filter(x=>(!f||x.status===f)&&(!q||(x.name+" "+x.email+" "+(x.phone||"")+" "+(x.kind==="volunteer"?"تطوع":"انضمام")).toLowerCase().includes(q)));
- $("tb").innerHTML=v.length?v.map(x=>`<tr><td><b>${esc(x.name)}</b>${x.kind==="volunteer"?' <span class="pill p-sug">تطوع</span>':''}</td><td class="hm" dir="ltr" style="text-align:right">${esc(x.email)}</td><td>${esc(x.age)}</td><td class="hm" dir="ltr" style="text-align:right">${esc(x.phone||"-")}</td><td class="hm">${new Date(x.created_at).toLocaleDateString("ar-EG-u-nu-latn")}</td><td><span class="pill ${ST[x.status][1]}">${ST[x.status][0]}</span></td><td><button class="btn ghost" data-a="openD" data-p="${x.id}">عرض التفاصيل</button> <button class="btn no" data-a="delApp" data-p="${x.id}">حذف</button></td></tr>`).join(""):`<tr><td colspan="7" class="empty">مفيش طلبات مطابقة</td></tr>`}
+ const v=rows.filter(x=>(!f||x.status===f)&&(!t||((t==="team")===(x._src==="team")))&&(!q||((x.name+" "+(x.email||"")+" "+(x.phone||"")+" "+(x.kind==="volunteer"?"تطوع":(x._src==="team"?"تقديم فريق "+(x.track||""):"انضمام"))).toLowerCase().includes(q))));
+ $("tb").innerHTML=v.length?v.map(x=>{const team=x._src==="team";return `<tr><td><b>${esc(x.name)}</b>${x.kind==="volunteer"?' <span class="pill p-sug">تطوع</span>':''}${team?' <span class="pill p-team">تقديم فريق</span>':''}${team&&x.track?`<div class="tsub">${esc(x.track)}</div>`:''}</td><td class="hm" dir="ltr" style="text-align:right">${esc(x.email||"-")}</td><td>${esc(x.age)}</td><td class="hm" dir="ltr" style="text-align:right">${esc(x.phone||"-")}</td><td class="hm">${new Date(x.created_at).toLocaleDateString("ar-EG-u-nu-latn")}</td><td><span class="pill ${ST[x.status][1]}">${ST[x.status][0]}</span></td><td><button class="btn ghost" data-a="openD" data-p="${x.id}">عرض التفاصيل</button> <button class="btn no" data-a="delApp" data-p="${x.id}">حذف</button></td></tr>`}).join(""):`<tr><td colspan="7" class="empty">مفيش طلبات مطابقة</td></tr>`}
+function teamQA(list){
+ if(!Array.isArray(list)||!list.length)return '<div class="tqa tqe">مفيش إجابة</div>';
+ return list.map(function(it,i){return `<div class="tq"><div class="tqq">${i+1}. ${esc(it.q)}</div><div class="tqa">${esc(it.a).replace(/\n/g,"<br>")}</div></div>`}).join('')}
+function teamSamples(list){
+ if(!Array.isArray(list)||!list.length)return '<div class="tqa tqe">لا يوجد</div>';
+ return list.map(function(u){return `<div class="tq"><a class="tql" href="${esc(u)}" target="_blank" rel="noopener noreferrer" dir="ltr">${esc(u)}</a></div>`}).join('')}
 function openD(id){const x=rows.find(r=>r.id==id);if(!x)return;
+ if(x._src==="team"){
+  $("mb").innerHTML=`<h2>تفاصيل تقديم فريق أثر</h2>
+   <div class="sec"><b>البيانات الأساسية</b>
+    <div class="row"><span>الاسم</span><b>${esc(x.full_name)}</b></div>
+    <div class="row"><span>السن</span><b>${esc(x.age)}</b></div>
+    <div class="row"><span>المرحلة الدراسية</span><b>${esc(x.study_stage)}</b></div>
+    <div class="row"><span>الهاتف / WhatsApp</span><b dir="ltr">${esc(x.phone)}</b></div>
+    <div class="row"><span>البريد الإلكتروني</span><b dir="ltr">${esc(x.email||"غير مذكور")}</b></div>
+    <div class="row"><span>تاريخ التقديم</span><b>${new Date(x.created_at).toLocaleString("ar-EG-u-nu-latn")}</b></div>
+    <div class="row"><span>الحالة</span><span class="pill ${ST[x.status][1]}" style="color:#fff">${ST[x.status][0]}</span></div>
+   </div>
+   <div class="sec"><b>المجال المختار</b><div class="tqa tqk">${esc(x.track)}</div></div>
+   <div class="sec"><b>الأسئلة المشتركة</b>${teamQA(x.shared_answers)}</div>
+   <div class="sec"><b>أسئلة المجال</b>${teamQA(x.track_answers)}</div>
+   <div class="sec"><b>نماذج الأعمال</b>${teamSamples(x.samples)}</div>
+   <div class="sec"><b>الوقت المتاح أسبوعيًا</b><div class="tqa tqk">${esc(x.weekly_hours)}</div></div>
+   <div class="acts"><button class="btn ok" data-a="setSt" data-p="${x.id}|accepted">قبول</button><button class="btn no" data-a="setSt" data-p="${x.id}|rejected">رفض</button><button class="btn ghost" data-a="setSt" data-p="${x.id}|new">رجوع لقيد المراجعة</button><button class="btn ghost" data-a="cm">إغلاق</button></div>`;
+  $("md").classList.add("on");return}
  $("mb").innerHTML=`<h2>تفاصيل الطلب</h2>${x.kind==="volunteer"?'<div class="row"><span>النوع</span><b><span class="pill p-sug">طلب تطوع</span></b></div>':''}<div class="row"><span>الاسم</span><b>${esc(x.name)}</b></div><div class="row"><span>البريد</span><b dir="ltr">${esc(x.email)}</b></div><div class="row"><span>السن</span><b>${esc(x.age)}</b></div><div class="row"><span>الهاتف</span><b dir="ltr">${esc(x.phone||"-")}</b></div>${x.skills?`<div class="row" style="display:block"><span style="display:block;margin-bottom:4px">المهارات</span><b style="display:block;white-space:pre-wrap;word-break:break-word;font-weight:600">${esc(x.skills||"-")}</b></div><div class="row" style="display:block"><span style="display:block;margin-bottom:4px">إزاي يفيد الفريق</span><b style="display:block;white-space:pre-wrap;word-break:break-word;font-weight:600">${esc(x.help_team||"-")}</b></div><div class="row" style="display:block"><span style="display:block;margin-bottom:4px">إزاي يفيد المحتوى</span><b style="display:block;white-space:pre-wrap;word-break:break-word;font-weight:600">${esc(x.help_content||"-")}</b></div>`:""}<div class="row"><span>التاريخ</span><b>${new Date(x.created_at).toLocaleString("ar-EG-u-nu-latn")}</b></div><div class="row"><span>الحالة</span><span class="pill ${ST[x.status][1]}" style="color:#fff">${ST[x.status][0]}</span></div>
  <div class="acts"><button class="btn ok" data-a="setSt" data-p="${x.id}|accepted">قبول</button><button class="btn no" data-a="setSt" data-p="${x.id}|rejected">رفض</button><button class="btn ghost" data-a="setSt" data-p="${x.id}|new">رجوع لقيد المراجعة</button><button class="btn ghost" data-a="cm">إغلاق</button></div>`;
  $("md").classList.add("on")}
 $("md").onclick=e=>{if(e.target.id=="md")$("md").classList.remove("on")};
-$("q").oninput=render;$("f").onchange=render;$("rf").onclick=async()=>{$("rf").textContent="...";await load();render();$("rf").textContent="تحديث"};
+$("q").oninput=render;$("f").onchange=render;if($("ft"))$("ft").onchange=render;$("rf").onclick=async()=>{$("rf").textContent="...";await load();render();$("rf").textContent="تحديث"};
 $("out").onclick=()=>{clr();location.reload()};
 
 let msgs=[];const KD={suggestion:["اقتراح","p-sug"],complaint:["شكوى","p-cmp"]};
@@ -128,4 +169,16 @@ switch(a){case"expM":openM(p[0]);break;case"openD":openD(p[0]);break;case"delApp
 +".ost-open{background:#1f7a4d1a;color:#1f7a4d}.ost-soon{background:#b8860b22;color:#8a6508}.ost-closed{background:#6b60701f;color:#6b6070}"
 +".abadg .ovf{border-radius:99px;padding:1px 8px;font-weight:700;font-size:11px;background:#3f2a4712;color:#3f2a47}"
 +".abadg .ovf.ok{background:#1f7a4d1a;color:#1f7a4d}.abadg .oupd{color:var(--mute);font-size:11px;font-weight:700}";
+document.head.appendChild(s)})();
+(function(){const s=document.createElement("style");s.textContent=
+".p-team{background:#6B4A86}"
++".tsub{font-size:12px;color:var(--mute);font-weight:700;margin-top:3px}"
++".sec{border-top:1px solid var(--line);margin-top:14px;padding-top:12px}"
++".sec>b{display:block;color:var(--navy);font-size:14px;margin-bottom:8px}"
++".tq{background:var(--bg);border-radius:10px;padding:10px 12px;margin-bottom:8px}"
++".tqq{font-size:12.5px;color:var(--mute);font-weight:700;margin-bottom:5px;line-height:1.6}"
++".tqa{font-size:14.5px;line-height:1.85;white-space:pre-wrap;word-break:break-word;font-weight:600;color:#2B2030}"
++".tqa.tqe{color:var(--mute);font-weight:600}"
++".tqa.tqk{background:var(--cream);border-radius:10px;padding:9px 12px}"
++".tql{color:#2F6FDE;font-weight:700;font-size:13.5px;word-break:break-all;text-decoration:none}";
 document.head.appendChild(s)})();
