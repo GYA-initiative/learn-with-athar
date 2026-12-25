@@ -12,7 +12,13 @@ function fix(r){r.querySelectorAll("img").forEach(function(i){i.addEventListener
 function lo(o){var L=esc((o.org||"?")[0]);return '<span class="lo" data-l="'+L+'">'+(logo(o)||L)+'</span>'}
 function shade(n,max){var t=n/max;return t>.66?"#3f2a47":t>.33?"#7a5590":t>.15?"#a98bb8":"#d8c9e0"}
 function fmt(d){try{return new Date(d).toLocaleDateString("ar-EG-u-nu-latn",{day:"numeric",month:"long",year:"numeric"})}catch(e){return d}}
-function ctry(o){return String(o.country||"").trim()}
+AR["الأردن"]="Jordan";POS["الأردن"]=[592.8,159.4];
+AR["كازاخستان"]="Kazakhstan";POS["كازاخستان"]=[682.1,119.2];
+AR["أوغندا"]="Uganda";POS["أوغندا"]=[579.2,251.8];
+AR["فيتنام"]="Vietnam";POS["فيتنام"]=[769.0,186.1];
+AR["كينيا"]="Kenya";POS["كينيا"]=[605.5,238.0];
+var C_MAP_ALIASES={"الإمارات العربية المتحدة":"الإمارات","الولايات المتحدة (أونلاين)":"الولايات المتحدة","هونغ كونغ":"هونج كونج"};
+function ctry(o){var c=String(o.country||"").trim();return C_MAP_ALIASES[c]||c}
 function load(){
  var key=OKEY(),SEL="id,title,org,url,country,level,funding,deadline,deadline_text,opens_at",ORD="sort.asc,created_at.desc,id.asc",CH=1000,acc=[],from=0;
  function step(){
