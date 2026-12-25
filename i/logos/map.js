@@ -176,6 +176,8 @@ window.LOGOMAP={
 "pomfretschool.org":"i/logos/pomfretschool.org.png",
 "marlboroughcollegemalaysia.org":"i/logos/marlboroughcollegemalaysia.org.png",
 "gouldacademy.org":"i/logos/gouldacademy.org.png",
-"uplands.org":"i/logos/uplands.org.png"
+"uplands.org":"i/logos/uplands.org.png",
+"berwickacademy.org":"i/logos/berwickacademy.org.png",
+"dublinschool.org":"i/logos/dublinschool.org.png"
 };
 if(window.MARKS)Object.assign(window.MARKS,window.LOGOMAP);
