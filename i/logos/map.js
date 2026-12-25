@@ -164,6 +164,8 @@ window.LOGOMAP={
 "schule-schloss-salem.de":"i/logos/schule-schloss-salem.de.png",
 "thacher.org":"i/logos/thacher.org.png",
 "egypt.afs.org":"i/logos/egypt.afs.org.png",
-"thegovernorsacademy.org":"i/logos/thegovernorsacademy.org.png"
+"thegovernorsacademy.org":"i/logos/thegovernorsacademy.org.png",
+"sssrome.it":"i/logos/sssrome.it.png",
+"las.ch":"i/logos/las.ch.png"
 };
 if(window.MARKS)Object.assign(window.MARKS,window.LOGOMAP);
