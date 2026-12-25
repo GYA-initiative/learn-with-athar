@@ -144,6 +144,9 @@ window.LOGOMAP={
 "manchesterhigh.co.uk":"i/logos/manchesterhigh.co.uk.png",
 "rugbyschool.co.uk":"i/logos/rugbyschool.co.uk.png",
 "shawnigan.ca":"i/logos/shawnigan.ca.png",
-"tirana.qsi.org":"i/logos/tirana.qsi.org.png"
+"tirana.qsi.org":"i/logos/tirana.qsi.org.png",
+"uwc.org":"i/logos/uwc.org.png",
+"eg.uwc.org":"i/logos/eg.uwc.org.png",
+"uwcisak.jp":"i/logos/uwcisak.jp.png"
 };
 if(window.MARKS)Object.assign(window.MARKS,window.LOGOMAP);
