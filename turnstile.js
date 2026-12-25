@@ -58,6 +58,20 @@
     setTimeout(render, 1200);
     setTimeout(render, 3000);
   };
+
+  /* pages that build their form later (the library's add-opportunity panel) */
+  function later() {
+    if (document.querySelector(".ts-box")) return;
+    setTimeout(render, 300);
+  }
+  document.addEventListener("click", later, true);
+  try {
+    new MutationObserver(function () {
+      if (document.querySelector(".ts-box")) return;
+      clearTimeout(window._tsT);
+      window._tsT = setTimeout(render, 400);
+    }).observe(document.documentElement, { childList: true, subtree: true });
+  } catch (e) {}
   document.head.appendChild(s);
 
   var of = window.fetch;
