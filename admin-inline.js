@@ -154,6 +154,7 @@ document.head.appendChild(s)})();
   async function cleanUnverified(tk){
     try{
       var r=await fetch(CFG.URL+"/auth/v1/user",{headers:{apikey:CFG.KEY,Authorization:"Bearer "+tk}});
+      if(r.status===401||r.status===403){ throw new Error("session_expired"); }
       var u=await r.json(); var fs=(u&&u.factors)||[];
       for(var i=0;i<fs.length;i++){
         if(fs[i].status!=="verified"){
@@ -161,7 +162,7 @@ document.head.appendChild(s)})();
         }
       }
       return fs.filter(function(f){return f.status==="verified"&&f.factor_type==="totp";});
-    }catch(e){ return []; }
+    }catch(e){ if(String(e&&e.message||"").indexOf("session_expired")>=0) throw e; return []; }
   }
   function saveSession(j){
     S={access_token:j.access_token,refresh_token:j.refresh_token,exp:j.expires_at||Math.floor(Date.now()/1000)+(j.expires_in||3600)};
@@ -220,7 +221,13 @@ document.head.appendChild(s)})();
       if(!en.ok||!en.body.id){ start(); return; }
       factorId=en.body.id;
       enrollScreen((en.body.totp&&en.body.totp.qr_code)||"",(en.body.totp&&en.body.totp.secret)||"");
-    }catch(e){ start(); }
+    }catch(e){
+      try{ localStorage.removeItem("ath"); }catch(_){}
+      tok=""; S=null;
+      var lg=document.getElementById("login"), ap=document.getElementById("app");
+      if(lg){ lg.style.display="flex"; } if(ap){ ap.style.display="none"; }
+      var le=document.getElementById("le"); if(le){ le.textContent="انتهت الجلسة، سجّل الدخول من جديد."; }
+    }
   };
   $("lf").onsubmit=async function(e){
     e.preventDefault(); $("le").textContent=""; $("lb").disabled=true;
