@@ -129,3 +129,105 @@ switch(a){case"expM":openM(p[0]);break;case"openD":openD(p[0]);break;case"delApp
 +".abadg .ovf{border-radius:99px;padding:1px 8px;font-weight:700;font-size:11px;background:#3f2a4712;color:#3f2a47}"
 +".abadg .ovf.ok{background:#1f7a4d1a;color:#1f7a4d}.abadg .oupd{color:var(--mute);font-size:11px;font-weight:700}";
 document.head.appendChild(s)})();
+
+/* ---- الخطوة الثانية لتسجيل دخول الإدارة (Supabase TOTP) ---- */
+(function(){
+  var box=null, factorId=null, tokenNow=null;
+  function ui(html){
+    if(!box){
+      box=document.createElement("div");
+      box.id="mfa";
+      box.setAttribute("dir","rtl");
+      box.style.cssText="position:fixed;inset:0;background:rgba(63,42,71,.55);display:flex;align-items:center;justify-content:center;z-index:9999;padding:16px";
+      document.body.appendChild(box);
+    }
+    box.innerHTML='<div style="background:#f0eada;color:#3f2a47;max-width:420px;width:100%;border-radius:18px;padding:22px 20px;box-shadow:0 18px 50px rgba(0,0,0,.3);font-family:Cairo,system-ui,sans-serif">'+html+'</div>';
+    box.style.display="flex";
+  }
+  function close(){ if(box){ box.style.display="none"; box.innerHTML=""; } }
+  function err(m){ var e=document.getElementById("mfaerr"); if(e) e.textContent=m||""; }
+  async function jpost(path,body,tk){
+    var r=await fetch(CFG.URL+path,{method:"POST",headers:{apikey:CFG.KEY,Authorization:"Bearer "+tk,"Content-Type":"application/json"},body:JSON.stringify(body||{})});
+    var j={}; try{ j=await r.json(); }catch(e){}
+    return {ok:r.ok,body:j};
+  }
+  async function cleanUnverified(tk){
+    try{
+      var r=await fetch(CFG.URL+"/auth/v1/user",{headers:{apikey:CFG.KEY,Authorization:"Bearer "+tk}});
+      var u=await r.json(); var fs=(u&&u.factors)||[];
+      for(var i=0;i<fs.length;i++){
+        if(fs[i].status!=="verified"){
+          await fetch(CFG.URL+"/auth/v1/factors/"+fs[i].id,{method:"DELETE",headers:{apikey:CFG.KEY,Authorization:"Bearer "+tk}});
+        }
+      }
+      return fs.filter(function(f){return f.status==="verified"&&f.factor_type==="totp";});
+    }catch(e){ return []; }
+  }
+  function saveSession(j){
+    S={access_token:j.access_token,refresh_token:j.refresh_token,exp:j.expires_at||Math.floor(Date.now()/1000)+(j.expires_in||3600)};
+    try{ localStorage.setItem("ath",JSON.stringify(S)); }catch(e){}
+    tok=S.access_token;
+  }
+  async function askCode(){
+    var code=(document.getElementById("mfacode")||{}).value||"";
+    code=code.replace(/\D/g,"");
+    if(code.length!==6){ err("اكتب الكود المكوّن من 6 أرقام من تطبيق المصادقة."); return; }
+    err("");
+    var b=document.getElementById("mfab"); if(b){b.disabled=true;b.textContent="بنتحقق...";}
+    try{
+      var ch=await jpost("/auth/v1/factors/"+factorId+"/challenge",{},tokenNow);
+      if(!ch.ok||!ch.body.id) throw new Error("challenge");
+      var v=await jpost("/auth/v1/factors/"+factorId+"/verify",{challenge_id:ch.body.id,code:code},tokenNow);
+      if(!v.ok) throw new Error((v.body&&(v.body.message||v.body.msg||v.body.error_description))||"code");
+      saveSession(v.body);
+      close();
+      start();
+    }catch(e){
+      err("الكود غلط أو انتهت صلاحيته. جرّب الكود الحالي من التطبيق تاني.");
+      if(b){b.disabled=false;b.textContent="تحقق";}
+    }
+  }
+  function challengeScreen(){
+    ui('<h2 style="margin:0 0 6px;font-size:20px">خطوة تأكيد إضافية</h2>'+
+       '<p style="margin:0 0 14px;font-size:14px;line-height:1.7;opacity:.85">اكتب الكود اللي بيظهر في تطبيق المصادقة على موبايلك.</p>'+
+       '<input id="mfacode" inputmode="numeric" maxlength="6" dir="ltr" placeholder="000000" style="width:100%;box-sizing:border-box;font-size:22px;letter-spacing:6px;text-align:center;padding:12px;border-radius:12px;border:1px solid #3f2a47;background:#fff;font-family:inherit">'+
+       '<div id="mfaerr" style="color:#a33;font-size:13px;min-height:18px;margin:8px 0"></div>'+
+       '<button id="mfab" style="width:100%;padding:12px;border:0;border-radius:12px;background:#3f2a47;color:#f0eada;font-size:16px;font-weight:800;font-family:inherit;cursor:pointer">تحقق</button>');
+    document.getElementById("mfab").onclick=askCode;
+    document.getElementById("mfacode").addEventListener("keydown",function(e){ if(e.key==="Enter") askCode(); });
+    document.getElementById("mfacode").focus();
+  }
+  function enrollScreen(qr,secret){
+    ui('<h2 style="margin:0 0 6px;font-size:20px">تأمين حساب الإدارة</h2>'+
+       '<p style="margin:0 0 10px;font-size:14px;line-height:1.7;opacity:.85">افتح تطبيق مصادقة (Google Authenticator أو أي تطبيق TOTP)، امسح الكود ده، وبعدين اكتب الستة أرقام اللي هيظهرلك.</p>'+
+       '<div style="text-align:center;margin:6px 0 10px"><img alt="QR" src="'+qr+'" style="width:190px;height:190px;background:#fff;border-radius:12px;padding:6px"></div>'+
+       '<p style="margin:0 0 12px;font-size:12px;text-align:center;opacity:.8">مش عارف تمسح؟ اكتب المفتاح ده في التطبيق يدويًا:<br><b dir="ltr" style="font-size:13px;letter-spacing:1px">'+(secret||"")+'</b></p>'+
+       '<input id="mfacode" inputmode="numeric" maxlength="6" dir="ltr" placeholder="000000" style="width:100%;box-sizing:border-box;font-size:22px;letter-spacing:6px;text-align:center;padding:12px;border-radius:12px;border:1px solid #3f2a47;background:#fff;font-family:inherit">'+
+       '<div id="mfaerr" style="color:#a33;font-size:13px;min-height:18px;margin:8px 0"></div>'+
+       '<button id="mfab" style="width:100%;padding:12px;border:0;border-radius:12px;background:#3f2a47;color:#f0eada;font-size:16px;font-weight:800;font-family:inherit;cursor:pointer">تأكيد وتشغيل الحماية</button>');
+    document.getElementById("mfab").onclick=askCode;
+    document.getElementById("mfacode").addEventListener("keydown",function(e){ if(e.key==="Enter") askCode(); });
+    document.getElementById("mfacode").focus();
+  }
+  $("lf").onsubmit=async function(e){
+    e.preventDefault(); $("le").textContent=""; $("lb").disabled=true;
+    try{
+      if(DEMO){ tok="demo"; return start(); }
+      var r=await fetch(CFG.URL+"/auth/v1/token?grant_type=password",{method:"POST",headers:{apikey:CFG.KEY,"Content-Type":"application/json"},body:JSON.stringify({email:$("em").value,password:$("pw").value})});
+      var j=await r.json();
+      if(!r.ok) throw 0;
+      saveSession(j);
+      tokenNow=j.access_token;
+      var verified=await cleanUnverified(tokenNow);
+      if(verified.length){
+        factorId=verified[0].id; challengeScreen(); return;
+      }
+      var en=await jpost("/auth/v1/factors",{factor_type:"totp",friendly_name:"ATHAR admin"},tokenNow);
+      if(!en.ok||!en.body.id){ $("le").textContent="تعذر تجهيز خطوة التأمين، جرّب تاني."; return; }
+      factorId=en.body.id;
+      enrollScreen((en.body.totp&&en.body.totp.qr_code)||"",(en.body.totp&&en.body.totp.secret)||"");
+    }catch(err0){
+      $("le").textContent="البريد أو كلمة المرور غير صحيحة";
+    }finally{ $("lb").disabled=false; }
+  };
+})();
