@@ -152,6 +152,7 @@ window.LOGOMAP={
 "vermontacademy.org":"i/logos/vermontacademy.org.png",
 "portsmouthabbey.org":"i/logos/portsmouthabbey.org.png",
 "standrews-de.org":"i/logos/standrews-de.org.png",
-"sps.edu":"i/logos/sps.edu.png"
+"sps.edu":"i/logos/sps.edu.png",
+"diyanetburslari.tdv.org":"i/logos/diyanetburslari.tdv.org.png"
 };
 if(window.MARKS)Object.assign(window.MARKS,window.LOGOMAP);
