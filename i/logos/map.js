@@ -45,6 +45,7 @@ window.LOGOMAP={
 "rmit.edu.au":"i/logos/rmit.edu.au.png",
 "sdu.dk":"i/logos/sdu.dk.png",
 "seketelkhair.com":"i/logos/seketelkhair.com.png",
+"skills.github.com":"i/logos/skills.github.com.png",
 "summerstudents.desy.de":"i/logos/summerstudents.desy.de.png",
 "swinburne.edu.au":"i/logos/swinburne.edu.au.png",
 "ud.ac.ae":"i/logos/ud.ac.ae.png",
@@ -65,3 +66,4 @@ window.LOGOMAP={
 "www1.emlex.eu":"i/logos/www1.emlex.eu.png",
 "xprize.org":"i/logos/xprize.org.png"
 };
+if(window.MARKS)Object.assign(window.MARKS,window.LOGOMAP);
