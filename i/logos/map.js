@@ -169,6 +169,10 @@ window.LOGOMAP={
 "las.ch":"i/logos/las.ch.png",
 "suffieldacademy.org":"i/logos/suffieldacademy.org.png",
 "singapore.edu.hk":"i/logos/singapore.edu.hk.png",
-"globalscholars.yale.edu":"i/logos/globalscholars.yale.edu.png"
+"globalscholars.yale.edu":"i/logos/globalscholars.yale.edu.png",
+"moe.gov.sg":"i/logos/moe.gov.sg.png",
+"onlinehighschool.stanford.edu":"i/logos/onlinehighschool.stanford.edu.png",
+"proctoracademy.org":"i/logos/proctoracademy.org.png",
+"pomfretschool.org":"i/logos/pomfretschool.org.png"
 };
 if(window.MARKS)Object.assign(window.MARKS,window.LOGOMAP);
