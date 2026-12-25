@@ -174,6 +174,8 @@ window.LOGOMAP={
 "onlinehighschool.stanford.edu":"i/logos/onlinehighschool.stanford.edu.png",
 "proctoracademy.org":"i/logos/proctoracademy.org.png",
 "pomfretschool.org":"i/logos/pomfretschool.org.png",
-"marlboroughcollegemalaysia.org":"i/logos/marlboroughcollegemalaysia.org.png"
+"marlboroughcollegemalaysia.org":"i/logos/marlboroughcollegemalaysia.org.png",
+"gouldacademy.org":"i/logos/gouldacademy.org.png",
+"uplands.org":"i/logos/uplands.org.png"
 };
 if(window.MARKS)Object.assign(window.MARKS,window.LOGOMAP);
