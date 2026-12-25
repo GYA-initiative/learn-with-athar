@@ -26,7 +26,7 @@
     var wrap=document.querySelector('#v3').parentNode;
     var v=el('div');v.id='v4';v.style.display='none';
     v.innerHTML='<div class="note">قسم مكتبة الفرص: تُراجع الفرص المقدَّمة هنا، وتُثرى تفاصيلها من المصدر الرسمي قبل النشر. البيانات من قاعدة أثر نفسها.</div>'+
-      '<div class="stats" style="grid-template-columns:repeat(4,1fr)">'+
+      '<div class="stats" id="lstats">'+
         '<div class="st w"><div><small>في الطابور</small><b id="lq0">0</b></div></div>'+
         '<div class="st a"><div><small>منشورة في المكتبة</small><b id="lq1">0</b></div></div>'+
         '<div class="st r"><div><small>مرفوضة</small><b id="lq2">0</b></div></div>'+
@@ -40,7 +40,8 @@
       '<div id="lamore" class="note" style="display:none;margin-top:10px"></div></div>';
     wrap.appendChild(v);
     var st=document.createElement('style');
-    st.textContent='#latable td .lbl{display:none}'+
+    st.textContent='#latable td .lbl{display:none}#lstats{grid-template-columns:repeat(4,1fr)}'+
+      '@media(max-width:780px){#lstats{grid-template-columns:repeat(2,1fr)}}'+
       '@media(max-width:780px){#latable{display:block}#latable thead{display:none}#latable tbody{display:block}'+
       '#latable tr{display:block;border:1px solid var(--line);border-radius:12px;margin:10px;padding:8px 12px;background:#fff}'+
       '#latable td{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;border:0;padding:5px 0;font-size:13.5px;text-align:left}'+
