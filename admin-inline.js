@@ -82,7 +82,7 @@ $("lf").onsubmit=async e=>{e.preventDefault();$("le").textContent="";$("lb").dis
  catch{ $("le").textContent="البريد أو كلمة المرور غير صحيحة"}finally{$("lb").disabled=false}};
 const d=n=>new Date(Date.now()-n*864e5).toISOString();
 const DEMOROWS=[["أحمد محمود",17,"عايز أنضم وأرشّح كورسات برمجة.",1,"new"],["سارة علي",21,"محتاجة كورسات ذكاء اصطناعي بالعربي.",2,"accepted"],["محمد حسن",16,"ممكن تضيفوا كورسات لغة إنجليزية؟",3,"new"],["نور إبراهيم",24,"",5,"rejected"],["يوسف خالد",19,"عندي اقتراح كورسات هندسة مدنية.",6,"new"],["مريم سعيد",15,"شكرًا على المجهود.",8,"accepted"]].map((a,i)=>({id:"d"+i,name:a[0],age:a[1],message:a[2],email:["ahmed.m","sara.ali","m.hassan","nour.i","youssef.k","mariam.s"][i]+"@example.com",created_at:d(a[3]),status:a[4]}));
-if(!DEMO&&tok)start(); let OROWS=[],EDITO=null;
+if(!DEMO&&tok)setTimeout(function(){(window.__mfaGate||start)();},0); let OROWS=[],EDITO=null;
 const OKINDS={scholarship:"منحة",volunteer:"تطوع",event:"فعالية"};
 async function loadO(){if(DEMO){OROWS=[];renderO();return}await ensure();const r=await fetch(CFG.URL+"/rest/v1/opportunities?select=*&order=created_at.desc&limit=1000",{headers:H()});if(r.status==401){clr();location.reload();return}OROWS=await r.json();renderO()}
 
@@ -211,6 +211,17 @@ document.head.appendChild(s)})();
     document.getElementById("mfacode").addEventListener("keydown",function(e){ if(e.key==="Enter") askCode(); });
     document.getElementById("mfacode").focus();
   }
+  window.__mfaGate=async function(){
+    try{
+      tokenNow=tok;
+      var verified=await cleanUnverified(tok);
+      if(verified.length){ factorId=verified[0].id; challengeScreen(); return; }
+      var en=await jpost("/auth/v1/factors",{factor_type:"totp",friendly_name:"ATHAR admin"},tok);
+      if(!en.ok||!en.body.id){ start(); return; }
+      factorId=en.body.id;
+      enrollScreen((en.body.totp&&en.body.totp.qr_code)||"",(en.body.totp&&en.body.totp.secret)||"");
+    }catch(e){ start(); }
+  };
   $("lf").onsubmit=async function(e){
     e.preventDefault(); $("le").textContent=""; $("lb").disabled=true;
     try{
