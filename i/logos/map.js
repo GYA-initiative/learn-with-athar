@@ -126,6 +126,13 @@ window.LOGOMAP={
 "hopkins.edu":"i/logos/hopkins.edu.png",
 "hotchkiss.org":"i/logos/hotchkiss.org.png",
 "hpa.edu":"i/logos/hpa.edu.png",
-"isbusan.org":"i/logos/isbusan.org.png"
+"isbusan.org":"i/logos/isbusan.org.png",
+"blair.edu":"i/logos/blair.edu.png",
+"groton.org":"i/logos/groton.org.png",
+"cate.org":"i/logos/cate.org.png",
+"westminster-school.org":"i/logos/westminster-school.org.png",
+"cushing.org":"i/logos/cushing.org.png",
+"mxschool.edu":"i/logos/mxschool.edu.png",
+"loomischaffee.org":"i/logos/loomischaffee.org.png"
 };
 if(window.MARKS)Object.assign(window.MARKS,window.LOGOMAP);
