@@ -157,6 +157,10 @@ window.LOGOMAP={
 "mercersburg.edu":"i/logos/mercersburg.edu.png",
 "sevenoaksschool.org":"i/logos/sevenoaksschool.org.png",
 "stgeorges.bc.ca":"i/logos/stgeorges.bc.ca.png",
-"wma.us":"i/logos/wma.us.png"
+"wma.us":"i/logos/wma.us.png",
+"cbury.org":"i/logos/cbury.org.png",
+"kent-school.edu":"i/logos/kent-school.edu.png",
+"kentshill.org":"i/logos/kentshill.org.png",
+"schule-schloss-salem.de":"i/logos/schule-schloss-salem.de.png"
 };
 if(window.MARKS)Object.assign(window.MARKS,window.LOGOMAP);
