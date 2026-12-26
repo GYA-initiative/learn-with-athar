@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex,nofollow">
+  <meta name="referrer" content="no-referrer">
+  <title>تعيين كلمة سر جديدة | أثر</title>
+  <style>
+:root { color-scheme: light; font-family: system-ui, sans-serif; color: #18342d; background: #f0f5f2; }
+* { box-sizing: border-box; }
+body { min-height: 100vh; margin: 0; display: grid; place-items: center; padding: 20px; }
+main { width: min(100%, 30rem); background: #fff; padding: clamp(20px, 5vw, 34px); border: 1px solid #c8d8cf; border-radius: 18px; box-shadow: 0 8px 32px #173a2e12; }
+h1 { margin: 0; font-size: 1.6rem; }
+p { line-height: 1.65; }
+.brand { margin: 0 0 10px; color: #255c4d; font-weight: 700; }
+form:not([hidden]) { display: grid; gap: 8px; }
+label { margin-top: 7px; font-weight: 650; }
+input, button { font: inherit; padding: 10px 12px; border-radius: 8px; min-height: 44px; }
+input { width: 100%; border: 1px solid #7d9b90; }
+button { color: #fff; background: #205342; border: 0; margin: 12px 0; font-weight: 700; }
+button:disabled { opacity: .65; }
+a { color: #174f3b; text-underline-offset: 3px; }
+:focus-visible { outline: 3px solid #287e68; outline-offset: 3px; }
+  </style>
+  <script src="/reset.js" defer></script>
+</head>
+<body>
+  <main>
+    <p class="brand">منصة أثر</p>
+    <h1>تعيين كلمة سر جديدة</h1>
+    <p id="status" role="status" aria-live="polite">جاري التحقق من رابط الاستعادة…</p>
+    <noscript>فعّل جافاسكريبت في متصفحك وافتح الرابط من الإيميل مرة تانية.</noscript>
+    <form id="reset-form" method="post" hidden>
+      <label for="account-email">إيميل الحساب</label>
+      <input id="account-email" type="email" autocomplete="username" dir="ltr" required>
+      <label for="new-pass">كلمة السر الجديدة</label>
+      <input id="new-pass" type="password" autocomplete="new-password" minlength="12" aria-describedby="pass-help" required>
+      <small id="pass-help">اختار كلمة سر جديدة من ١٢ حرف على الأقل.</small>
+      <label for="confirm-pass">أكّد كلمة السر الجديدة</label>
+      <input id="confirm-pass" type="password" autocomplete="new-password" minlength="12" required>
+      <button type="submit">حفظ كلمة السر</button>
+    </form>
+    <a href="/admin" id="return-link" hidden>الرجوع لتسجيل الدخول</a>
+  </main>
+</body>
+</html>
