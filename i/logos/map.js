@@ -181,3 +181,6 @@ window.LOGOMAP={
 "dublinschool.org":"i/logos/dublinschool.org.png"
 };
 if(window.MARKS)Object.assign(window.MARKS,window.LOGOMAP);
+
+/* NEX Egypt (volunteering, added 2026-12-27): mark forwarded by the owner. */
+window.LOGOMAP["nexegypt.lovable.app"]="i/logos/nexegypt.lovable.app.png";
